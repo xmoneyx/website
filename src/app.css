@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --primary-gradient: linear-gradient(135deg, #635BFF 0%, #4F46E5 100%);
+    --accent-gradient: linear-gradient(135deg, #00D4FF 0%, #0099CC 100%);
+    --mesh-gradient: radial-gradient(at 40% 20%, hsla(240, 100%, 70%, 0.1) 0px, transparent 50%),
+                     radial-gradient(at 80% 0%, hsla(189, 100%, 56%, 0.1) 0px, transparent 50%),
+                     radial-gradient(at 0% 50%, hsla(355, 100%, 93%, 0.1) 0px, transparent 50%);
+  }
+
+  body {
+    @apply bg-white text-gray-800;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--primary-gradient);
+  }
+
+  .glass {
+    @apply backdrop-blur-md bg-gray-50/80 border border-gray-200 rounded-2xl shadow-lg;
+  }
+
+  .glow {
+    box-shadow: 0 0 20px rgba(99, 91, 255, 0.1),
+                0 0 40px rgba(99, 91, 255, 0.05);
+  }
+
+  .hover-lift {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .hover-lift:hover {
+    @apply -translate-y-1 shadow-xl;
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 rounded-lg font-medium text-white transition-all duration-300;
+    background: var(--primary-gradient);
+    @apply hover:shadow-lg hover:scale-105;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 rounded-lg font-medium border border-gray-300 text-gray-700 bg-white;
+    @apply hover:border-gray-400 hover:bg-gray-50 transition-all duration-300;
+  }
+}
+
+@layer utilities {
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+}
+
+/* CSS alternative for line animations (since DrawSVG is a paid plugin) */
+@keyframes drawLine {
+  from {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.connection-line {
+  animation: drawLine 1.5s ease-out forwards;
+  stroke-dasharray: 100;
+}
