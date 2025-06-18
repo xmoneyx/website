@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Ticket as Pickaxe, Globe, Zap, ArrowUpRight } from 'lucide-svelte';
+  import { Ticket as Pickaxe, Globe, Zap } from 'lucide-svelte';
   
   const functions = [
     {
@@ -37,10 +37,8 @@
             <svelte:component this={func.icon} size={24} class="text-white" />
           </div>
           
-          <h3 class="text-2xl font-bold mb-4 flex items-center justify-between text-gray-900">
+          <h3 class="text-2xl font-bold mb-4 text-gray-900">
             {func.title}
-            <ArrowUpRight size={20} class="text-gray-400 group-hover:text-primary 
-                                           transition-colors" />
           </h3>
           
           <p class="text-gray-600 leading-relaxed">
