@@ -59,31 +59,20 @@
   <section bind:this={element} class="py-20 bg-gray-50">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-16">
-        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-          Frequently Asked Questions
-        </h2>
-        <p class="text-xl text-gray-600">
-          Everything you need to know about Money𐆖
-        </p>
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Frequently Asked Questions</h2>
+        <p class="text-xl text-gray-600">Everything you need to know about Money𐆖</p>
       </div>
       
       <div class="space-y-4">
         {#each faqs as faq, index}
           <div class="faq-item bg-white rounded-2xl shadow-sm overflow-hidden">
-            <button 
-              class="w-full px-8 py-6 text-left flex items-center justify-between hover:bg-gray-50 transition-colors duration-200"
-              on:click={() => toggleFAQ(index)}
-            >
+            <button class="w-full px-8 py-6 text-left flex items-center justify-between hover:bg-gray-50 transition-colors duration-200" on:click={() => toggleFAQ(index)}>
               <span class="text-lg font-semibold text-gray-900">{faq.question}</span>
-              <ChevronDown 
-                class="w-5 h-5 text-gray-500 transition-transform duration-200 {openIndex === index ? 'rotate-180' : ''}"
-              />
+              <ChevronDown class="w-5 h-5 text-gray-500 transition-transform duration-200 {openIndex === index ? 'rotate-180' : ''}" />
             </button>
             {#if openIndex === index}
               <div class="px-8 pb-6">
-                <p class="text-gray-600 leading-relaxed">
-                  {faq.answer}
-                </p>
+                <p class="text-gray-600 leading-relaxed">{faq.answer}</p>
               </div>
             {/if}
           </div>

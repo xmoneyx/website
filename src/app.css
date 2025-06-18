@@ -85,7 +85,6 @@
   }
 }
 
-/* CSS alternative for line animations (since DrawSVG is a paid plugin) */
 @keyframes drawLine {
   from {
     stroke-dasharray: 100;

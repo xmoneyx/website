@@ -10,15 +10,10 @@
       </h2>
       
       <p class="text-xl text-gray-600 leading-relaxed mb-8">
-        Money𐆖 is a decentralized, unstoppable payment system backed by real-world fiat through
-        multi-source proof-of-ownership. Each token (e.g., USD𐆖, EUR𐆖, CHF𐆖) is programmable,
-        allowing secure and transparent issuance tied to verified fiat reserves. Trust is enforced not by
-        third parties, but by automated AI audits and cryptographic fingerprints - eliminating any
-        possibility of man-in-the-middle interference.
+        Money𐆖 is a decentralized, unstoppable payment system backed by real-world fiat through multi-source proof-of-ownership. Each token (e.g., USD𐆖, EUR𐆖, CHF𐆖) is programmable, allowing secure and transparent issuance tied to verified fiat reserves. Trust is enforced not by third parties, but by automated AI audits and cryptographic fingerprints - eliminating any possibility of man-in-the-middle interference.
       </p>
       
-      <a href="#discover" 
-         class="btn-primary inline-flex items-center space-x-2 group">
+      <a href="#discover" class="btn-primary inline-flex items-center space-x-2 group">
         <span>Discover 𐆖 in Your Money</span>
         <ArrowRight size={20} class="transition-transform group-hover:translate-x-1" />
       </a>

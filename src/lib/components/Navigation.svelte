@@ -23,7 +23,6 @@
   function handleNavClick(href: string) {
     mobileMenuOpen = false;
     
-    // Handle anchor links with smooth scrolling (only for same-page anchors)
     if (href.startsWith('/#')) {
       const targetId = href.substring(2);
       const targetElement = document.getElementById(targetId);
@@ -34,39 +33,30 @@
         });
       }
     }
-    // For other routes, let the default navigation happen
   }
 </script>
 
 <nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 {scrolled ? 'bg-white/95 backdrop-blur-md shadow-lg border-b border-gray-200' : 'bg-transparent'}">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="flex h-16 items-center justify-between">
-      <!-- Logo -->
       <a href="/" class="flex items-center space-x-2">
         <span class="text-2xl font-bold gradient-text">Money𐆖</span>
       </a>
       
-      <!-- Desktop Navigation -->
       <div class="hidden md:flex items-center space-x-8">
         {#each navItems as item}
           {#if item.href.startsWith('/#')}
             <a href={item.href} 
                on:click|preventDefault={() => handleNavClick(item.href)}
-               class="text-gray-600 hover:text-gray-900 transition-colors duration-200
-                      relative group font-medium cursor-pointer">
+               class="text-gray-600 hover:text-gray-900 transition-colors duration-200 relative group font-medium cursor-pointer">
               {item.label}
-              <span class="absolute left-0 bottom-0 w-0 h-0.5 bg-gradient-to-r 
-                           from-purple-600 to-cyan-400 transition-all duration-300 
-                           group-hover:w-full"></span>
+              <span class="absolute left-0 bottom-0 w-0 h-0.5 bg-gradient-to-r from-purple-600 to-cyan-400 transition-all duration-300 group-hover:w-full"></span>
             </a>
           {:else}
             <a href={item.href} 
-               class="text-gray-600 hover:text-gray-900 transition-colors duration-200
-                      relative group font-medium">
+               class="text-gray-600 hover:text-gray-900 transition-colors duration-200 relative group font-medium">
               {item.label}
-              <span class="absolute left-0 bottom-0 w-0 h-0.5 bg-gradient-to-r 
-                           from-purple-600 to-cyan-400 transition-all duration-300 
-                           group-hover:w-full"></span>
+              <span class="absolute left-0 bottom-0 w-0 h-0.5 bg-gradient-to-r from-purple-600 to-cyan-400 transition-all duration-300 group-hover:w-full"></span>
             </a>
           {/if}
         {/each}
@@ -79,7 +69,6 @@
         </a>
       </div>
       
-      <!-- Mobile Menu Button -->
       <button class="md:hidden text-gray-600 hover:text-gray-900"
               on:click={() => mobileMenuOpen = !mobileMenuOpen}>
         {#if mobileMenuOpen}
@@ -91,7 +80,6 @@
     </div>
   </div>
   
-  <!-- Mobile Menu -->
   {#if mobileMenuOpen}
     <div class="md:hidden bg-white border-t border-gray-200 shadow-lg">
       <div class="px-4 py-6 space-y-4">
