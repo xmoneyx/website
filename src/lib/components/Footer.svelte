@@ -11,7 +11,7 @@
   const footerLinks = {
     product: [
       { label: 'Platform', href: '/#platform' },
-      { label: 'Transparency', href: '/transparency' }, // Changed to page route
+      { label: 'Transparency', href: '/transparency' },
       { label: 'Minting', href: '/minting' },
       { label: 'Exchange Rates', href: 'https://rates.moneyx.com', external: true }
     ],
@@ -169,7 +169,7 @@
     <!-- Divider -->
     <div class="border-t border-gray-200 mb-12"></div>
     
-    <!-- Links Grid - Only existing content -->
+    <!-- Links Grid -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
       <!-- Navigation Links -->
       <div>
@@ -177,42 +177,56 @@
         <ul class="space-y-3">
           <li>
             <a href="/"
-               class="text-gray-600 hover:text-primary transition-colors
-                      hover:-translate-y-0.5 transition-transform duration-200 inline-block">
+               class="text-gray-600 hover:text-primary transition-colors duration-200
+                      relative group inline-block">
               Home
+              <span class="absolute left-0 bottom-0 w-0 h-0.5 bg-gradient-to-r 
+                           from-purple-600 to-cyan-400 transition-all duration-300 
+                           group-hover:w-full"></span>
             </a>
           </li>
           <li>
             <a href="/#platform"
                on:click={(e) => handleAnchorClick('/#platform', e)}
-               class="text-gray-600 hover:text-primary transition-colors
-                      hover:-translate-y-0.5 transition-transform duration-200 inline-block cursor-pointer">
+               class="text-gray-600 hover:text-primary transition-colors duration-200
+                      relative group inline-block cursor-pointer">
               Platform
+              <span class="absolute left-0 bottom-0 w-0 h-0.5 bg-gradient-to-r 
+                           from-purple-600 to-cyan-400 transition-all duration-300 
+                           group-hover:w-full"></span>
             </a>
           </li>
           <li>
             <a href="/transparency"
-               class="text-gray-600 hover:text-primary transition-colors
-                      hover:-translate-y-0.5 transition-transform duration-200 inline-block">
+               class="text-gray-600 hover:text-primary transition-colors duration-200
+                      relative group inline-block">
               Transparency
+              <span class="absolute left-0 bottom-0 w-0 h-0.5 bg-gradient-to-r 
+                           from-purple-600 to-cyan-400 transition-all duration-300 
+                           group-hover:w-full"></span>
             </a>
           </li>
           <li>
             <a href="/minting"
-               class="text-gray-600 hover:text-primary transition-colors
-                      hover:-translate-y-0.5 transition-transform duration-200 inline-block">
+               class="text-gray-600 hover:text-primary transition-colors duration-200
+                      relative group inline-block">
               Minting
+              <span class="absolute left-0 bottom-0 w-0 h-0.5 bg-gradient-to-r 
+                           from-purple-600 to-cyan-400 transition-all duration-300 
+                           group-hover:w-full"></span>
             </a>
           </li>
           <li>
             <a href="https://ping.exchange"
                target="_blank"
                rel="noopener noreferrer"
-               class="text-gray-600 hover:text-primary transition-colors 
-                      inline-flex items-center space-x-1 hover:-translate-y-0.5 
-                      transition-transform duration-200">
+               class="text-gray-600 hover:text-primary transition-colors duration-200
+                      relative group inline-flex items-center space-x-1">
               <span>Ramp 𐆖</span>
               <ExternalLink size={12} />
+              <span class="absolute left-0 bottom-0 w-0 h-0.5 bg-gradient-to-r 
+                           from-purple-600 to-cyan-400 transition-all duration-300 
+                           group-hover:w-full"></span>
             </a>
           </li>
         </ul>
@@ -226,25 +240,33 @@
             <a href="https://github.com/moneyx"
                target="_blank"
                rel="noopener noreferrer"
-               class="text-gray-600 hover:text-primary transition-colors 
-                      inline-flex items-center space-x-1 hover:-translate-y-0.5 
-                      transition-transform duration-200">
+               class="text-gray-600 hover:text-primary transition-colors duration-200
+                      relative group inline-flex items-center space-x-1">
               <span>GitHub</span>
               <ExternalLink size={12} />
+              <span class="absolute left-0 bottom-0 w-0 h-0.5 bg-gradient-to-r 
+                           from-purple-600 to-cyan-400 transition-all duration-300 
+                           group-hover:w-full"></span>
             </a>
           </li>
           <li>
             <a href="mailto:hello@moneyx.com"
-               class="text-gray-600 hover:text-primary transition-colors
-                      hover:-translate-y-0.5 transition-transform duration-200 inline-block">
+               class="text-gray-600 hover:text-primary transition-colors duration-200
+                      relative group inline-block">
               Contact Us
+              <span class="absolute left-0 bottom-0 w-0 h-0.5 bg-gradient-to-r 
+                           from-purple-600 to-cyan-400 transition-all duration-300 
+                           group-hover:w-full"></span>
             </a>
           </li>
           <li>
             <a href="mailto:minting@moneyx.com"
-               class="text-gray-600 hover:text-primary transition-colors
-                      hover:-translate-y-0.5 transition-transform duration-200 inline-block">
+               class="text-gray-600 hover:text-primary transition-colors duration-200
+                      relative group inline-block">
               Minting Inquiries
+              <span class="absolute left-0 bottom-0 w-0 h-0.5 bg-gradient-to-r 
+                           from-purple-600 to-cyan-400 transition-all duration-300 
+                           group-hover:w-full"></span>
             </a>
           </li>
         </ul>

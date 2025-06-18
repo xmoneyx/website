@@ -16,7 +16,7 @@
   
   const navItems = [
     { label: 'Platform', href: '/#platform' },
-    { label: 'Transparency', href: '/transparency' }, // Changed to page route
+    { label: 'Transparency', href: '/transparency' },
     { label: 'Minting', href: '/minting' }
   ];
   
@@ -55,8 +55,8 @@
                class="text-gray-600 hover:text-gray-900 transition-colors duration-200
                       relative group font-medium cursor-pointer">
               {item.label}
-              <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r 
-                           from-primary to-accent transition-all duration-300 
+              <span class="absolute left-0 bottom-0 w-0 h-0.5 bg-gradient-to-r 
+                           from-purple-600 to-cyan-400 transition-all duration-300 
                            group-hover:w-full"></span>
             </a>
           {:else}
@@ -64,8 +64,8 @@
                class="text-gray-600 hover:text-gray-900 transition-colors duration-200
                       relative group font-medium">
               {item.label}
-              <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r 
-                           from-primary to-accent transition-all duration-300 
+              <span class="absolute left-0 bottom-0 w-0 h-0.5 bg-gradient-to-r 
+                           from-purple-600 to-cyan-400 transition-all duration-300 
                            group-hover:w-full"></span>
             </a>
           {/if}
