@@ -92,7 +92,7 @@
       },
       {
         strokeDashoffset: 0,
-        opacity: 0.2,
+        opacity: 0.4,
         duration: 2,
         stagger: 0.2,
         delay: 1,
@@ -176,15 +176,16 @@
               </defs>
               <rect width="100" height="70" fill="url(#grid)" />
               
-              <!-- Connection lines -->
+              <!-- Connection lines with proper blue color -->
               <g class="connection-lines">
                 {#each connections as connection, i}
                   <line 
-                    class="connection-line stroke-primary"
+                    class="connection-line"
                     x1={connection.from.x} 
                     y1={connection.from.y}
                     x2={connection.to.x} 
                     y2={connection.to.y}
+                    stroke="#3B82F6"
                     stroke-width="0.5"
                     fill="none"
                     opacity="0"
@@ -227,15 +228,16 @@
                 {/each}
               </g>
               
-              <!-- City dots -->
+              <!-- City dots with proper blue color -->
               {#each cities as city, i}
                 <g class="city-dot">
-                  <!-- Main dot -->
+                  <!-- Main dot with blue color -->
                   <circle 
                     cx={city.x} 
                     cy={city.y} 
                     r="1.8" 
-                    class="fill-primary shadow-lg"
+                    fill="#3B82F6"
+                    class="shadow-lg"
                   />
                   <!-- City label -->
                   <text 

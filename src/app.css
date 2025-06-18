@@ -1,7 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
 @layer base {
   :root {
@@ -13,19 +11,25 @@
   }
 
   body {
-    @apply bg-white text-gray-800;
+    background-color: white;
+    color: rgb(31 41 55);
     font-feature-settings: "rlig" 1, "calt" 1;
   }
 }
 
 @layer components {
   .gradient-text {
-    @apply bg-clip-text text-transparent;
+    background-clip: text;
+    color: transparent;
     background-image: var(--primary-gradient);
   }
 
   .glass {
-    @apply backdrop-blur-md bg-gray-50/80 border border-gray-200 rounded-2xl shadow-lg;
+    backdrop-filter: blur(12px);
+    background-color: rgb(249 250 251 / 0.8);
+    border: 1px solid rgb(229 231 235);
+    border-radius: 1rem;
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
   }
 
   .glow {
@@ -34,22 +38,41 @@
   }
 
   .hover-lift {
-    @apply transition-all duration-300 ease-out;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .hover-lift:hover {
-    @apply -translate-y-1 shadow-xl;
+    transform: translateY(-0.25rem);
+    box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
   }
 
   .btn-primary {
-    @apply px-6 py-3 rounded-lg font-medium text-white transition-all duration-300;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    font-weight: 500;
+    color: white;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     background: var(--primary-gradient);
-    @apply hover:shadow-lg hover:scale-105;
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    transform: scale(1.05);
   }
 
   .btn-secondary {
-    @apply px-6 py-3 rounded-lg font-medium border border-gray-300 text-gray-700 bg-white;
-    @apply hover:border-gray-400 hover:bg-gray-50 transition-all duration-300;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    font-weight: 500;
+    border: 1px solid rgb(209 213 219);
+    color: rgb(55 65 81);
+    background-color: white;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .btn-secondary:hover {
+    border-color: rgb(156 163 175);
+    background-color: rgb(249 250 251);
   }
 }
 

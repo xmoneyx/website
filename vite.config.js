@@ -5,5 +5,10 @@ export default defineConfig({
   plugins: [sveltekit()],
   optimizeDeps: {
     exclude: ['svelte-intersection-observer']
+  },
+  server: {
+    fs: {
+      allow: ['..']
+    }
   }
 });
