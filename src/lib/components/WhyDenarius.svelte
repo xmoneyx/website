@@ -35,17 +35,17 @@
         <!-- Left: Symbol Animation -->
         <div class="flex justify-center lg:justify-end">
           <div class="relative">
-            <!-- Background circles -->
+            <!-- Background circles with proper purple/cyan colors -->
             <div class="absolute inset-0 flex items-center justify-center">
-              <div class="w-64 h-64 bg-purple-100 rounded-full blur-3xl opacity-50"></div>
+              <div class="w-64 h-64 bg-purple-200 rounded-full blur-3xl opacity-50"></div>
             </div>
             <div class="absolute inset-0 flex items-center justify-center">
-              <div class="w-48 h-48 bg-cyan-100 rounded-full blur-2xl opacity-50"></div>
+              <div class="w-48 h-48 bg-cyan-200 rounded-full blur-2xl opacity-50"></div>
             </div>
             
-            <!-- Main symbol -->
-            <div class="denarius-symbol relative z-10 w-48 h-48 bg-gradient-to-br from-primary to-primary-dark 
-                        rounded-full flex items-center justify-center shadow-2xl">
+            <!-- Main symbol with exact color #544ef7 -->
+            <div class="denarius-symbol relative z-10 w-48 h-48 rounded-full flex items-center justify-center shadow-2xl"
+                 style="background-color: #544ef7;">
               <span class="text-8xl text-white font-bold">𐆖</span>
             </div>
           </div>

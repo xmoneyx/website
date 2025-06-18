@@ -38,8 +38,7 @@
   }
 </script>
 
-<nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
-     class:scrolled>
+<nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 {scrolled ? 'bg-white/95 backdrop-blur-md shadow-lg border-b border-gray-200' : 'bg-transparent'}">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="flex h-16 items-center justify-between">
       <!-- Logo -->
@@ -120,15 +119,3 @@
     </div>
   {/if}
 </nav>
-
-<style>
-  nav {
-    background: rgba(255, 255, 255, 0);
-  }
-  
-  nav.scrolled {
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(12px);
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-  }
-</style>
