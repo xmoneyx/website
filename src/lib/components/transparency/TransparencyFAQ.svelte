@@ -1,39 +1,54 @@
 <script lang="ts">
-  import { ChevronDown } from 'lucide-svelte';
-  import IntersectionObserver from 'svelte-intersection-observer/IntersectionObserver.svelte';
+  import { onMount } from 'svelte';
   import gsap from 'gsap';
-  
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import IntersectionObserver from 'svelte-intersection-observer/IntersectionObserver.svelte';
+  import { ChevronDown } from 'lucide-svelte';
+
   let element: HTMLElement;
   let intersecting: boolean;
   let openIndex: number | null = null;
-  
+
   const faqs = [
-    {
-      question: 'How often are reserves audited?',
-      answer: 'Our reserves are audited monthly by independent third-party auditors. Additionally, we provide real-time transparency through our live reserve dashboard that updates every 30 seconds.'
+   {
+      question: 'How does Money𐆖 audit?',
+      answer: 'Money𐆖 uses an advanced fingerprint auditing system that operates independently of traditional manual audits. Instead of relying on third-party attestations, it generates cryptographic fingerprints from verifiable financial proofs—such as bank statements, transaction records, or other identifiers not in our custody (SEPA, SWIFT, ACH, etc.). Each proof is uniquely identified using data like message IDs, account ID, or transaction IDs directly from the source. These identifiers are transformed into fingerprints and bundled with metadata, such as timestamps and origin details. The resulting data packets are published and can be traced back to their source via the fingerprint, ensuring tamper-evident, verifiable backing for every 𐆖 token in circulation.'
     },
     {
-      question: 'What types of assets back Money𐆖?',
-      answer: 'Money𐆖 is backed by a combination of cash and cash equivalents (60%), government bonds (30%), and high-grade digital assets (10%). All backing assets are held in segregated accounts.'
+      question: 'How often are audits conducted?',
+      answer: 'Audits are conducted every 5 minutes, though minor delays may occur. To ensure full backing, no token is issued before the corresponding funds are delivered. The risk of chargeback is borne by the minter entity, which must secure its own issuance.'
     },
     {
-      question: 'Can I verify the proof of reserves myself?',
-      answer: 'Yes! We provide cryptographic proof of reserves using Merkle trees. You can verify your holdings are included in our reserves using our verification tool and the provided cryptographic fingerprints.'
+      question: 'Why are there sometimes more assets than tokens?',
+      answer: 'It is possible for reserve assets to temporarily exceed the supply of 𐆖 tokens. This happens because assets must be fully settled and verified before tokens are minted. This process ensures that the system remains fully collateralized at all times. If a transaction cannot be fully backed, it will be declined.'
     },
     {
-      question: 'What happens if reserves fall below 100%?',
-      answer: 'Our system maintains a minimum 105% collateralization ratio. If reserves approach 100%, automatic mechanisms halt new minting and alert our risk management team to restore proper backing levels.'
+      question: 'What types of audits are conducted?',
+      answer: 'We conduct two main types of audits: Custodial and Balance (Summary). Custodial audits verify reserves held with our custodians by checking and fingerprinting the balance during each cycle. Balance audits verify total reserve amounts against official records, such as bank statements and transaction histories. Custodial audit consist of all custodial assets per currency from all sources and you will get breakdown while verification.'
     },
     {
-      question: 'Who are your auditors?',
-      answer: 'We work with leading blockchain auditing firms including CryptoAudit AG and ChainSecurity, as well as traditional financial auditors. All audit reports are publicly available with cryptographic verification.'
+      question: 'What is the Aggregated Balance and how is it calculated?',
+      answer: 'The Aggregated Balance represents the total value of all reserve assets held by our custodians. It is calculated by summing all settled incoming and outgoing transfers, providing a real-time snapshot of the funds backing 𐆖 tokens. These assets are tracked per fiat currency and are not mixed with other currencies, although we may also hold them in digital form.'
     },
     {
-      question: 'How is the real-time data verified?',
-      answer: 'Our real-time reserve data is verified through multiple independent oracles that cross-reference bank statements, custody reports, and blockchain data to ensure accuracy and prevent manipulation.'
+      question: 'Why should I believe in fingerprint audits?',
+      answer: 'The fingerprint-based audits provide a higher level of assurance because every issued 𐆖 token is backed by a traceable financial proof. This creates a transparent and verifiable system where you can confirm the integrity of our reserves yourself by searching for any fingerprint in the Transparency Check section.'
+    },
+    {
+      question: 'What if I have doubts about a fingerprint?',
+      answer: 'If you have questions about a specific fingerprint, we can conduct a manual investigation. Transaction records are stored on-demand and are available for download. Please note that we do not store any personal data, and such data is not available for download. For assistance, contact us at audit@moneyx.forex. Please note that a fee of 1,000 USD𐆖 is charged for each fingerprint investigation.',
+      note: 'You can download the <a href="/documents/moneyx-report.pdf" target="_blank" rel="noopener">Money𐆖 Report Template</a> to see the fields and descriptions that will be provided.'
+    },
+    {
+      question: 'How to easily on/off-ramp fiat currencies?',
+      answer: 'The easiest way is to use available fiat on/off-ramp services. You can deposit fiat currencies and withdraw them as 𐆖 tokens. If you require larger amounts, please contact us at contact@moneyx.forex for assistance. Please note that a CorePass check will be conducted, and you will need to prepare your operational account with all required documents (KYC, PoA, contact details, etc.); AML, PEP, etc. check will be conducted as well. We reserve the right to reject any deposit that does not meet our risk management criteria.'
     }
   ];
-  
+
+  onMount(() => {
+    gsap.registerPlugin(ScrollTrigger);
+  });
+
   $: if (intersecting) {
     gsap.from('.faq-item', {
       y: 30,
@@ -43,41 +58,35 @@
       ease: 'power3.out'
     });
   }
-  
+
   function toggleFAQ(index: number) {
     openIndex = openIndex === index ? null : index;
   }
 </script>
 
 <IntersectionObserver {element} bind:intersecting>
-  <section bind:this={element} class="py-20 bg-gray-50">
+  <section bind:this={element} class="py-20">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-16">
-        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-          Transparency FAQ
-        </h2>
-        <p class="text-xl text-gray-600">
-          Common questions about our reserve backing and verification
-        </p>
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Audit FAQ</h2>
+        <p class="text-xl text-gray-600">Questions which may be asked about audits</p>
       </div>
-      
+
       <div class="space-y-4">
         {#each faqs as faq, index}
           <div class="faq-item bg-white rounded-2xl shadow-sm overflow-hidden">
-            <button 
-              class="w-full px-8 py-6 text-left flex items-center justify-between hover:bg-gray-50 transition-colors duration-200"
-              on:click={() => toggleFAQ(index)}
-            >
+            <button class="w-full px-8 py-6 text-left flex items-center justify-between hover:bg-gray-50 transition-colors duration-200 cursor-pointer" on:click={() => toggleFAQ(index)}>
               <span class="text-lg font-semibold text-gray-900">{faq.question}</span>
-              <ChevronDown 
-                class="w-5 h-5 text-gray-500 transition-transform duration-200 {openIndex === index ? 'rotate-180' : ''}"
-              />
+              <ChevronDown class="w-5 h-5 text-gray-500 transition-transform duration-200 {openIndex === index ? 'rotate-180' : ''}" />
             </button>
             {#if openIndex === index}
-              <div class="px-8 pb-6">
-                <p class="text-gray-600 leading-relaxed">
-                  {faq.answer}
-                </p>
+              <div class="px-8 py-6">
+                <p class="text-gray-600 leading-relaxed">{faq.answer}</p>
+                {#if faq.note}
+                  <p class="text-gray-600 mt-4">
+                    {@html faq.note}
+                  </p>
+                {/if}
               </div>
             {/if}
           </div>

@@ -12,19 +12,15 @@
 
 <svelte:head>
   <title>Money𐆖 - Stable, Decentralized, Programmable</title>
-  <meta name="description" content="Money𐆖 is a decentralized payment system backed by real-world fiat through multi-source proof-of-ownership." />
+  <meta name="description" content="Money𐆖 — Stable, decentralized, and programmable — built for speed, security, and seamless PayTo executions." />
 </svelte:head>
 
 <Hero />
-<div id="platform">
-  <CoreFunctions />
-  <WhatIsMoney />
-  <WhyDenarius />
-  <Features />
-  <DeliverySpeed />
-  <GlobalReach />
-</div>
-<div id="transparency">
-  <Stats />
-</div>
+<CoreFunctions />
+<WhatIsMoney />
+<WhyDenarius />
+<Features />
+<DeliverySpeed />
+<GlobalReach />
 <FAQ />
+<Stats />
