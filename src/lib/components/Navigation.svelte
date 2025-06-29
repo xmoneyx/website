@@ -1,33 +1,33 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { Menu, X } from 'lucide-svelte';
-  
+
   let scrolled = false;
   let mobileMenuOpen = false;
-  
+
   onMount(() => {
     const handleScroll = () => {
       scrolled = window.scrollY > 20;
     };
-    
+
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   });
-  
+
   const navItems = [
-    { label: 'Platform', href: '/#platform' },
     { label: 'Transparency', href: '/transparency' },
-    { label: 'Minting', href: '/minting' }
+    { label: 'Minting', href: '/minting' },
+    { label: 'Fx Rates', href: '/rates' }
   ];
-  
+
   function handleNavClick(href: string) {
     mobileMenuOpen = false;
-    
+
     if (href.startsWith('/#')) {
       const targetId = href.substring(2);
       const targetElement = document.getElementById(targetId);
       if (targetElement) {
-        targetElement.scrollIntoView({ 
+        targetElement.scrollIntoView({
           behavior: 'smooth',
           block: 'start'
         });
@@ -42,34 +42,34 @@
       <a href="/" class="flex items-center space-x-2">
         <span class="text-2xl font-bold gradient-text">Money𐆖</span>
       </a>
-      
+
       <div class="hidden md:flex items-center space-x-8">
         {#each navItems as item}
           {#if item.href.startsWith('/#')}
-            <a href={item.href} 
+            <a href={item.href}
                on:click|preventDefault={() => handleNavClick(item.href)}
                class="text-gray-600 hover:text-gray-900 transition-colors duration-200 relative group font-medium cursor-pointer">
               {item.label}
               <span class="absolute left-0 bottom-0 w-0 h-0.5 bg-gradient-to-r from-purple-600 to-cyan-400 transition-all duration-300 group-hover:w-full"></span>
             </a>
           {:else}
-            <a href={item.href} 
+            <a href={item.href}
                class="text-gray-600 hover:text-gray-900 transition-colors duration-200 relative group font-medium">
               {item.label}
               <span class="absolute left-0 bottom-0 w-0 h-0.5 bg-gradient-to-r from-purple-600 to-cyan-400 transition-all duration-300 group-hover:w-full"></span>
             </a>
           {/if}
         {/each}
-        
-        <a href="https://ping.exchange" 
+
+        <a href="https://ping.exchange"
            target="_blank"
            rel="noopener noreferrer"
-           class="btn-primary flex items-center space-x-2">
-          <span>Ramp 𐆖</span>
+           class="btn-primary flex items-center space-x-2 !text-white">
+          Ramp 𐆖
         </a>
       </div>
-      
-      <button class="md:hidden text-gray-600 hover:text-gray-900"
+
+      <button class="md:hidden text-gray-600 hover:text-gray-900 cursor-pointer"
               on:click={() => mobileMenuOpen = !mobileMenuOpen}>
         {#if mobileMenuOpen}
           <X size={24} />
@@ -79,28 +79,28 @@
       </button>
     </div>
   </div>
-  
+
   {#if mobileMenuOpen}
     <div class="md:hidden bg-white border-t border-gray-200 shadow-lg">
       <div class="px-4 py-6 space-y-4">
         {#each navItems as item}
           {#if item.href.startsWith('/#')}
-            <a href={item.href} 
+            <a href={item.href}
                on:click|preventDefault={() => handleNavClick(item.href)}
                class="block text-gray-600 hover:text-gray-900 transition-colors font-medium cursor-pointer">
               {item.label}
             </a>
           {:else}
-            <a href={item.href} 
+            <a href={item.href}
                class="block text-gray-600 hover:text-gray-900 transition-colors font-medium">
               {item.label}
             </a>
           {/if}
         {/each}
-        <a href="https://ping.exchange" 
+        <a href="https://ping.exchange"
            target="_blank"
            rel="noopener noreferrer"
-           class="btn-primary block text-center mt-4">
+           class="btn-primary block text-center mt-4 !text-white">
           Ramp 𐆖
         </a>
       </div>

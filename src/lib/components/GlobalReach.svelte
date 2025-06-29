@@ -3,10 +3,10 @@
   import gsap from 'gsap';
   import { ArrowRight, MapPin } from 'lucide-svelte';
   import IntersectionObserver from 'svelte-intersection-observer/IntersectionObserver.svelte';
-  
+
   let element: HTMLElement;
   let intersecting: boolean;
-  
+
   // Updated cities with Paris repositioned between Dubai and New York
   const cities = [
     { name: 'New York', x: 18, y: 32, region: 'Americas', currency: 'USD' },
@@ -19,7 +19,7 @@
     { name: 'Sydney', x: 82, y: 62, region: 'Oceania', currency: 'AUD' },
     { name: 'Pretoria', x: 52, y: 56, region: 'Africa', currency: 'ZAR' },
   ];
-  
+
   const connections = [
     { from: cities[0], to: cities[1] }, // NY to London
     { from: cities[0], to: cities[2] }, // NY to Paris
@@ -31,7 +31,7 @@
     { from: cities[7], to: cities[4] }, // Sydney to Singapore
     { from: cities[5], to: cities[8] }, // Dubai to Pretoria
   ];
-  
+
   // Create varied coin animations
   const coins = connections.flatMap((connection, i) => [
     {
@@ -51,10 +51,10 @@
       direction: 'reverse'
     }
   ]);
-  
+
   $: if (intersecting) {
     // Animate globe container
-    gsap.fromTo('.globe-container', 
+    gsap.fromTo('.globe-container',
       {
         scale: 0.9,
         opacity: 0
@@ -66,9 +66,9 @@
         ease: 'power3.out'
       }
     );
-    
+
     // Animate city dots
-    gsap.fromTo('.city-dot', 
+    gsap.fromTo('.city-dot',
       {
         scale: 0,
         opacity: 0
@@ -82,9 +82,9 @@
         ease: 'back.out(1.7)'
       }
     );
-    
+
     // Animate connection lines
-    gsap.fromTo('.connection-line', 
+    gsap.fromTo('.connection-line',
       {
         strokeDasharray: '100 100',
         strokeDashoffset: 100,
@@ -99,7 +99,7 @@
         ease: 'power2.inOut'
       }
     );
-    
+
     // Animate coins with varied timing
     coins.forEach(coin => {
       const coinElement = document.querySelector(`#${coin.id}`);
@@ -110,12 +110,12 @@
           opacity: 0,
           scale: 0
         });
-        
-        const tl = gsap.timeline({ 
-          repeat: -1, 
+
+        const tl = gsap.timeline({
+          repeat: -1,
           delay: coin.delay + 2
         });
-        
+
         tl.to(coinElement, {
           opacity: 1,
           scale: 1,
@@ -147,17 +147,17 @@
         <h2 class="text-4xl font-bold mb-4">
           Global Reach
         </h2>
-        
+
         <p class="text-xl text-gray-600 max-w-2xl mx-auto">
           Decentralized payments for any forex currency
         </p>
       </div>
-      
+
       <!-- Globe Visualization -->
       <div class="globe-container relative max-w-6xl mx-auto mb-12">
-        <div class="relative bg-gradient-to-br from-blue-50 to-cyan-50 rounded-3xl p-12 
+        <div class="relative bg-gradient-to-br from-blue-50 to-cyan-50 rounded-3xl p-12
                     shadow-xl border border-gray-100 overflow-hidden">
-          
+
           <!-- World Map SVG -->
           <div class="relative">
             <svg viewBox="0 0 100 70" class="w-full h-96">
@@ -166,7 +166,7 @@
                 <pattern id="grid" width="5" height="5" patternUnits="userSpaceOnUse">
                   <path d="M 5 0 L 0 0 0 5" fill="none" stroke="#e5e7eb" stroke-width="0.2" opacity="0.3"/>
                 </pattern>
-                
+
                 <!-- Coin gradient -->
                 <radialGradient id="coinGradient" cx="50%" cy="30%" r="50%">
                   <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
@@ -175,15 +175,15 @@
                 </radialGradient>
               </defs>
               <rect width="100" height="70" fill="url(#grid)" />
-              
+
               <!-- Connection lines with proper blue color -->
               <g class="connection-lines">
                 {#each connections as connection, i}
-                  <line 
+                  <line
                     class="connection-line"
-                    x1={connection.from.x} 
+                    x1={connection.from.x}
                     y1={connection.from.y}
-                    x2={connection.to.x} 
+                    x2={connection.to.x}
                     y2={connection.to.y}
                     stroke="#3B82F6"
                     stroke-width="0.5"
@@ -192,32 +192,32 @@
                   />
                 {/each}
               </g>
-              
+
               <!-- Animated coins -->
               <g class="coins">
                 {#each coins as coin}
                   <g id={coin.id} class="coin" opacity="0">
                     <!-- Coin shadow -->
-                    <circle 
-                      cx="0.1" 
-                      cy="0.1" 
-                      r="1" 
+                    <circle
+                      cx="0.1"
+                      cy="0.1"
+                      r="1"
                       fill="rgba(0,0,0,0.1)"
                     />
                     <!-- Main coin -->
-                    <circle 
-                      cx="0" 
-                      cy="0" 
-                      r="1" 
+                    <circle
+                      cx="0"
+                      cy="0"
+                      r="1"
                       fill="url(#coinGradient)"
                       stroke="#FFD700"
                       stroke-width="0.1"
                     />
                     <!-- Coin symbol -->
-                    <text 
-                      x="0" 
-                      y="0.3" 
-                      text-anchor="middle" 
+                    <text
+                      x="0"
+                      y="0.3"
+                      text-anchor="middle"
                       font-size="1.2"
                       font-weight="bold"
                       fill="#8B4513"
@@ -227,23 +227,23 @@
                   </g>
                 {/each}
               </g>
-              
+
               <!-- City dots with proper blue color -->
               {#each cities as city, i}
                 <g class="city-dot">
                   <!-- Main dot with blue color -->
-                  <circle 
-                    cx={city.x} 
-                    cy={city.y} 
-                    r="1.8" 
+                  <circle
+                    cx={city.x}
+                    cy={city.y}
+                    r="1.8"
                     fill="#3B82F6"
                     class="shadow-lg"
                   />
                   <!-- City label -->
-                  <text 
-                    x={city.x} 
-                    y={city.y - 4} 
-                    text-anchor="middle" 
+                  <text
+                    x={city.x}
+                    y={city.y - 4}
+                    text-anchor="middle"
                     font-size="3"
                     font-weight="500"
                     fill="#374151"
@@ -254,15 +254,15 @@
               {/each}
             </svg>
           </div>
-          
+
           <!-- Stats overlay -->
           <div class="absolute top-6 right-6 bg-white/90 backdrop-blur-sm rounded-lg p-4 shadow-lg">
             <div class="text-sm text-gray-600 mb-1">Forex Coverage</div>
-            <div class="text-2xl font-bold text-primary">144+</div>
+            <div class="text-2xl font-bold text-primary">150+</div>
             <div class="text-xs text-gray-500">Currencies</div>
           </div>
         </div>
-        
+
         <!-- City Legend with Currency Codes -->
         <div class="mt-8 grid grid-cols-2 md:grid-cols-3 gap-4">
           {#each cities as city}
@@ -273,28 +273,28 @@
           {/each}
         </div>
       </div>
-      
+
       <!-- Features Grid -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
         <div class="text-center p-6 bg-white rounded-xl shadow-sm border border-gray-100">
-          <div class="text-3xl font-bold text-primary mb-2">24/7</div>
-          <div class="text-gray-600">Always Available</div>
+          <div class="text-3xl font-bold text-primary mb-2">24/7/365</div>
+          <div class="text-gray-600">High Availability</div>
         </div>
         <div class="text-center p-6 bg-white rounded-xl shadow-sm border border-gray-100">
-          <div class="text-3xl font-bold text-primary mb-2">&lt;1s</div>
-          <div class="text-gray-600">Transaction Speed</div>
+          <div class="text-3xl font-bold text-primary mb-2">Fingerprint</div>
+          <div class="text-gray-600">Based Audit</div>
         </div>
         <div class="text-center p-6 bg-white rounded-xl shadow-sm border border-gray-100">
-          <div class="text-3xl font-bold text-primary mb-2">0%</div>
-          <div class="text-gray-600">Downtime</div>
+          <div class="text-3xl font-bold text-primary mb-2">100% via Lunaº</div>
+          <div class="text-gray-600">Global Coverage</div>
         </div>
       </div>
-      
+
       <!-- CTA -->
       <div class="text-center">
-        <a href="https://ping.exchange" 
+        <a href="/rates"
            class="btn-primary inline-flex items-center space-x-2 group shadow-lg">
-          <span>Get 𐆖 Money</span>
+          <span>Show Fx Rates</span>
           <ArrowRight size={20} class="transition-transform group-hover:translate-x-1" />
         </a>
       </div>

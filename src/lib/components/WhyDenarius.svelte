@@ -1,11 +1,10 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
   import gsap from 'gsap';
   import IntersectionObserver from 'svelte-intersection-observer';
-  
+
   let element: HTMLElement;
   let intersecting: boolean;
-  
+
   $: if (intersecting) {
     gsap.from('.denarius-symbol', {
       scale: 0,
@@ -14,7 +13,7 @@
       duration: 1.5,
       ease: 'back.out(1.7)'
     });
-    
+
     gsap.from('.text-content', {
       y: 30,
       opacity: 0,
@@ -38,18 +37,18 @@
             <div class="absolute inset-0 flex items-center justify-center">
               <div class="w-48 h-48 bg-cyan-200 rounded-full blur-2xl opacity-50"></div>
             </div>
-            
+
             <div class="denarius-symbol relative z-10 w-48 h-48 rounded-full flex items-center justify-center shadow-2xl" style="background-color: #544ef7;">
               <span class="text-8xl text-white font-bold">𐆖</span>
             </div>
           </div>
         </div>
-        
+
         <div class="text-content">
           <h2 class="text-4xl font-bold mb-6">
             Why <span class="gradient-text">𐆖</span>?
           </h2>
-          
+
           <p class="text-lg text-gray-600 leading-relaxed">
             The symbol 𐆖 originates from the ancient Roman denarius, one of the earliest widely used silver coins in the Roman Republic. The denarius symbolized trust, stability, and state-backed value - qualities that Money𐆖 brings into the digital era. By adopting 𐆖, we honor a timeless standard of sound money while reimagining it as a modern, decentralized, and programmable stable token.
           </p>

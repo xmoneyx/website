@@ -1,26 +1,26 @@
 <script lang="ts">
-  import { Lock, Key, Shield, CheckCircle } from 'lucide-svelte';
-  
+  import { Blend, ShieldEllipsis, Coins, ScanText } from 'lucide-svelte';
+
   const proofSteps = [
     {
-      icon: Key,
-      title: 'Merkle Tree Generation',
-      description: 'All reserve holdings are compiled into a cryptographic Merkle tree'
+      icon: Blend,
+      title: 'Collateralization',
+      description: "Assets are placed in reserve on a “Quid pro quo” basis."
     },
     {
-      icon: Lock,
-      title: 'Timestamping',
-      description: 'Each audit is timestamped on the blockchain for immutability'
+      icon: ShieldEllipsis,
+      title: 'Verification',
+      description: 'Collateralization is verified and a unique fingerprint is generated.'
     },
     {
-      icon: Shield,
-      title: 'Oracle Verification',
-      description: 'Independent oracles verify the accuracy of reported reserves'
+      icon: Coins,
+      title: 'Release',
+      description: 'Digital tokens are issued.'
     },
     {
-      icon: CheckCircle,
+      icon: ScanText,
       title: 'Public Verification',
-      description: 'Anyone can verify their inclusion in the proof of reserves'
+      description: 'The fingerprint is made public and can be independently verified by anyone.'
     }
   ];
 </script>
@@ -28,31 +28,31 @@
 <section class="py-20 bg-white">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="max-w-3xl mx-auto text-center mb-12">
-      <h2 class="text-3xl font-bold mb-4">Cryptographic Proof of Reserves</h2>
+      <h2 class="text-3xl font-bold mb-4">Proof of Reserves</h2>
       <p class="text-xl text-gray-600">
-        How we ensure every token is backed with mathematical certainty
+        Proof of reserves based on fingerprint
       </p>
     </div>
-    
+
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
       {#each proofSteps as step, i}
         <div class="relative">
-          <div class="bg-gray-50 rounded-2xl p-6 h-full hover:shadow-lg 
+          <div class="bg-gray-50 rounded-2xl p-6 h-full hover:shadow-lg
                       transition-all duration-300 border border-gray-100">
-            <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-primary to-primary-dark 
+            <div class="w-12 h-12 rounded-lg bg-primary-gradient
                         flex items-center justify-center mb-4">
               <svelte:component this={step.icon} size={24} class="text-white" />
             </div>
-            
+
             <h3 class="text-lg font-bold mb-2">{step.title}</h3>
             <p class="text-gray-600 text-sm">{step.description}</p>
           </div>
-          
+
           {#if i < proofSteps.length - 1}
-            <div class="hidden lg:block absolute top-1/2 left-full w-full h-0.5 
+            <div class="hidden lg:block absolute top-1/2 left-full w-full h-0.5
                         bg-gray-300 -translate-y-1/2 z-0"
                  style="width: calc(100% - 1.5rem);">
-              <div class="absolute right-0 top-1/2 w-2 h-2 bg-gray-300 
+              <div class="absolute right-0 top-1/2 w-2 h-2 bg-gray-300
                           rounded-full -translate-y-1/2"></div>
             </div>
           {/if}

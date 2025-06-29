@@ -1,19 +1,19 @@
 <script lang="ts">
-  import { CheckCircle2, Building, Shield, TrendingUp } from 'lucide-svelte';
+  import { CheckCircle2, Sparkle, Scale, ShieldUser } from 'lucide-svelte';
   import IntersectionObserver from 'svelte-intersection-observer/IntersectionObserver.svelte';
   import gsap from 'gsap';
-  
+
   let element: HTMLElement;
   let intersecting: boolean;
-  
+
   const requirements = [
     {
-      icon: Building,
-      title: 'Entity Verification',
+      icon: ShieldUser,
+      title: 'Requirements',
       items: [
-        'Registered business entity',
-        'KYB/AML compliance',
-        'Proof of operational history'
+        'KYC/KYB verification via CorePass',
+        'Send digital or fiat assets before minting',
+        'Pay applicable fees'
       ],
       color: 'from-blue-500/10 to-blue-600/10',
       borderColor: 'from-blue-500/30 to-blue-600/30',
@@ -21,12 +21,12 @@
       glowColor: 'shadow-blue-500/20'
     },
     {
-      icon: Shield,
-      title: 'Security Standards',
+      icon: Sparkle,
+      title: 'Minting',
       items: [
-        'Multi-signature wallet setup',
-        'Secure collateral custody',
-        'Regular security audits'
+        'Mint on demand for any supported Money𐆖 currency',
+        'Propose new 𐆖 fiat currencies',
+        'CBDC minting & fingerprinting available'
       ],
       color: 'from-purple-500/10 to-purple-600/10',
       borderColor: 'from-purple-500/30 to-purple-600/30',
@@ -34,12 +34,12 @@
       glowColor: 'shadow-purple-500/20'
     },
     {
-      icon: TrendingUp,
-      title: 'Minimum Requirements',
+      icon: Scale,
+      title: 'Collateral',
       items: [
-        'Minimum $100,000 collateral',
-        'Maintain 105% collateralization',
-        'Monthly reporting obligations'
+        'Collateral verified by fingerprint',
+        'No minimum collateral required',
+        'Based on "quid pro quo" principle'
       ],
       color: 'from-green-500/10 to-green-600/10',
       borderColor: 'from-green-500/30 to-green-600/30',
@@ -47,7 +47,7 @@
       glowColor: 'shadow-green-500/20'
     }
   ];
-  
+
   $: if (intersecting) {
     gsap.from('.req-card', {
       y: 30,
@@ -67,27 +67,27 @@
       <div class="absolute bottom-32 right-20 w-64 h-64 bg-purple-200 rounded-full mix-blend-multiply filter blur-3xl opacity-15 animate-pulse" style="animation-delay: 3s;"></div>
       <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-cyan-200 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-pulse" style="animation-delay: 1.5s;"></div>
     </div>
-    
+
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
       <div class="text-center mb-16">
         <h2 class="text-4xl font-bold mb-4">Minter Requirements</h2>
         <p class="text-xl text-gray-600 max-w-2xl mx-auto">
-          Join our network of trusted minting entities
+          Entities can become minters, subject to security and stability requirements
         </p>
       </div>
-      
+
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
         {#each requirements as req}
           <div class="req-card group relative overflow-hidden rounded-2xl">
             <!-- Base glass morphism background -->
             <div class="absolute inset-0 bg-white/80 backdrop-blur-md border border-white/30 shadow-lg rounded-2xl"></div>
-            
+
             <!-- Hover gradient overlay - properly contained -->
             <div class="absolute inset-0 bg-gradient-to-br {req.color} opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl"></div>
-            
+
             <!-- Hover border glow - properly contained -->
             <div class="absolute inset-0 rounded-2xl border border-transparent bg-gradient-to-br {req.borderColor} opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-            
+
             <!-- Content container -->
             <div class="relative z-10 p-8 transition-all duration-300 group-hover:scale-[1.02]">
               <!-- Icon container -->
@@ -97,10 +97,10 @@
                   <svelte:component this={req.icon} class="w-6 h-6 {req.iconColor} transition-transform duration-300 group-hover:scale-110" />
                 </div>
               </div>
-              
+
               <!-- Title -->
               <h3 class="text-xl font-bold mb-4 text-gray-900 transition-colors duration-300">{req.title}</h3>
-              
+
               <!-- Requirements list -->
               <ul class="space-y-3">
                 {#each req.items as item}
@@ -113,18 +113,18 @@
                 {/each}
               </ul>
             </div>
-            
+
             <!-- Subtle inner shadow for depth -->
             <div class="absolute inset-0 rounded-2xl shadow-inner opacity-0 group-hover:opacity-20 transition-opacity duration-300 pointer-events-none"></div>
           </div>
         {/each}
       </div>
-      
+
       <!-- Additional info -->
       <div class="mt-16 text-center">
         <div class="inline-flex items-center space-x-2 bg-white/70 backdrop-blur-sm rounded-full px-6 py-3 border border-white/40 shadow-lg">
           <div class="w-2 h-2 bg-primary rounded-full animate-pulse"></div>
-          <span class="text-sm font-medium text-gray-700">Secure • Transparent • Compliant</span>
+          <span class="text-sm font-medium text-gray-700">Secure • Unstoppable • Decentralized</span>
         </div>
       </div>
     </div>
