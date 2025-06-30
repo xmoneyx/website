@@ -28,7 +28,7 @@
     },
     {
       question: 'What is the Aggregated Balance and how is it calculated?',
-      answer: 'The Aggregated Balance represents the total value of all reserve assets held by our custodians. It is calculated by summing all settled incoming and outgoing transfers, providing a real-time snapshot of the funds backing 𐆖 tokens. These assets are tracked per fiat currency and are not mixed with other currencies, although we may also hold them in digital form.'
+      answer: 'The Aggregated Balance represents the total value of all reserve assets held by our custodians. It is calculated by summing all settled incoming and outgoing transfers, providing a real-time snapshot of the funds backing 𐆖 tokens. These assets are tracked per fiat currency and are not mixed with other currencies, although we may also hold them in digital form. The aggregated balance is represented by a special fingerprint, which consists of all custodial fingerprints combined. All fingerprints are available for verification in the Transparency Check section.'
     },
     {
       question: 'Why should I believe in fingerprint audits?',
