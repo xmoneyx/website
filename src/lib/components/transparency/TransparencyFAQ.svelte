@@ -31,6 +31,14 @@
       answer: 'The Aggregated Balance represents the total value of all reserve assets held by our custodians. It is calculated by summing all settled incoming and outgoing transfers, providing a real-time snapshot of the funds backing 𐆖 tokens. These assets are tracked per fiat currency and are not mixed with other currencies, although we may also hold them in digital form. The aggregated balance is represented by a special fingerprint, which consists of all custodial fingerprints combined. All fingerprints are available for verification in the Transparency Check section.'
     },
     {
+      question: 'Do we use a minting pool?',
+      answer: 'No, we do not use a minting pool. Instead, we use a special algorithm to calculate the amount of 𐆖 tokens that can be minted based on the reserve assets held by our custodians. This algorithm ensures that the system remains fully collateralized at all times. In contrast to other currencies, which are pre-minted and then distributed, our circulating balance is always equal to the total balance of tokens.'
+    },
+    {
+      question: 'Can we mint CBDCs?',
+      answer: 'Yes, we can mint CBDCs. Our software platform can connect directly to the central bank of the country where the 𐆖 token is issued. We can mint CBDCs on demand, and the minting process is fully transparent and auditable. We offer the CBDC minting service as either a high-availability cloud solution or an on-premise solution.'
+    },
+    {
       question: 'Why should I believe in fingerprint audits?',
       answer: 'The fingerprint-based audits provide a higher level of assurance because every issued 𐆖 token is backed by a traceable financial proof. This creates a transparent and verifiable system where you can confirm the integrity of our reserves yourself by searching for any fingerprint in the Transparency Check section.'
     },
