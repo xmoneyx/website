@@ -4,6 +4,12 @@
   let selectedAsset = 'USD𐆖';
   const assets = ['USD𐆖'];
 
+  // Fingerprint type: main and optional sub-fingerprints
+  type FingerprintTree = {
+    main: string;
+    subs?: string[];
+  };
+
   // Function to format date to local timezone without seconds
   function formatLocalDateTime(date: Date): string {
     return date.toLocaleString(undefined, {
@@ -17,22 +23,35 @@
   }
 
   // Generate audit data for USD𐆖 only with proper local time formatting
-  const auditData: Record<string, { dateTime: string; totalAmount: number; fingerprint: string }[]> = {
+  const auditData: Record<string, { dateTime: string; totalAmount: number; fingerprint: FingerprintTree }[]> = {
     'USD𐆖': [
       {
         dateTime: formatLocalDateTime(new Date('2025-06-29T14:30:00')),
         totalAmount: 100000000,
-        fingerprint: 'x-7f8a9b2c4d5e6f708192a3b4c5d6e7f8091a2b3c'
+        fingerprint: {
+          main: 'x-7f8a9b2c4d5e6f708192a3b4c5d6e7f8091a2b3c',
+          subs: [
+            'x-7f8a9b2c4d5e6f708192a3b4c5d6e7f8091a2b3b',
+            'x-7f8a9b2c4d5e6f708192a3b4c5d6e7f8091a2b3a'
+          ]
+        }
       },
       {
         dateTime: formatLocalDateTime(new Date('2025-06-29T14:30:00')),
         totalAmount: 95000000,
-        fingerprint: 'x-2d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f70'
+        fingerprint: {
+          main: 'x-2d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f70'
+        }
       },
       {
         dateTime: formatLocalDateTime(new Date('2025-06-29T14:30:00')),
         totalAmount: 97000000,
-        fingerprint: 'x-8192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4'
+        fingerprint: {
+          main: 'x-8192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4',
+          subs: [
+            'x-8192a3b4c5d6e7f8091a2b3b'
+          ]
+        }
       }
     ]
   };
@@ -81,8 +100,8 @@
           <thead>
             <tr class="border-b border-gray-200 bg-gray-50">
               <th class="px-6 py-4 text-left font-semibold text-gray-700">Date & Time (Local)</th>
-              <th class="px-6 py-4 text-left font-semibold text-gray-700">Agregated Balance</th>
-              <th class="px-6 py-4 text-left font-semibold text-gray-700">Fingerprint</th>
+              <th class="px-6 py-4 text-left font-semibold text-gray-700">Aggregated Balance</th>
+              <th class="px-6 py-4 text-left font-semibold text-gray-700">Fingerprints</th>
             </tr>
           </thead>
           <tbody>
@@ -93,8 +112,18 @@
                   {audit.totalAmount.toLocaleString()}
                 </td>
                 <td class="px-6 py-4">
-                  <code class="text-xs bg-gray-100 px-3 py-2 rounded font-mono block overflow-x-auto select-all">
-                    {audit.fingerprint}
+                  <code class="text-xs bg-gray-100 px-3 py-2 rounded font-mono block overflow-x-auto">
+                    <span class="select-all">{audit.fingerprint.main}</span>
+                    {#if audit.fingerprint.subs}
+                      {#each audit.fingerprint.subs as sub, j}
+                        <div>
+                          {j < audit.fingerprint.subs.length - 1
+                            ? `├─ `
+                            : `└─ `}
+                          <span class="select-all">{sub}</span>
+                        </div>
+                      {/each}
+                    {/if}
                   </code>
                 </td>
               </tr>
