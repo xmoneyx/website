@@ -12,15 +12,15 @@
   const faqs = [
     {
       question: 'What is Money𐆖?',
-      answer: 'Money𐆖 is a next-generation digital currency designed to be stable, decentralized, and programmable. It combines the benefits of traditional money with the innovation of blockchain technology. Unlike CBDCs, Money𐆖 is not state-issued; it is a community-driven, permissionless, and open-source project. Important difference is that this tokens are programmable and can be used as a stable store of value, and as a medium of exchange.'
+      answer: 'Money𐆖 is a next-generation digital currency designed to be stable, decentralized, and programmable. It combines the benefits of traditional money with the innovation of blockchain technology. Unlike CBDCs, Money𐆖 is not state-issued; it is a community-driven, permissionless, and open-source project. Important difference is that these tokens are programmable and can be used as a stable store of value, and as a medium of exchange.'
     },
     {
       question: 'How does Money𐆖 audit?',
-      answer: 'Money𐆖 uses an advanced fingerprint auditing system that operates independently of traditional manual audits. Instead of relying on third-party attestations, it generates cryptographic fingerprints from verifiable financial proofs—such as bank statements, transaction records, or other identifiers not in our custody (SEPA, SWIFT, ACH, etc.). Each proof is uniquely identified using data like message IDs, account ID, or transaction IDs directly from the source. These identifiers are transformed into fingerprints and bundled with metadata, such as timestamps and origin details. The resulting data packets are published and can be traced back to their source via the fingerprint, ensuring tamper-evident, verifiable backing for every 𐆖 token in circulation.'
+      answer: 'Money𐆖 uses an advanced fingerprint auditing system that operates independently of traditional manual audits. Instead of relying on third-party attestations, it generates cryptographic fingerprints from verifiable financial proofs—such as bank statements, transaction records, or other identifiers not in the custody (SEPA, SWIFT, ACH, etc.). Each proof is uniquely identified using data like message IDs, account ID, or transaction IDs directly from the source. These identifiers are transformed into fingerprints and bundled with metadata, such as timestamps and origin details. The resulting data packets are published and can be traced back to their source via the fingerprint, ensuring tamper-evident, verifiable backing for every 𐆖 token in circulation.'
     },
     {
       question: 'How risky is the Money𐆖 system?',
-      answer: 'While Money𐆖 is designed to be stable, it is not entirely risk-free. Automated fingerprint-based audits help prevent manipulation, and all markets are backed 1:1. However, due to the decentralized nature of the system, third parties may offer different prices or may choose not to convert back to fiat. Please, note that we operating with digital alternatives of fiat currencies also - such as stables or CBDCs.'
+      answer: 'While Money𐆖 is designed to be stable, it is not entirely risk-free. Automated fingerprint-based audits help prevent manipulation, and all markets are backed 1:1. However, due to the decentralized nature of the system, third parties may offer different prices or may choose not to convert back to fiat. Please, note that digital alternatives of fiat currencies are also operated with - such as stables or CBDCs.'
     },
     {
       question: 'Are Money𐆖 tokens considered securities?',
@@ -36,7 +36,11 @@
     },
     {
       question: 'Can I deposit other fiat currency than settlement equivalent?',
-      answer: 'Yes, you can deposit fiat currencies other than the settlement currency. However, you will be charged a fee for the conversion. Official exchange rates are used for the conversion, and additional fees will be applied. Please refer to the "Fx Rates" section for more information. We reserve the right to reject any deposit that does not meet our risk management criteria.'
+      answer: 'Yes, you can deposit fiat currencies other than the settlement currency. However, you will be charged a fee for the conversion. Official exchange rates are used for the conversion, and additional fees will be applied. Please refer to the "Fx Rates" section for more information. The right to reject any deposit that does not meet risk management criteria is reserved.'
+    },
+    {
+      question: 'Can we mint CBDCs?',
+      answer: 'Yes, CBDCs can be minted. The platform can connect directly to the central bank of the country where the token is issued. CBDCs can be minted on demand, and the minting process is fully transparent and auditable. The CBDC minting service is offered as either a high-availability cloud solution or an on-premise solution. Each CBDC provider receives a unique fingerprint prefix for their minting process, in accordance with ISO 3166-1 alpha-3 (countries outside the standard will be assigned a custom prefix). The currency symbol and its parameters are fully customizable.'
     }
   ];
 

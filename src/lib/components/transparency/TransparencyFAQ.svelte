@@ -12,7 +12,7 @@
   const faqs = [
    {
       question: 'How does Money𐆖 audit?',
-      answer: 'Money𐆖 uses an advanced fingerprint auditing system that operates independently of traditional manual audits. Instead of relying on third-party attestations, it generates cryptographic fingerprints from verifiable financial proofs—such as bank statements, transaction records, or other identifiers not in our custody (SEPA, SWIFT, ACH, etc.). Each proof is uniquely identified using data like message IDs, account ID, or transaction IDs directly from the source. These identifiers are transformed into fingerprints and bundled with metadata, such as timestamps and origin details. The resulting data packets are published and can be traced back to their source via the fingerprint, ensuring tamper-evident, verifiable backing for every 𐆖 token in circulation.'
+      answer: 'Money𐆖 uses an advanced fingerprint auditing system that operates independently of traditional manual audits. Instead of relying on third-party attestations, it generates cryptographic fingerprints from verifiable financial proofs—such as bank statements, transaction records, or other identifiers not in the custody (SEPA, SWIFT, ACH, etc.). Each proof is uniquely identified using data like message IDs, account ID, or transaction IDs directly from the source. These identifiers are transformed into fingerprints and bundled with metadata, such as timestamps and origin details. The resulting data packets are published and can be traced back to their source via the fingerprint, ensuring tamper-evident, verifiable backing for every 𐆖 token in circulation.'
     },
     {
       question: 'How often are audits conducted?',
@@ -24,32 +24,32 @@
     },
     {
       question: 'What types of audits are conducted?',
-      answer: 'We conduct two main types of audits: Custodial and Balance (Summary). Custodial audits verify reserves held with our custodians by checking and fingerprinting the balance during each cycle. Balance audits verify total reserve amounts against official records, such as bank statements and transaction histories. Custodial audit consist of all custodial assets per currency from all sources and you will get breakdown while verification.'
+      answer: 'We conduct two main types of audits: Custodial and Balance (Summary). Custodial audits verify reserves held with the custodians by checking and fingerprinting the balance during each cycle. Balance audits verify total reserve amounts against official records, such as bank statements and transaction histories. Custodial audit consist of all custodial assets per currency from all sources and you will get breakdown while verification.'
     },
     {
       question: 'What is the Aggregated Balance and how is it calculated?',
-      answer: 'The Aggregated Balance represents the total value of all reserve assets held by our custodians. It is calculated by summing all settled incoming and outgoing transfers, providing a real-time snapshot of the funds backing 𐆖 tokens. These assets are tracked per fiat currency and are not mixed with other currencies, although we may also hold them in digital form. The aggregated balance is represented by a special fingerprint, which consists of all custodial fingerprints combined. All fingerprints are available for verification in the Transparency Check section.'
+      answer: 'The Aggregated Balance represents the total value of all reserve assets held by the custodians. It is calculated by summing all settled incoming and outgoing transfers, providing a real-time snapshot of the funds backing 𐆖 tokens. These assets are tracked per fiat currency and are not mixed with other currencies, although they may also be held in digital form. The aggregated balance is represented by a special fingerprint, which consists of all custodial fingerprints combined. All fingerprints are available for verification in the Transparency Check section.'
     },
     {
-      question: 'Do we use a minting pool?',
-      answer: 'No, we do not use a minting pool. Instead, we use a special algorithm to calculate the amount of 𐆖 tokens that can be minted based on the reserve assets held by our custodians. This algorithm ensures that the system remains fully collateralized at all times. In contrast to other currencies, which are pre-minted and then distributed, our circulating balance is always equal to the total balance of tokens.'
-    },
-    {
-      question: 'Can we mint CBDCs?',
-      answer: 'Yes, we can mint CBDCs. Our software platform can connect directly to the central bank of the country where the 𐆖 token is issued. We can mint CBDCs on demand, and the minting process is fully transparent and auditable. We offer the CBDC minting service as either a high-availability cloud solution or an on-premise solution.'
+      question: 'What is the structure of the fingerprints?',
+      answer: 'The fingerprint is a unique identifier for each balance, not relying on us, but connected directly to the custodial ID. There is a "main" aggregated fingerprint for all balances, and a fingerprint for each custodial service, organized in a tree structure. The aggregated fingerprint is based on all IDs from the tree. This ensures that the fingerprint cannot be manipulated by adding or removing IDs from the structure.'
     },
     {
       question: 'Why should I believe in fingerprint audits?',
-      answer: 'The fingerprint-based audits provide a higher level of assurance because every issued 𐆖 token is backed by a traceable financial proof. This creates a transparent and verifiable system where you can confirm the integrity of our reserves yourself by searching for any fingerprint in the Transparency Check section.'
+      answer: 'The fingerprint-based audits provide a higher level of assurance because every issued 𐆖 token is backed by a traceable financial proof. This creates a transparent and verifiable system where you can confirm the integrity of the reserves yourself by searching for any fingerprint in the Transparency Check section.'
     },
     {
       question: 'What if I have doubts about a fingerprint?',
-      answer: 'If you have questions about a specific fingerprint, we can conduct a manual investigation. Transaction records are stored on-demand and are available for download. Please note that we do not store any personal data, and such data is not available for download. For assistance, contact us at audit@moneyx.forex. Please note that a fee of 1,000 USD𐆖 is charged for each fingerprint investigation.',
+      answer: 'If you have questions about a specific fingerprint, a manual investigation can be conducted. Transaction records are stored on-demand and are available for download. Please note that no personal data is stored, and such data is not available for download. For assistance, contact our support team at audit@moneyx.forex. Please note that a fee of 1,000 USD𐆖 is charged for each fingerprint investigation.',
       note: 'You can download the <a href="/documents/moneyx-report.pdf" target="_blank" rel="noopener">Money𐆖 Report Template</a> to see the fields and descriptions that will be provided.'
     },
     {
+      question: 'Do we use a minting pool?',
+      answer: 'No, a minting pool is not used. Instead, a special algorithm is used to mint the required amount of 𐆖 tokens on demand. This algorithm ensures that the system remains fully collateralized at all times. In contrast to other currencies, which are pre-minted and then distributed, we minimize custody risk by minting directly. The circulating balance is always equal to the total balance of tokens.'
+    },
+    {
       question: 'How to easily on/off-ramp fiat currencies?',
-      answer: 'The easiest way is to use available fiat on/off-ramp services. You can deposit fiat currencies and withdraw them as 𐆖 tokens. If you require larger amounts, please contact us at contact@moneyx.forex for assistance. Please note that a CorePass check will be conducted, and you will need to prepare your operational account with all required documents (KYC, PoA, contact details, etc.); AML, PEP, etc. check will be conducted as well. We reserve the right to reject any deposit that does not meet our risk management criteria.'
+      answer: 'The easiest way is to use available fiat on/off-ramp services. Fiat currencies can be deposited and withdrawn as 𐆖 tokens. If larger amounts are required, please contact our support team at contact@moneyx.forex for assistance. Please note that a CorePass check will be conducted, and you will need to prepare your operational account with all required documents (KYC, PoA, contact details, etc.); AML, PEP, etc. checks will also be conducted. The right to reject any deposit that does not meet risk management criteria is reserved.'
     }
   ];
 
