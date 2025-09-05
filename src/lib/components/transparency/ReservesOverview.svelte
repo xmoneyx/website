@@ -39,7 +39,7 @@
     },
     {
       label: 'Active Currencies',
-      value: 1,
+      value: 8,
       prefix: '',
       suffix: '',
       icon: Currency,

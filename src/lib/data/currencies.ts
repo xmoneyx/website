@@ -8,6 +8,8 @@ export type Currency = {
   decimals?: number;
 };
 
+// Full possible list of currencies
+// Will be filtered down to the currencies that are supported by the API
 export const currencies: Currency[] = [
   { code: 'AED', name: 'UAE Dirham', symbol: 'د.إ', flag: '🇦🇪' },
   { code: 'AFN', name: 'Afghan Afghani', symbol: '؋', flag: '🇦🇫' },
@@ -180,5 +182,8 @@ export const currencies: Currency[] = [
 ];
 
 export const exchangeCurrencies = [
-  { code: 'USDX', name: 'USD𐆖', flag: '🇺🇸' }
+  { code: 'USDX', name: 'USD𐆖', flag: '🇺🇸' },
+  { code: 'CNYX', name: 'CNY𐆖', flag: '🇨🇳' },
+  { code: 'RUBX', name: 'RUB𐆖', flag: '🇷🇺' },
+  { code: 'THBX', name: 'THB𐆖', flag: '🇹🇭' },
 ];

@@ -258,7 +258,7 @@
           <!-- Stats overlay -->
           <div class="absolute top-6 right-6 bg-white/90 backdrop-blur-sm rounded-lg p-4 shadow-lg">
             <div class="text-sm text-gray-600 mb-1">Forex Coverage</div>
-            <div class="text-2xl font-bold text-primary">150+</div>
+            <div class="text-2xl font-bold text-primary">700+</div>
             <div class="text-xs text-gray-500">Currencies</div>
           </div>
         </div>
