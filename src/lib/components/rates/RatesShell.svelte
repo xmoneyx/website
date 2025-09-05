@@ -189,7 +189,7 @@
         <div>
           <h2 class="text-xl font-semibold mb-2">Exchange Rate Calculation Model</h2>
           <p>
-            The exchange rates displayed here are calculated using the Exponential Moving Average (EMA) method. This approach gives greater weight to recent price data, allowing for faster trend detection. By emphasizing current market movements, EMA provides a more accurate representation of present conditions in the currency markets. For all calculations, the ceiling rounding method is applied to always round up and ensure no loss of funds due to decimal precision.
+            The exchange rates displayed here are calculated using bid and ask prices without market fees. This approach ensures the most precise rate for current market conditions. We recommend adding additional fees to cover market fees or rate fluctuations. For cryptocurrency rates, we use a weighted average calculation to obtain the most accurate rate and avoid manipulation due to market volatility. For all calculations within operations, the ceiling rounding method is applied, which always rounds up to ensure no loss of funds due to decimal precision.
           </p>
         </div>
       </div>

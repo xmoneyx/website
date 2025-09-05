@@ -17,7 +17,7 @@
       glowColor: 'shadow-blue-500/20'
     },
     {
-      value: '1',
+      value: '2',
       label: 'On-ramp',
       description: 'On-ramp providers',
       color: 'from-green-500/10 to-green-600/10',
@@ -33,7 +33,7 @@
       glowColor: 'shadow-yellow-500/20'
     },
     {
-      value: '150+',
+      value: '700+',
       label: 'Forex Pairs',
       description: 'Supported',
       color: 'from-purple-500/10 to-purple-600/10',
