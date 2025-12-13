@@ -10,7 +10,7 @@
       </h2>
 
       <p class="text-xl text-gray-600 leading-relaxed mb-8">
-        Money𐆖 is a decentralized, unstoppable payment system backed by real-world fiat through multi-source proof-of-ownership. Each token (e.g., USD𐆖) is programmable, allowing secure and transparent issuance tied to verified fiat reserves. Trust is enforced not by third parties, but by automated fingerprint-based audits - eliminating any possibility of man-in-the-middle interference.
+        Money𐆖 is a decentralized, unstoppable payment system backed by real-world fiat through multi-source proof-of-ownership. Each token (e.g., USD𐆖) is programmable, allowing secure and transparent issuance tied to verified fiat reserves. Trust is enforced not by third parties, but by real-time reserves verification - eliminating any possibility of man-in-the-middle interference.
       </p>
 
       <a href="https://ping.exchange"

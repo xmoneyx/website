@@ -5,7 +5,7 @@
     {
       title: 'Mint',
       icon: Pickaxe,
-      description: 'Money𐆖 is powered by fingerprint-driven proof-of-funds with oracle fingerprinting and timestamping, ensuring zero-trust verification of fiat backing. Transparent, decentralized. Anyone can become a minter!',
+      description: 'Money𐆖 is powered by real-time reserves verification, ensuring zero-trust verification of fiat backing. Transparent, decentralized. Anyone can become a minter!',
       color: 'from-purple-500 to-pink-500'
     },
     {

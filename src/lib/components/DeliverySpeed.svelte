@@ -1,6 +1,6 @@
 <script lang="ts">
   import gsap from 'gsap';
-  import { Wifi, Radio, Satellite } from 'lucide-svelte';
+  import { Wifi, Radio, Network } from 'lucide-svelte';
   import IntersectionObserver from 'svelte-intersection-observer/IntersectionObserver.svelte';
 
   let element: HTMLElement;
@@ -8,10 +8,19 @@
 
   const deliveryMethods = [
     {
+      title: 'Via 0G Network',
+      icon: Network,
+      times: ['3s', '7s', '42s'],
+      positions: ['7.1%', '30%', '100%'], // 3s slightly right, 7s in middle, 42s at end
+      labels: ['Broadcast', 'Confirm', 'Verify'],
+      description: 'From 0G streaming to full verification.',
+      color: 'from-orange-500 to-red-500'
+    },
+    {
       title: 'Via Internet',
       icon: Wifi,
       times: ['0s', '7s', '42s'],
-      positions: ['0%', '50%', '100%'], // 0s at start, 7s in middle, 42s at end
+      positions: ['0%', '30%', '100%'], // 0s at start, 7s in middle, 42s at end
       labels: ['Broadcast', 'Confirm', 'Verify'],
       description: 'From instant broadcast to full verification.',
       color: 'from-blue-500 to-cyan-500'
@@ -21,19 +30,10 @@
       subtitle: '(Longest Range)',
       icon: Radio,
       times: ['3s', '7s', '42s'],
-      positions: ['7.1%', '50%', '100%'], // 3s slightly right, 7s in middle, 42s at end
+      positions: ['7.1%', '30%', '100%'], // 3s slightly right, 7s in middle, 42s at end
       labels: ['Time on Air', 'Confirm', 'Verify'],
       description: 'From Time on Air to full verification.',
       color: 'from-purple-500 to-pink-500'
-    },
-    {
-      title: 'Via LEO Satellites & Luna°',
-      icon: Satellite,
-      times: ['10s', '42s', '15–90 min'],
-      positions: ['23.8%', '50%', '100%'], // 10s further right, 42s in middle, 15-90min at end
-      labels: ['Transmit', 'Verify', 'Global Delivery'],
-      description: 'From initial transmission to full verification and global delivery.',
-      color: 'from-orange-500 to-red-500'
     }
   ];
 
