@@ -56,7 +56,7 @@
         </h1>
 
         <p class="minting-subtitle text-xl text-gray-600 mb-8 leading-relaxed">
-          Mint fresh Money𐆖 with digitally audited collateral, verified by time-stamped cryptographic fingerprints.
+          Mint fresh Money𐆖 with real-time reserves verification.
         </p>
 
         <div class="flex items-center space-x-2 text-lg font-medium text-primary mb-8">
@@ -87,11 +87,11 @@
           </div>
           <div class="absolute -bottom-4 -left-4 w-16 h-16 bg-blue-400 rounded-full
                       flex items-center justify-center shadow-lg animate-pulse animation-delay-400">
-            <span class="text-2xl text-white font-bold">€</span>
+            <span class="text-2xl text-white font-bold">¥</span>
           </div>
           <div class="absolute top-1/2 -left-8 transform -translate-y-1/2 w-16 h-16 bg-red-400 rounded-full
                       flex items-center justify-center shadow-lg animate-pulse animation-delay-200">
-            <span class="text-2xl text-white font-bold">₣</span>
+            <span class="text-2xl text-white font-bold">₽</span>
           </div>
         </div>
       </div>

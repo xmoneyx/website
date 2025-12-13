@@ -45,7 +45,7 @@
       </h1>
 
       <p class="text-xl md:text-2xl text-gray-600 mb-12 max-w-3xl mx-auto leading-relaxed">
-        Stable, decentralized, and programmable — built for speed, security, and seamless PayTo executions.
+        Stable, decentralized, and programmable STA1 Token.<br />Built for speed, security, and seamless PayTo executions.
       </p>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto mb-12">

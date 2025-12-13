@@ -3,7 +3,6 @@
   import ReservesOverview from '$lib/components/transparency/ReservesOverview.svelte';
   import LiveReserves from '$lib/components/transparency/LiveReserves.svelte';
   import TransparencyCheck from '$lib/components/transparency/TransparencyCheck.svelte';
-  import AuditHistory from '$lib/components/transparency/AuditHistory.svelte';
   import ProofOfReserves from '$lib/components/transparency/ProofOfReserves.svelte';
   import TransparencyFAQ from '$lib/components/transparency/TransparencyFAQ.svelte';
 </script>
@@ -16,7 +15,6 @@
 <TransparencyHero />
 <ReservesOverview />
 <LiveReserves />
-<AuditHistory />
 <TransparencyFAQ />
 <TransparencyCheck />
 <ProofOfReserves />

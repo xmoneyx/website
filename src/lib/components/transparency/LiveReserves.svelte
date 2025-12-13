@@ -156,18 +156,6 @@
               Tokens in circulation
             </div>
           </div>
-
-          <!-- Verification Status -->
-          <div class="bg-blue-50 border border-blue-200 rounded-xl p-4">
-            <div class="flex items-center justify-between">
-              <span class="text-sm font-semibold text-blue-700">Latest Fingerprint</span>
-            </div>
-            <div class="mt-1 text-xs text-blue-600">
-              <code class="text-xs border border-blue-100 p-2 rounded font-mono block overflow-x-auto select-all bg-blue-50">
-                x-7f8a9b2c4d5e6f708192a3b4c5d6e7f8091a2b3c
-              </code>
-            </div>
-          </div>
         </div>
       </div>
     </div>
@@ -187,7 +175,7 @@
           <div>
             <h5 class="font-bold text-gray-900 mb-2">Asset Reserves</h5>
             <p class="text-gray-600 text-sm leading-relaxed">
-              Asset reserves represent the total value of assets held for the backing of the digital tokens. This balance is updated every 5 minutes as funds are deposited and tokenized. It is possible for the reserve balance to be higher than the amount of tokens in circulation, as assets must be fully settled before tokens are minted.
+              Asset reserves represent the total value of assets held for the backing of the digital tokens.It is possible for the reserve balance to be higher than the amount of tokens in circulation, as assets must be fully settled before tokens are minted.
             </p>
           </div>
         </div>
@@ -200,7 +188,7 @@
           <div>
             <h5 class="font-bold text-gray-900 mb-2">Digital Tokens</h5>
             <p class="text-gray-600 text-sm leading-relaxed">
-              These are the digital tokens circulating on the blockchain. Each token represents exactly one unit of its corresponding underlying asset in fiat or digital form.
+              These are the digital tokens circulating on the blockchain. Each token represents exactly one unit of its corresponding underlying asset in fiat form.
             </p>
           </div>
         </div>

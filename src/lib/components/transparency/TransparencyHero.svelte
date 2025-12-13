@@ -30,7 +30,7 @@
       </h1>
 
       <p class="text-xl text-gray-600 max-w-3xl mx-auto mb-12">
-        𐆖 is redeemable 1:1 for fiat money or digital assets
+        𐆖 is redeemable 1:1 for fiat money; or digital assets
       </p>
 
       <!-- Trust badges -->
@@ -48,7 +48,7 @@
         <div class="trust-badge flex items-center space-x-3 bg-white rounded-full
                     px-6 py-3 shadow-lg border border-gray-100">
           <Lock size={24} class="text-purple-500" />
-          <span class="font-semibold">On-demand proofs</span>
+          <span class="font-semibold">Real-time proofs</span>
         </div>
       </div>
     </div>
