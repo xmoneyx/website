@@ -4,13 +4,13 @@
   const proofSteps = [
     {
       icon: Blend,
-      title: 'Collateralization',
-      description: "Assets are placed in reserve on a “Quid pro quo” basis."
+      title: 'Connection',
+      description: "Connected to Core Intra Banking network."
     },
     {
       icon: ShieldEllipsis,
-      title: 'Verification',
-      description: 'Collateralization is verified and a unique fingerprint is generated.'
+      title: 'Settlement',
+      description: 'Settled incoming and outgoing transfers.'
     },
     {
       icon: Coins,
@@ -20,7 +20,7 @@
     {
       icon: ScanText,
       title: 'Public Verification',
-      description: 'The fingerprint is made public and can be independently verified by anyone.'
+      description: 'The reserves can be independently verified by anyone.'
     }
   ];
 </script>
@@ -30,7 +30,7 @@
     <div class="max-w-3xl mx-auto text-center mb-12">
       <h2 class="text-3xl font-bold mb-4">Proof of Reserves</h2>
       <p class="text-xl text-gray-600">
-        Proof of reserves based on fingerprint
+        Proof of reserves in real-time
       </p>
     </div>
 
@@ -52,8 +52,7 @@
             <div class="hidden lg:block absolute top-1/2 left-full w-full h-0.5
                         bg-gray-300 -translate-y-1/2 z-0"
                  style="width: calc(100% - 1.5rem);">
-              <div class="absolute right-0 top-1/2 w-2 h-2 bg-gray-300
-                          rounded-full -translate-y-1/2"></div>
+              <div class="absolute right-0 top-1/2 w-2 h-2 bg-gray-300 rounded-full -translate-y-1/2"></div>
             </div>
           {/if}
         </div>

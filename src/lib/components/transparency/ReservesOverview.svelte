@@ -1,20 +1,10 @@
 <script lang="ts">
-  import { Currency, Clock, Cone } from 'lucide-svelte';
+  import { Currency, Cone } from 'lucide-svelte';
   import IntersectionObserver from 'svelte-intersection-observer/IntersectionObserver.svelte';
   import gsap from 'gsap';
 
   let element: HTMLElement;
   let intersecting: boolean;
-
-  // Fixed timestamp for the last audit (this would come from your API in real implementation)
-  const lastAuditTime = new Date('2025-06-29T14:30:00').toLocaleString(undefined, {
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-    timeZoneName: 'short'
-  });
 
   const stats = [
     {
@@ -27,19 +17,8 @@
       hasAnimation: true
     },
     {
-      label: 'Latest Audit',
-      value: 0,
-      prefix: '',
-      suffix: '',
-      icon: Clock,
-      color: 'from-blue-500 to-cyan-500',
-      isTime: true,
-      hasAnimation: false,
-      timeValue: lastAuditTime
-    },
-    {
       label: 'Active Currencies',
-      value: 8,
+      value: 4,
       prefix: '',
       suffix: '',
       icon: Currency,
@@ -60,7 +39,7 @@
 
     // Animate numbers (only for stats with animation enabled)
     stats.forEach((stat, i) => {
-      if (stat.hasAnimation && !stat.isTime) {
+      if (stat.hasAnimation) {
         gsap.to({ val: 0 }, {
           val: stat.value,
           duration: 2,
@@ -87,7 +66,7 @@
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <h2 class="text-3xl font-bold text-center mb-12">Reserves Overview</h2>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
         {#each stats as stat, i}
           <div class="stat-card bg-white rounded-2xl p-8 shadow-lg border border-gray-100">
             <div class="flex items-start justify-between mb-4">
@@ -98,15 +77,9 @@
             </div>
 
             <p class="text-sm text-gray-600 mb-2">{stat.label}</p>
-            {#if stat.isTime}
-              <p class="text-lg font-bold text-gray-900">
-                {stat.timeValue}
-              </p>
-            {:else}
-              <p id="stat-{i}" class="text-3xl font-bold text-gray-900">
-                {stat.prefix}{stat.hasAnimation ? '0' : stat.value.toLocaleString()}{stat.suffix}
-              </p>
-            {/if}
+            <p id="stat-{i}" class="text-3xl font-bold text-gray-900">
+              {stat.prefix}{stat.hasAnimation ? '0' : stat.value.toLocaleString()}{stat.suffix}
+            </p>
           </div>
         {/each}
       </div>

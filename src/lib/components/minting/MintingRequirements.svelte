@@ -11,9 +11,10 @@
       icon: ShieldUser,
       title: 'Requirements',
       items: [
+        'ORIC Holder',
         'KYC/KYB verification via CorePass',
-        'Send digital or fiat assets before minting',
-        'Pay applicable fees'
+        'Connected to Core Intra Banking network (We can assist you with it)',
+        'Setup the opperational fee structure'
       ],
       color: 'from-blue-500/10 to-blue-600/10',
       borderColor: 'from-blue-500/30 to-blue-600/30',
@@ -26,7 +27,8 @@
       items: [
         'Mint on demand for any supported Money𐆖 currency',
         'Propose new 𐆖 fiat currencies',
-        'CBDC minting & fingerprinting available'
+        'CBDC minting available',
+        'PayPass available'
       ],
       color: 'from-purple-500/10 to-purple-600/10',
       borderColor: 'from-purple-500/30 to-purple-600/30',
@@ -35,11 +37,11 @@
     },
     {
       icon: Scale,
-      title: 'Collateral',
+      title: 'Legal',
       items: [
-        'Collateral verified by fingerprint',
         'No minimum collateral required',
-        'Based on "quid pro quo" principle'
+        'Based on "Quid pro quo" principle',
+        'ORIC Entity minting on-demand'
       ],
       color: 'from-green-500/10 to-green-600/10',
       borderColor: 'from-green-500/30 to-green-600/30',
@@ -72,7 +74,7 @@
       <div class="text-center mb-16">
         <h2 class="text-4xl font-bold mb-4">Minter Requirements</h2>
         <p class="text-xl text-gray-600 max-w-2xl mx-auto">
-          Entities can become minters, subject to security and stability requirements
+          ORIC entities can become minters, subject to security and stability requirements
         </p>
       </div>
 

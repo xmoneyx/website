@@ -15,8 +15,12 @@
       answer: 'Money𐆖 is a next-generation digital currency designed to be stable, decentralized, and programmable. It combines the benefits of traditional money with the innovation of blockchain technology. Unlike CBDCs, Money𐆖 is not state-issued; it is a community-driven, permissionless, and open-source project. Important difference is that these tokens are programmable and can be used as a stable store of value, and as a medium of exchange.'
     },
     {
+      question: 'What is STA1 Token?',
+      answer: 'STA1 Token is a fiat-backed stable token designed to maintain a 1:1 value with an existing real-world currency held in regulated custody. Each STA1 token in circulation is fully backed by an equivalent amount of actual fiat money deposited in custodial accounts, ensuring price stability and real asset support rather than algorithmic or fictional backing.'
+    },
+    {
       question: 'How does Money𐆖 audit?',
-      answer: 'Money𐆖 uses an advanced fingerprint auditing system that operates independently of traditional manual audits. Instead of relying on third-party attestations, it generates cryptographic fingerprints from verifiable financial proofs—such as bank statements, transaction records, or other identifiers not in the custody (SEPA, SWIFT, ACH, etc.). Each proof is uniquely identified using data like message IDs, account ID, or transaction IDs directly from the source. These identifiers are transformed into fingerprints and bundled with metadata, such as timestamps and origin details. The resulting data packets are published and can be traced back to their source via the fingerprint, ensuring tamper-evident, verifiable backing for every 𐆖 token in circulation.'
+      answer: 'Money𐆖 uses realtime providing of custody data from custodians to ensure the integrity of the system. Sometimes there are delays in the verification process, but it is fully transparent and auditable.'
     },
     {
       question: 'How risky is the Money𐆖 system?',

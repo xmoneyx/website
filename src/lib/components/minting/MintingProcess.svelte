@@ -9,26 +9,26 @@
   const steps = [
     {
       icon: FileCheck,
-      title: 'Collateralization',
-      description: 'Assets are placed in reserve on a “Quid pro quo” basis.',
+      title: 'ORIC Identification',
+      description: 'ORIC entity identification and verification.',
       color: 'from-blue-500 to-cyan-500'
     },
     {
       icon: Lock,
-      title: 'Verification',
-      description: 'Collateralization is verified and a unique fingerprint is generated.',
+      title: 'Core Banking Network',
+      description: 'Connected to Core Intra Banking network.',
       color: 'from-purple-500 to-pink-500'
     },
     {
       icon: Zap,
       title: 'Instant Minting',
-      description: 'Once verified, Money𐆖 tokens are minted nd transferred to wallet.',
+      description: 'Money𐆖 tokens are minted and transferred to the wallet on-demand.',
       color: 'from-orange-500 to-red-500'
     },
     {
       icon: CheckCircle,
       title: 'Transparency',
-      description: 'The fingerprint can be independently verified by anyone.',
+      description: 'The reserves can be independently verified by anyone.',
       color: 'from-green-500 to-emerald-500'
     }
   ];
@@ -61,7 +61,7 @@
       <div class="text-center mb-16">
         <h2 class="text-4xl font-bold mb-4">Minting Process</h2>
         <p class="text-xl text-gray-600 max-w-2xl mx-auto">
-          A secure, transparent process verified by fingerprints
+          A secure, transparent process verified by real-time reserves verification
         </p>
       </div>
 

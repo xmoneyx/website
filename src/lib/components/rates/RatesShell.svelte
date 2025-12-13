@@ -205,7 +205,7 @@
           <p class="mb-2">
             Access exchange rates programmatically using our public API endpoint. You can retrieve all rates for a base currency, or specify a target currency for a direct pair.
           </p>
-          <pre class="bg-gray-100 rounded-lg p-4 text-sm font-mono overflow-x-auto mb-2 select-all">GET <code class="select-all">{apiUrl}/api/v1/rates/<code>from</code>/<code>to</code></code></pre>
+          <pre class="bg-gray-100 rounded-lg p-4 text-sm font-mono overflow-x-auto mb-2 select-all">GET <code class="select-text">{apiUrl}/api/v1/rates/<code>from</code>/<code>to</code></code></pre>
           <ul class="text-gray-600 text-sm list-disc pl-5">
             <li><code>from</code> — The base currency code (e.g., <code>usdx</code>).</li>
             <li><code>to</code> — (Optional) The target currency code. If omitted, all rates for the base currency are returned.</li>
