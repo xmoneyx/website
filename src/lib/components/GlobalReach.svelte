@@ -281,12 +281,12 @@
           <div class="text-gray-600">High Availability</div>
         </div>
         <div class="text-center p-6 bg-white rounded-xl shadow-sm border border-gray-100">
-          <div class="text-3xl font-bold text-primary mb-2">Fingerprint</div>
-          <div class="text-gray-600">Based Audit</div>
+          <div class="text-3xl font-bold text-primary mb-2">Reserves Verification</div>
+          <div class="text-gray-600">Real-time</div>
         </div>
         <div class="text-center p-6 bg-white rounded-xl shadow-sm border border-gray-100">
-          <div class="text-3xl font-bold text-primary mb-2">100% via Lunaº</div>
-          <div class="text-gray-600">Global Coverage</div>
+          <div class="text-3xl font-bold text-primary mb-2">Delivery</div>
+          <div class="text-gray-600">Offline and Online</div>
         </div>
       </div>
 

@@ -24,7 +24,7 @@
     },
     {
       question: 'How risky is the Money𐆖 system?',
-      answer: 'While Money𐆖 is designed to be stable, it is not entirely risk-free. Automated fingerprint-based audits help prevent manipulation, and all markets are backed 1:1. However, due to the decentralized nature of the system, third parties may offer different prices or may choose not to convert back to fiat. Please, note that digital alternatives of fiat currencies are also operated with - such as stables or CBDCs.'
+      answer: 'While Money𐆖 is designed to be stable, it is not entirely risk-free. Automated real-time reserves verification helps prevent manipulation, and all markets are backed 1:1. However, due to the decentralized nature of the system, third parties may offer different prices or may choose not to convert back to fiat. Please, note that digital alternatives of fiat currencies are also operated with - such as stables or CBDCs.'
     },
     {
       question: 'Are Money𐆖 tokens considered securities?',

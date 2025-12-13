@@ -12,7 +12,7 @@
     {
       icon: Shield,
       title: 'Decentralized Security',
-      description: 'Money𐆖 uses fingerprint-based, tamper-evident proofs and distributed minting to eliminate manipulation—ensuring security is in your hands.',
+      description: 'Money𐆖 uses real-time reserves verification, tamper-evident proofs and distributed minting to eliminate manipulation—ensuring security is in your hands.',
       color: 'text-blue-600',
       bgColor: 'from-blue-500/10 to-blue-600/10',
       borderColor: 'from-blue-500/30 to-blue-600/30',
