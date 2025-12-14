@@ -16,7 +16,7 @@
     {
       icon: Lock,
       title: 'Core Banking Network',
-      description: 'Connected to Core Intra Banking network.',
+      description: 'Connected to Core Banking network or partner\'s platform.',
       color: 'from-purple-500 to-pink-500'
     },
     {

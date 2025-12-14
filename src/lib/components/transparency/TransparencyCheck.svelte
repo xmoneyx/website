@@ -26,19 +26,20 @@
     return `${year}-${month}-${day}T${hours}:${minutes}`;
   }
 
-  // Initialize with current date/time when currency is selected
+  // Initialize with current date/time when currency is selected (optional - can be left empty for latest)
   $: if (selectedCurrency && !selectedDateTime) {
     selectedDateTime = formatDateTimeLocal(new Date());
   }
 
-  $: isValidForm = selectedCurrency !== '' && selectedDateTime !== '';
+  $: isValidForm = selectedCurrency !== '';
 
   // Listen for verify-reserves event from Footer
   onMount(() => {
     const handleVerifyReserves = (e: CustomEvent) => {
-      if (e.detail?.currency && e.detail?.datetime) {
+      if (e.detail?.currency) {
         selectedCurrency = e.detail.currency;
-        selectedDateTime = e.detail.datetime;
+        // If datetime is provided, use it; otherwise leave empty for latest
+        selectedDateTime = e.detail.datetime || '';
         // Auto-trigger search after a short delay to ensure UI is updated
         setTimeout(() => {
           handleSearch();
@@ -60,10 +61,12 @@
     }
 
     searchedCurrency = selectedCurrency;
-    searchedDateTime = selectedDateTime;
+    searchedDateTime = selectedDateTime || 'latest';
 
     // TODO: Replace with API call
-    // Example: const response = await fetch(`/api/audit?currency=${selectedCurrency}&datetime=${selectedDateTime}`);
+    // If selectedDateTime is empty, API should return latest record
+    // Example: const url = selectedDateTime ? `/api/audit?currency=${selectedCurrency}&datetime=${selectedDateTime}` : `/api/audit?currency=${selectedCurrency}&latest=true`;
+    // const response = await fetch(url);
     // const data = await response.json();
     // foundRecord = data;
 
@@ -86,7 +89,7 @@
         Transparency Check
       </h2>
       <p class="text-xl text-gray-600">
-        Verify the integrity of the reserves by selecting the currency and date to verify
+        Verify the integrity of the reserves by selecting the currency and optionally a date (leave empty for latest)
       </p>
     </div>
 
@@ -164,18 +167,26 @@
                 </div>
               {:else if searchResult === 'not_found'}
                 <h3 class="text-lg font-bold text-red-800">Not Found</h3>
-                <p class="text-red-700 mt-1">No audit record found for {searchedCurrency} at {new Date(searchedDateTime).toLocaleString()}. Please check the currency and date, then try again. If you believe this should be a valid record, please contact us by email.</p>
+                <p class="text-red-700 mt-1">
+                  {#if searchedDateTime === 'latest'}
+                    No audit record found for {searchedCurrency} (latest). Please check the currency and try again. If you believe this should be a valid record, please contact us by email.
+                  {:else}
+                    No audit record found for {searchedCurrency} at {new Date(searchedDateTime).toLocaleString()}. Please check the currency and date, then try again. If you believe this should be a valid record, please contact us by email.
+                  {/if}
+                </p>
                 <div class="mt-4 space-y-2">
                   <div class="text-xs bg-gray-100/50 px-3 py-2 rounded font-mono">
                     <span class="font-semibold">Currency:</span> {searchedCurrency}
                   </div>
-                  <div class="text-xs bg-gray-100/50 px-3 py-2 rounded font-mono">
-                    <span class="font-semibold">Date & Time:</span> {new Date(searchedDateTime).toLocaleString()}
-                  </div>
+                  {#if searchedDateTime !== 'latest'}
+                    <div class="text-xs bg-gray-100/50 px-3 py-2 rounded font-mono">
+                      <span class="font-semibold">Date & Time:</span> {new Date(searchedDateTime).toLocaleString()}
+                    </div>
+                  {/if}
                 </div>
               {:else if searchResult === 'invalid'}
                 <h3 class="text-lg font-bold text-red-800">Invalid Input</h3>
-                <p class="text-red-700 mt-1">Please select a currency and date to verify.</p>
+                <p class="text-red-700 mt-1">Please select a currency to verify.</p>
               {/if}
             </div>
           </div>
