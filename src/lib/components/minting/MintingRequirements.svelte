@@ -13,7 +13,7 @@
       items: [
         'ORIC Holder',
         'KYC/KYB verification via CorePass',
-        'Connected to Core Intra Banking network (We can assist you with it)',
+        'Connected to Core Banking network (We can assist you with connection)',
         'Setup the opperational fee structure'
       ],
       color: 'from-blue-500/10 to-blue-600/10',
@@ -25,10 +25,10 @@
       icon: Sparkle,
       title: 'Minting',
       items: [
-        'Mint on demand for any supported Money𐆖 currency',
-        'Propose new 𐆖 fiat currencies',
+        'Mint on demand for any supported currency',
         'CBDC minting available',
-        'PayPass available'
+        'PayPass issuance available',
+        'PayTo Alliance membership available'
       ],
       color: 'from-purple-500/10 to-purple-600/10',
       borderColor: 'from-purple-500/30 to-purple-600/30',
@@ -39,9 +39,10 @@
       icon: Scale,
       title: 'Legal',
       items: [
-        'No minimum collateral required',
+        'Legal entity verification',
         'Based on "Quid pro quo" principle',
-        'ORIC Entity minting on-demand'
+        'ORIC Entity minting on-demand',
+        'US$ 300,000 refundable guarantee'
       ],
       color: 'from-green-500/10 to-green-600/10',
       borderColor: 'from-green-500/30 to-green-600/30',

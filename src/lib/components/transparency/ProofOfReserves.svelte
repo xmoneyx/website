@@ -5,7 +5,7 @@
     {
       icon: Blend,
       title: 'Connection',
-      description: "Connected to Core Intra Banking network."
+      description: "Connected to Core Banking network."
     },
     {
       icon: ShieldEllipsis,

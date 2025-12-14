@@ -1,6 +1,6 @@
 <script lang="ts">
   import {
-    Mail, ExternalLink, Zap, ArrowLeftRight, ChevronDown, Calendar
+    Mail, ExternalLink, Zap, ArrowLeftRight, ChevronDown
   } from 'lucide-svelte';
   import { onMount, onDestroy } from 'svelte';
   import { exchangeCurrencies } from '$lib/data/currencies';
@@ -33,26 +33,10 @@
   ];
 
   let selectedCurrency = '';
-  let selectedDateTime = '';
   let currentTime = '';
   let intervalId: ReturnType<typeof setInterval>;
 
-  // Format datetime-local input value
-  function formatDateTimeLocal(date: Date): string {
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, '0');
-    const day = String(date.getDate()).padStart(2, '0');
-    const hours = String(date.getHours()).padStart(2, '0');
-    const minutes = String(date.getMinutes()).padStart(2, '0');
-    return `${year}-${month}-${day}T${hours}:${minutes}`;
-  }
-
-  // Initialize with current date/time
-  $: if (selectedCurrency && !selectedDateTime) {
-    selectedDateTime = formatDateTimeLocal(new Date());
-  }
-
-  $: isValidForm = selectedCurrency !== '' && selectedDateTime !== '';
+  $: isValidForm = selectedCurrency !== '';
 
   function updateLocalTime() {
     const now = new Date();
@@ -83,10 +67,10 @@
     if (checkSection) {
       checkSection.scrollIntoView({ behavior: 'smooth' });
       // Dispatch a custom event for TransparencyCheck to listen to
+      // If datetime is not provided, API will assume latest
       window.dispatchEvent(new CustomEvent('verify-reserves', {
         detail: {
-          currency: selectedCurrency,
-          datetime: selectedDateTime
+          currency: selectedCurrency
         }
       }));
     }
@@ -120,11 +104,11 @@
       <div class="lg:ml-auto">
         <h3 class="text-lg font-semibold mb-4">Reserves Verification</h3>
         <p class="text-gray-500 text-sm mb-4">
-          Instantly verify the reserves by selecting the currency and date to verify.
+          Instantly verify the latest reserves by selecting the currency.
         </p>
-        <form on:submit={handleVerify} class="flex flex-col gap-3">
+        <form on:submit={handleVerify} class="flex flex-col sm:flex-row gap-3">
           <!-- Currency Dropdown -->
-          <div class="relative">
+          <div class="relative flex-1">
             <label for="footer-currency" class="absolute left-4 top-1/2 transform -translate-y-1/2 pointer-events-none">
               <span class="text-gray-400 text-sm">Currency</span>
             </label>
@@ -140,21 +124,6 @@
             </select>
             <ChevronDown class="absolute right-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400 pointer-events-none" />
           </div>
-
-          <!-- DateTime Picker (shown only when currency is selected) -->
-          {#if selectedCurrency}
-            <div class="relative">
-              <label for="footer-datetime" class="absolute left-4 top-1/2 transform -translate-y-1/2 pointer-events-none">
-                <Calendar class="w-5 h-5 text-gray-400" />
-              </label>
-              <input
-                id="footer-datetime"
-                type="datetime-local"
-                bind:value={selectedDateTime}
-                class="w-full pl-12 pr-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-primary transition-colors focus:shadow-[0_0_0_3px_rgba(99,91,255,0.1)]"
-              />
-            </div>
-          {/if}
 
           <button type="submit"
                   class="btn-primary whitespace-nowrap"
