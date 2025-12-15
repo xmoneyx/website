@@ -58,7 +58,7 @@
 
         <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-8 hover:shadow-xl transition-all duration-300">
           <div class="text-center">
-            <p class="text-sm text-gray-500 mb-2">Backed funds (Digital, Fiat)</p>
+            <p class="text-sm text-gray-500 mb-2">Backed Fiat</p>
             <p class="text-3xl font-bold text-gray-900">$ {formatNumber(backed)}</p>
           </div>
         </div>
