@@ -9,8 +9,8 @@
     },
     {
       icon: ShieldEllipsis,
-      title: 'Settlement',
-      description: 'Settled incoming and outgoing transfers.'
+      title: 'Clearing',
+      description: 'Coreclear to settle the transactions.'
     },
     {
       icon: Coins,

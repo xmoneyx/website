@@ -15,8 +15,8 @@
     },
     {
       icon: Lock,
-      title: 'Core Banking Network',
-      description: 'Connected to Core Banking network or partner\'s platform.',
+      title: 'Coreclear',
+      description: 'Connected to Core clearing house or partner\'s platform.',
       color: 'from-purple-500 to-pink-500'
     },
     {
