@@ -92,7 +92,7 @@
         Exchange Rates
       </h1>
       <p class="text-xl text-gray-600 max-w-3xl mx-auto mb-6">
-        Foreign exchange rates for Money𐆖
+        Foreign exchange rates for Money<span class="font-monetary">𐆖</span>
       </p>
       <div class="flex flex-row gap-6 justify-center mb-8">
         <a href="#calculation-model" class="flex items-center gap-2 text-primary hover:underline font-medium">
@@ -188,7 +188,7 @@
           <Calculator class="w-6 h-6 text-white" />
         </div>
         <div>
-          <h2 class="text-xl font-semibold mb-2">Exchange Rate Calculation Model</h2>
+          <h2 class="text-xl font-semibold mb-2">Calculation Model</h2>
           <p>
             The exchange rates displayed here are calculated using bid and ask prices without market fees. This approach ensures the most precise rate for current market conditions. We recommend adding additional fees to cover market fees or rate fluctuations. For cryptocurrency rates, we use a weighted average calculation to obtain the most accurate rate and avoid manipulation due to market volatility. For all calculations within operations, the ceiling rounding method is applied, which always rounds up to ensure no loss of funds due to decimal precision.
           </p>
@@ -207,7 +207,7 @@
           </p>
           <pre class="bg-gray-100 rounded-lg p-4 text-sm font-mono overflow-x-auto mb-2 select-all">GET <code class="select-text">{apiUrl}/api/v1/rates/<code>from</code>/<code>to</code></code></pre>
           <ul class="text-gray-600 text-sm list-disc pl-5">
-            <li><code>from</code> — The base currency code (e.g., <code>usdx</code>).</li>
+            <li><code>from</code> — The base currency code (e.g.: <code>usdx</code>).</li>
             <li><code>to</code> — (Optional) The target currency code. If omitted, all rates for the base currency are returned.</li>
           </ul>
         </div>

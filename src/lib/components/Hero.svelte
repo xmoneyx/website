@@ -41,7 +41,7 @@
   <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20">
     <div class="text-center">
       <h1 class="text-5xl md:text-7xl font-bold mb-6">
-        <span class="gradient-text">Money𐆖</span>
+        <span class="gradient-text">Money<span class="font-monetary">𐆖</span></span>
       </h1>
 
       <p class="text-xl md:text-2xl text-gray-600 mb-12 max-w-3xl mx-auto leading-relaxed">
@@ -52,7 +52,7 @@
         <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-8 hover:shadow-xl transition-all duration-300">
           <div class="text-center">
             <p class="text-sm text-gray-500 mb-2">Total circulation</p>
-            <p class="text-3xl font-bold text-gray-900">$𐆖 {formatNumber(circulation)}</p>
+            <p class="text-3xl font-bold text-gray-900">$<span class="font-monetary">𐆖</span> {formatNumber(circulation)}</p>
           </div>
         </div>
 
@@ -66,7 +66,7 @@
 
       <div class="flex flex-col sm:flex-row gap-4 justify-center">
         <a href="#features" class="btn-primary inline-flex items-center justify-center space-x-2 group shadow-lg">
-          <span>Discover 𐆖 in Your Money</span>
+          <span>Discover <span class="font-monetary">𐆖</span> in Your Money</span>
           <ArrowRight size={20} class="transition-transform group-hover:translate-x-1" />
         </a>
       </div>

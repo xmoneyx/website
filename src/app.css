@@ -33,6 +33,8 @@
   --font-family: "Arimo", serif;
   --font-family-arimo: "Arimo", serif;
   --font-code: Zephirum, monospace;
+  --font-monetary: "Arimo", serif, Zephirum;
+  --font-zephirum: Zephirum, serif;
 }
 
 html {
@@ -161,4 +163,9 @@ footer .navigation a:hover {
 
 footer .navigation a {
   color: inherit;
+}
+
+.dinarius:before {
+  content: "𐆖";
+  font-family: var(--font-monetary);
 }

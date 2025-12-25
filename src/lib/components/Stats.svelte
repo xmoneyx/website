@@ -11,7 +11,7 @@
     {
       value: '$2.1B+',
       label: 'Circulating Supply',
-      description: 'For all 𐆖 money',
+      description: 'Across all MoneyX',
       color: 'from-blue-500/10 to-blue-600/10',
       borderColor: 'from-blue-500/30 to-blue-600/30',
       glowColor: 'shadow-blue-500/20'

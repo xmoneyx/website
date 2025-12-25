@@ -5,19 +5,19 @@
     {
       title: 'Mint',
       icon: Pickaxe,
-      description: 'Money𐆖 is powered by real-time reserves verification, ensuring zero-trust verification of fiat backing. Transparent, decentralized. Anyone can become a minter!',
+      description: 'MoneyX is powered by real-time reserves verification, ensuring zero-trust verification of fiat backing. Transparent, decentralized. Anyone can become a minter!',
       color: 'from-purple-500 to-pink-500'
     },
     {
       title: 'Pay',
       icon: Zap,
-      description: 'With PayTo, anyone can send or receive 𐆖 instantly through fully decentralized, zero-downtime payments — no intermediaries, just seamless execution.',
+      description: 'With PayTo, anyone can send or receive X instantly through fully decentralized, zero-downtime payments — no intermediaries, just seamless execution.',
       color: 'from-blue-500 to-cyan-500'
     },
     {
       title: 'Trade',
       icon: Globe,
-      description: 'Ping Exchange, a Swiss-based platform, has listed 𐆖 as a stable market token - enabling seamless exchange with crypto. Fiat is also supported through alternative channels for acquiring or redeeming 𐆖.',
+      description: 'Ping Exchange, a Swiss-based platform, has listed MoneyX as a stable market token, enabling seamless exchange with crypto. Fiat is also supported through alternative channels for acquiring or redeeming MoneyX.',
       color: 'from-green-500 to-emerald-500'
     }
   ];

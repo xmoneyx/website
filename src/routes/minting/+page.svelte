@@ -6,8 +6,8 @@
 </script>
 
 <svelte:head>
-  <title>Minting - Money𐆖</title>
-  <meta name="description" content="Mint fresh Money𐆖 STA1 Token with digitally audited collateral, verified by real-time reserves verification." />
+  <title>Minting - MoneyX</title>
+  <meta name="description" content="Mint MoneyX STA1 Token with digitally audited collateral, verified by real-time reserves verification." />
 </svelte:head>
 
 <MintingHero />

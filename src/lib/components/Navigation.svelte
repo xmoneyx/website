@@ -40,7 +40,7 @@
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="flex h-16 items-center justify-between">
       <a href="/" class="flex items-center space-x-2">
-        <span class="text-2xl font-bold gradient-text">Money𐆖</span>
+        <span class="text-2xl font-bold gradient-text">Money<span class="font-monetary">𐆖</span></span>
       </a>
 
       <div class="hidden md:flex items-center space-x-8">
@@ -65,7 +65,7 @@
            target="_blank"
            rel="noopener noreferrer"
            class="btn-primary flex items-center space-x-2 !text-white">
-          Ramp 𐆖
+          Ramp&nbsp;<span class="font-monetary">𐆖</span>
         </a>
       </div>
 
@@ -101,7 +101,7 @@
            target="_blank"
            rel="noopener noreferrer"
            class="btn-primary block text-center mt-4 !text-white">
-          Ramp 𐆖
+          Ramp&nbsp;<span class="font-monetary">𐆖</span>
         </a>
       </div>
     </div>

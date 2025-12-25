@@ -11,8 +11,8 @@
 
   const faqs = [
    {
-      question: 'How does Money𐆖 audit?',
-      answer: 'Money𐆖 uses realtime providing of custody data from custodians to ensure the integrity of the system. Sometimes there are delays in the verification process, but it is fully transparent and auditable.'
+      question: 'How does MoneyX audit?',
+      answer: 'MoneyX uses realtime providing of custody data from custodians to ensure the integrity of the system. Sometimes there are delays in the verification process, but it is fully transparent and auditable.'
     },
     {
       question: 'How often are audits conducted?',
@@ -20,7 +20,7 @@
     },
     {
       question: 'Why are there sometimes more assets than tokens?',
-      answer: 'It is possible for reserve assets to temporarily exceed the supply of 𐆖 tokens. This happens because assets must be fully settled and verified before tokens are minted. This process ensures that the system remains fully collateralized at all times. If a transaction cannot be fully backed, it will be declined.'
+      answer: 'It is possible for reserve assets to temporarily exceed the supply of X tokens. This happens because assets must be fully settled and verified before tokens are minted. This process ensures that the system remains fully collateralized at all times. If a transaction cannot be fully backed, it will be declined.'
     },
     {
       question: 'What types of audits are conducted?',
@@ -28,7 +28,7 @@
     },
     {
       question: 'What is the Aggregated Balance and how is it calculated?',
-      answer: 'The Aggregated Balance represents the total value of all reserve assets held by the custodians. It is calculated by summing all settled incoming and outgoing transfers, providing a real-time snapshot of the funds backing 𐆖 tokens. These assets are tracked per fiat currency and are not mixed with other currencies.'
+      answer: 'The Aggregated Balance represents the total value of all reserve assets held by the custodians. It is calculated by summing all settled incoming and outgoing transfers, providing a real-time snapshot of the funds backing X tokens. These assets are tracked per fiat currency and are not mixed with other currencies.'
     },
     {
       question: 'Why should I believe in audits?',
@@ -36,7 +36,7 @@
     },
     {
       question: 'How to easily on/off-ramp fiat currencies?',
-      answer: 'The easiest way is to use available fiat on/off-ramp services. Fiat currencies can be deposited and withdrawn as 𐆖 tokens.'
+      answer: 'The easiest way is to use available fiat on/off-ramp services. Fiat currencies can be deposited and withdrawn as X tokens.'
     }
   ];
 
@@ -63,8 +63,8 @@
   <section bind:this={element} class="py-20">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-16">
-        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Audit FAQ</h2>
-        <p class="text-xl text-gray-600">Questions which may be asked about audits</p>
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">FAQ</h2>
+        <p class="text-xl text-gray-600">Frequently asked questions</p>
       </div>
 
       <div class="space-y-4">

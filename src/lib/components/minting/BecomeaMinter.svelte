@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { ArrowRight, Mail, MessageSquare } from 'lucide-svelte';
+  import { Mail } from 'lucide-svelte';
   import IntersectionObserver from 'svelte-intersection-observer/IntersectionObserver.svelte';
   import gsap from 'gsap';
 
@@ -23,7 +23,7 @@
                   shadow-2xl p-12 text-center text-white">
         <h2 class="text-4xl font-bold mb-4">Become a Minter</h2>
         <p class="text-xl mb-8 opacity-90 max-w-2xl mx-auto">
-          For minting Money𐆖, you can use partner's platform or mint on-demand
+          For minting Money<span class="font-monetary">𐆖</span>, you can use partner's platform or mint on-demand
         </p>
 
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
@@ -37,8 +37,7 @@
         </div>
 
         <p class="mt-8 text-sm opacity-75">
-          Questions? Contact us at <a href="mailto:minting@moneyx.forex"
-                                       class="underline hover:no-underline !text-white">
+          Questions? Contact us at <a href="mailto:minting@moneyx.forex" class="underline hover:no-underline !text-white">
             minting@moneyx.forex
           </a>
         </p>
