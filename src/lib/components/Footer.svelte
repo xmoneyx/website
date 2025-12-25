@@ -82,7 +82,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-12">
       <div>
         <a href="/" class="inline-block mb-4">
-          <span class="text-3xl font-bold gradient-text">Money𐆖</span>
+          <span class="text-3xl font-bold gradient-text">Money<span class="font-monetary">𐆖</span></span>
         </a>
         <p class="text-gray-600 max-w-md mb-6">
           Stable, decentralized, and programmable STA1 Token — built for speed, security,
@@ -189,7 +189,7 @@
                target="_blank"
                rel="noopener noreferrer"
                class="text-gray-600 hover:text-primary transition-colors duration-200 relative group inline-flex items-center space-x-1">
-              <span>Ramp 𐆖</span>
+              <span>Ramp <span class="font-monetary">𐆖</span></span>
               <ExternalLink size={12} />
               <span class="absolute left-0 bottom-0 w-0 h-0.5 bg-gradient-to-r from-purple-600 to-cyan-400 transition-all duration-300 group-hover:w-full"></span>
             </a>
@@ -202,7 +202,7 @@
 
     <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
       <div class="text-sm text-gray-600 text-center md:text-left">
-        <p>⊛ {currentYear} Money𐆖.</p>
+        <p>⊛ {currentYear} Money<span class="font-monetary">𐆖</span>.</p>
         <p class="mt-1">
           Built with
           <span class="text-red-500">♥</span>

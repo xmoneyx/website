@@ -3,8 +3,8 @@
 </script>
 
 <svelte:head>
-  <title>Fx Rates - Money𐆖</title>
-  <meta name="description" content="Money𐆖 exchange rates for more than 150 currencies." />
+  <title>Fx Rates - MoneyX</title>
+  <meta name="description" content="MoneyX exchange rates for more than 150 currencies." />
 </svelte:head>
 
 <RatesShell />

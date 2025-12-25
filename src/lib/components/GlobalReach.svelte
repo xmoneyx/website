@@ -222,7 +222,7 @@
                       font-weight="bold"
                       fill="#8B4513"
                     >
-                      𐆖
+                      <span class="font-monetary">𐆖</span>
                     </text>
                   </g>
                 {/each}

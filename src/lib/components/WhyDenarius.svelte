@@ -39,18 +39,18 @@
             </div>
 
             <div class="denarius-symbol relative z-10 w-48 h-48 rounded-full flex items-center justify-center shadow-2xl" style="background-color: #544ef7;">
-              <span class="text-8xl text-white font-bold">𐆖</span>
+              <span class="text-8xl text-white font-bold font-monetary">𐆖</span>
             </div>
           </div>
         </div>
 
         <div class="text-content">
           <h2 class="text-4xl font-bold mb-6">
-            Why <span class="gradient-text">𐆖</span>?
+            Why <span class="gradient-text font-monetary">𐆖</span>?
           </h2>
 
           <p class="text-lg text-gray-600 leading-relaxed">
-            The symbol 𐆖 originates from the ancient Roman denarius, one of the earliest widely used silver coins in the Roman Republic. The denarius symbolized trust, stability, and state-backed value - qualities that Money𐆖 brings into the digital era. By adopting 𐆖, we honor a timeless standard of sound money while reimagining it as a modern, decentralized, and programmable stable token.
+            The symbol <span class="font-monetary">𐆖</span> originates from the ancient Roman denarius, one of the earliest widely used silver coins in the Roman Republic. The denarius symbolized trust, stability, and state-backed value - qualities that Money<span class="font-monetary">𐆖</span> brings into the digital era. By adopting <span class="font-monetary">𐆖</span>, we honor a timeless standard of sound money while reimagining it as a modern, decentralized, and programmable stable token.
           </p>
         </div>
       </div>

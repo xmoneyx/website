@@ -8,8 +8,8 @@
 </script>
 
 <svelte:head>
-  <title>Transparency - Money𐆖</title>
-  <meta name="description" content="Full transparency into Money𐆖 reserves. View real-time backing, audit history, and cryptographic proof of reserves." />
+  <title>Transparency - MoneyX</title>
+  <meta name="description" content="Full transparency into MoneyX reserves. View real-time backing, audit history, and cryptographic proof of reserves." />
 </svelte:head>
 
 <TransparencyHero />

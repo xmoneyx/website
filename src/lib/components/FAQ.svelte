@@ -11,32 +11,28 @@
 
   const faqs = [
     {
-      question: 'What is Money𐆖?',
-      answer: 'Money𐆖 is a next-generation digital currency designed to be stable, decentralized, and programmable. It combines the benefits of traditional money with the innovation of blockchain technology. Unlike CBDCs, Money𐆖 is not state-issued; it is a community-driven, permissionless, and open-source project. Important difference is that these tokens are programmable and can be used as a stable store of value, and as a medium of exchange.'
+      question: 'What is MoneyX?',
+      answer: 'MoneyX is a next-generation digital currency designed to be stable, decentralized, and programmable. It combines the benefits of traditional money with the innovation of blockchain technology. Unlike CBDCs, MoneyX is not state-issued; it is a community-driven, permissionless, and open-source project. Important difference is that these tokens are programmable and can be used as a stable store of value, and as a medium of exchange.'
     },
     {
       question: 'What is STA1 Token?',
       answer: 'STA1 Token is a fiat-backed stable token designed to maintain a 1:1 value with an existing real-world currency held in regulated custody. Each STA1 token in circulation is fully backed by an equivalent amount of actual fiat money deposited in custodial accounts, ensuring price stability and real asset support rather than algorithmic or fictional backing.'
     },
     {
-      question: 'How does Money𐆖 audit?',
-      answer: 'Money𐆖 uses realtime providing of custody data from custodians to ensure the integrity of the system. Sometimes there are delays in the verification process, but it is fully transparent and auditable.'
+      question: 'How does MoneyX audit?',
+      answer: 'MoneyX uses realtime providing of custody data from custodians to ensure the integrity of the system. Sometimes there are delays in the verification process, but it is fully transparent and auditable.'
     },
     {
-      question: 'How risky is the Money𐆖 system?',
-      answer: 'While Money𐆖 is designed to be stable, it is not entirely risk-free. Automated real-time reserves verification helps prevent manipulation, and all markets are backed 1:1. However, due to the decentralized nature of the system, third parties may offer different prices or may choose not to convert back to fiat. Please, note that digital alternatives of fiat currencies are also operated with - such as stables or CBDCs.'
+      question: 'How risky is the MoneyX system?',
+      answer: 'While MoneyX is designed to be stable, it is not entirely risk-free. Automated real-time reserves verification helps prevent manipulation, and all markets are backed 1:1. However, due to the decentralized nature of the system, third parties may offer different prices or may choose not to convert back to fiat. Please, note that digital alternatives of fiat currencies are also operated with - such as stables or CBDCs.'
     },
     {
-      question: 'Are Money𐆖 tokens considered securities?',
-      answer: 'We believe Money𐆖 tokens are not securities. In April 2025, the U.S. Securities and Exchange Commission (SEC) issued a statement on stablecoins, confirming that, as described, the offer and sale of "Covered Stablecoins" do not constitute securities under the Securities Act of 1933 or the Securities Exchange Act of 1934.'
+      question: 'Which blockchains is MoneyX available on?',
+      answer: 'MoneyX currently operates on the Core Blockchain and within its ecosystem. If you are interested in expanding support to other platforms, please contact us.'
     },
     {
-      question: 'Which blockchains is Money𐆖 available on?',
-      answer: 'Money𐆖 currently operates on the Core Blockchain and within its ecosystem. If you are interested in expanding support to other platforms, please contact us.'
-    },
-    {
-      question: 'Where can Money𐆖 be used?',
-      answer: 'You can start using Money𐆖 by on-ramping it through supported platforms, then transferring it or paying for services at participating merchants. Its reach can also be expanded to support additional fiat currencies or to assist in the creation of CBDC tokens within established infrastructure.'
+      question: 'Where can MoneyX be used?',
+      answer: 'You can start using MoneyX by on-ramping it through supported platforms, then transferring it or paying for services with participating merchants. Its reach can also be expanded to support additional fiat currencies or to assist in the creation of CBDC tokens within established infrastructure.'
     },
     {
       question: 'Can I deposit other fiat currency than settlement equivalent?',
@@ -72,7 +68,7 @@
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-16">
         <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Frequently Asked Questions</h2>
-        <p class="text-xl text-gray-600">Questions which may be asked about Money𐆖</p>
+        <p class="text-xl text-gray-600">Frequently asked questions about Money<span class="font-monetary">𐆖</span></p>
       </div>
 
       <div class="space-y-4">

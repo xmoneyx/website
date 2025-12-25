@@ -173,7 +173,7 @@ export const currencies: Currency[] = [
     code: 'XSAT',
     name: 'Bitcoin Satoshi',
     symbol: '₿丰',
-    flag: '',
+    flag: '',
     type: 'crypto',
     decimals: 0
   }, // Bitcoin Satoshi

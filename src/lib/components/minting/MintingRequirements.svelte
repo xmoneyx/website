@@ -14,7 +14,7 @@
         'ORIC Holder',
         'KYC/KYB verification via CorePass',
         'Connected to Core Banking network (We can assist you with connection)',
-        'Setup the opperational fee structure'
+        'Set up the operational fee structure'
       ],
       color: 'from-blue-500/10 to-blue-600/10',
       borderColor: 'from-blue-500/30 to-blue-600/30',

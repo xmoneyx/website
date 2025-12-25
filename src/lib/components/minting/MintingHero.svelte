@@ -56,7 +56,7 @@
         </h1>
 
         <p class="minting-subtitle text-xl text-gray-600 mb-8 leading-relaxed">
-          Mint fresh Money𐆖 with real-time reserves verification.
+          Mint Money<span class="font-monetary">𐆖</span> with real-time reserves verification.
         </p>
 
         <div class="flex items-center space-x-2 text-lg font-medium text-primary mb-8">
@@ -75,23 +75,22 @@
       <div class="hero-graphic flex justify-center lg:justify-end">
         <div class="relative">
           <!-- Central coin -->
-          <div class="float-coin bg-indigo-500 w-48 h-48 bg-gradient-to-br from-primary to-primary-dark
-                      rounded-full flex items-center justify-center shadow-2xl">
-            <span class="text-8xl text-white font-bold">𐆖</span>
+          <div class="float-coin bg-indigo-500 w-48 h-48 bg-gradient-to-br from-primary to-primary-dark rounded-full flex items-center justify-center shadow-2xl">
+            <span class="text-8xl text-white font-bold font-zephirum">𐆖</span>
           </div>
 
           <!-- Orbiting currency symbols -->
           <div class="absolute -top-4 -right-4 w-16 h-16 bg-green-400 rounded-full
                       flex items-center justify-center shadow-lg animate-pulse">
-            <span class="text-2xl text-white font-bold">$</span>
+            <span class="text-3xl text-white font-bold font-zephirum">&#xE501;</span>
           </div>
           <div class="absolute -bottom-4 -left-4 w-16 h-16 bg-blue-400 rounded-full
                       flex items-center justify-center shadow-lg animate-pulse animation-delay-400">
-            <span class="text-2xl text-white font-bold">¥</span>
+            <span class="text-3xl text-white font-bold font-zephirum">&#xE502;</span>
           </div>
           <div class="absolute top-1/2 -left-8 transform -translate-y-1/2 w-16 h-16 bg-red-400 rounded-full
                       flex items-center justify-center shadow-lg animate-pulse animation-delay-200">
-            <span class="text-2xl text-white font-bold">₽</span>
+            <span class="text-3xl text-white font-bold font-zephirum">&#xE503;</span>
           </div>
         </div>
       </div>

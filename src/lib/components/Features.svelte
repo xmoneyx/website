@@ -12,7 +12,7 @@
     {
       icon: Shield,
       title: 'Decentralized Security',
-      description: 'Money𐆖 uses real-time reserves verification, tamper-evident proofs and distributed minting to eliminate manipulation—ensuring security is in your hands.',
+      description: 'MoneyX uses real-time reserves verification, tamper-evident proofs and distributed minting to eliminate manipulation—ensuring security is in your hands.',
       color: 'text-blue-600',
       bgColor: 'from-blue-500/10 to-blue-600/10',
       borderColor: 'from-blue-500/30 to-blue-600/30',
@@ -21,7 +21,7 @@
     {
       icon: Zap,
       title: 'Unstoppable',
-      description: 'Built on decentralized infrastructure, Money𐆖 operates 24/7/365 with no central control or downtime.',
+      description: 'Built on decentralized infrastructure, MoneyX operates 24/7/365 with no central control or downtime.',
       color: 'text-yellow-600',
       bgColor: 'from-yellow-500/10 to-yellow-600/10',
       borderColor: 'from-yellow-500/30 to-yellow-600/30',
@@ -39,7 +39,7 @@
     {
       icon: Globe,
       title: 'Global reach',
-      description: 'Send and receive 𐆖 anywhere in the world—instantly, without borders or intermediaries.',
+      description: 'Send and receive X anywhere in the world—instantly, without borders or intermediaries.',
       color: 'text-green-600',
       bgColor: 'from-green-500/10 to-green-600/10',
       borderColor: 'from-green-500/30 to-green-600/30',
@@ -48,7 +48,7 @@
     {
       icon: Lock,
       title: 'Privacy First',
-      description: 'Money𐆖 respects your sovereignty. No surveillance by default—just stable digital payments, available everywhere and always, with PayTo executions.',
+      description: 'MoneyX respects your sovereignty. No surveillance by default—just stable digital payments, available everywhere and always, with PayTo executions.',
       color: 'text-red-600',
       bgColor: 'from-red-500/10 to-red-600/10',
       borderColor: 'from-red-500/30 to-red-600/30',
@@ -57,7 +57,7 @@
     {
       icon: GitCompareArrows,
       title: 'For everyone',
-      description: 'Open to all, everywhere—from urban centers to remote regions. Money𐆖 ensures access without borders or barriers.',
+      description: 'Open to all, everywhere—from urban centers to remote regions. MoneyX ensures access without borders or barriers.',
       color: 'text-indigo-600',
       bgColor: 'from-indigo-500/10 to-indigo-600/10',
       borderColor: 'from-indigo-500/30 to-indigo-600/30',
@@ -90,8 +90,8 @@
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <div class="text-center mb-16">
-        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Why Choose Money𐆖?</h2>
-        <p class="text-xl text-gray-600 max-w-3xl mx-auto">𐆖 is decentralized, unstoppable, programmable, and global-available 24/7/365</p>
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Why Choose Money<span class="font-monetary">𐆖</span>?</h2>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">Money<span class="font-monetary">𐆖</span> is decentralized, unstoppable, programmable, and globally available 24/7/365.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

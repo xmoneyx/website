@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { FileCheck, Lock, Zap, CheckCircle } from 'lucide-svelte';
+  import { FileCheck, Lock, Zap, CircleCheck } from 'lucide-svelte';
   import IntersectionObserver from 'svelte-intersection-observer/IntersectionObserver.svelte';
   import gsap from 'gsap';
 
@@ -22,11 +22,11 @@
     {
       icon: Zap,
       title: 'Instant Minting',
-      description: 'Money𐆖 tokens are minted and transferred to the wallet on-demand.',
+      description: 'MoneyX tokens are minted and transferred to the wallet on-demand.',
       color: 'from-orange-500 to-red-500'
     },
     {
-      icon: CheckCircle,
+      icon: CircleCheck,
       title: 'Transparency',
       description: 'The reserves can be independently verified by anyone.',
       color: 'from-green-500 to-emerald-500'
@@ -61,7 +61,7 @@
       <div class="text-center mb-16">
         <h2 class="text-4xl font-bold mb-4">Minting Process</h2>
         <p class="text-xl text-gray-600 max-w-2xl mx-auto">
-          A secure, transparent process verified by real-time reserves verification
+          A secure, transparent process with real-time reserves verification.
         </p>
       </div>
 

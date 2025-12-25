@@ -7,7 +7,7 @@
 
   // Only USD𐆖 for now
   const reserve = {
-    currency: 'USD𐆖',
+    currency: 'USDX',
     amount: 50000000
   };
 
@@ -175,7 +175,7 @@
           <div>
             <h5 class="font-bold text-gray-900 mb-2">Asset Reserves</h5>
             <p class="text-gray-600 text-sm leading-relaxed">
-              Asset reserves represent the total value of assets held for the backing of the digital tokens.It is possible for the reserve balance to be higher than the amount of tokens in circulation, as assets must be fully settled before tokens are minted.
+              Asset reserves represent the total value of assets held for the backing of the digital tokens. It is possible for the reserve balance to be higher than the amount of tokens in circulation, as assets must be fully settled before tokens are minted.
             </p>
           </div>
         </div>
@@ -183,7 +183,7 @@
         <!-- Right Explanation -->
         <div class="flex items-start space-x-4">
           <div class="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-            <span class="text-white text-2xl">𐆖</span>
+            <span class="text-white text-2xl font-monetary">𐆖</span>
           </div>
           <div>
             <h5 class="font-bold text-gray-900 mb-2">Digital Tokens</h5>

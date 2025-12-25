@@ -95,7 +95,7 @@
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-16">
         <h2 class="text-4xl font-bold mb-4">
-          How Fast Do We Deliver <span class="gradient-text">𐆖</span>?
+          How Fast Do We Deliver <span class="gradient-text font-monetary">𐆖</span>?
         </h2>
 
         <p class="text-xl text-gray-600 max-w-2xl mx-auto">
