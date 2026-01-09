@@ -56,7 +56,7 @@
         </h1>
 
         <p class="minting-subtitle text-xl text-gray-600 mb-8 leading-relaxed">
-          Mint Money<span class="font-monetary">𐆖</span> with real-time reserves verification.
+          Mint Money<span class="font-family font-monetary">𐆖</span> with real-time reserves verification.
         </p>
 
         <div class="flex items-center space-x-2 text-lg font-medium text-primary mb-8">
@@ -76,7 +76,7 @@
         <div class="relative">
           <!-- Central coin -->
           <div class="float-coin bg-indigo-500 w-48 h-48 bg-gradient-to-br from-primary to-primary-dark rounded-full flex items-center justify-center shadow-2xl">
-            <span class="text-8xl text-white font-bold font-zephirum">𐆖</span>
+            <span class="text-8xl text-white font-bold font-monetary">𐆖</span>
           </div>
 
           <!-- Orbiting currency symbols -->

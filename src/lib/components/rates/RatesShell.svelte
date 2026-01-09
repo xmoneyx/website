@@ -118,7 +118,7 @@
             id="baseCurrency"
             bind:value={selectedBaseCurrency}
             on:change={fetchExchangeRates}
-            class="appearance-none w-full bg-white border-2 border-gray-200 rounded-xl px-4 py-3 pr-12 text-gray-900 font-medium focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all duration-200 hover:border-gray-300 cursor-pointer"
+            class="appearance-none w-full bg-white border-2 border-gray-200 rounded-xl px-4 py-3 pr-12 text-gray-900 font-medium font-monetary focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all duration-200 hover:border-gray-300 cursor-pointer"
           >
             {#each exchangeCurrencies as currency}
               <option value={currency.code} class="py-2">
