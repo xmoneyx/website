@@ -1,26 +1,26 @@
 <script lang="ts">
-  import { Blend, ShieldEllipsis, Coins, ScanText } from 'lucide-svelte';
+  import { Blend, ShieldEllipsis, Coins, ScanText } from '@lucide/svelte';
 
   const proofSteps = [
     {
       icon: Blend,
       title: 'Connection',
-      description: "Connected to Core Banking network."
+      description: 'Connect to the Core Settlement Network or ORIC providers.'
     },
     {
       icon: ShieldEllipsis,
       title: 'Clearing',
-      description: 'Coreclear to settle the transactions.'
+      description: 'Coreclear Vostro dispenses Money𐆖.'
     },
     {
       icon: Coins,
-      title: 'Release',
-      description: 'Digital tokens are issued.'
+      title: 'Mint',
+      description: 'The digital 𐆖 currency is transferred to the ORIC provider.'
     },
     {
       icon: ScanText,
       title: 'Public Verification',
-      description: 'The reserves can be independently verified by anyone.'
+      description: 'Signed reserve reports can be independently verified.'
     }
   ];
 </script>
@@ -30,7 +30,7 @@
     <div class="max-w-3xl mx-auto text-center mb-12">
       <h2 class="text-3xl font-bold mb-4">Proof of Reserves</h2>
       <p class="text-xl text-gray-600">
-        Proof of reserves in real-time
+        Money<span class="font-monetary">𐆖</span> transparency flow.
       </p>
     </div>
 
@@ -45,7 +45,11 @@
             </div>
 
             <h3 class="text-lg font-bold mb-2">{step.title}</h3>
-            <p class="text-gray-600 text-sm">{step.description}</p>
+            <p class="text-gray-600 text-sm">
+              {#each step.description.split('𐆖') as part, partIndex}
+                {part}{#if partIndex < step.description.split('𐆖').length - 1}<span class="font-monetary">𐆖</span>{/if}
+              {/each}
+            </p>
           </div>
 
           {#if i < proofSteps.length - 1}

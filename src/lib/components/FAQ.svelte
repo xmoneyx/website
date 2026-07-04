@@ -3,7 +3,7 @@
   import gsap from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
   import IntersectionObserver from 'svelte-intersection-observer/IntersectionObserver.svelte';
-  import { ChevronDown } from 'lucide-svelte';
+  import { ChevronDown } from '@lucide/svelte';
 
   let element: HTMLElement;
   let intersecting: boolean;
@@ -11,36 +11,36 @@
 
   const faqs = [
     {
-      question: 'What is MoneyX?',
-      answer: 'MoneyX is a next-generation digital currency designed to be stable, decentralized, and programmable. It combines the benefits of traditional money with the innovation of blockchain technology. Unlike CBDCs, MoneyX is not state-issued; it is a community-driven, permissionless, and open-source project. Important difference is that these tokens are programmable and can be used as a stable store of value, and as a medium of exchange.'
+      question: 'What is Money𐆖?',
+      answer: 'Money𐆖 is a decentralized, unstoppable payment system for fiat-backed digital currencies. It is built on the Core Settlement Network and the PayTo Alliance toolkit, connecting banking systems, financial providers, and digital wallets through a shared settlement layer.'
     },
     {
       question: 'What is STA1 Token?',
-      answer: 'STA1 Token is a fiat-backed stable token designed to maintain a 1:1 value with an existing real-world currency held in regulated custody. Each STA1 token in circulation is fully backed by an equivalent amount of actual fiat money deposited in custodial accounts, ensuring price stability and real asset support rather than algorithmic or fictional backing.'
+      answer: 'STA1 is the token standard used for Money𐆖 currencies such as USD𐆖. Each token represents a fiat-backed digital currency that can be programmable, transferable, and connected to settlement, payment, and reserve verification processes.'
     },
     {
-      question: 'How does MoneyX audit?',
-      answer: 'MoneyX uses realtime providing of custody data from custodians to ensure the integrity of the system. Sometimes there are delays in the verification process, but it is fully transparent and auditable.'
+      question: 'How does Money𐆖 audit?',
+      answer: 'Money𐆖 publishes digitally signed reserve statements each month. These statements help verify that issued tokens are backed by fiat reserves and provide a transparent reference for the system.'
     },
     {
-      question: 'How risky is the MoneyX system?',
-      answer: 'While MoneyX is designed to be stable, it is not entirely risk-free. Automated real-time reserves verification helps prevent manipulation, and all markets are backed 1:1. However, due to the decentralized nature of the system, third parties may offer different prices or may choose not to convert back to fiat. Please, note that digital alternatives of fiat currencies are also operated with - such as stables or CBDCs.'
+      question: 'How risky is the Money𐆖 system?',
+      answer: 'Money𐆖 is designed around fiat reserves and settlement transparency, but every financial system has operational and provider risk. The goal is to keep funds withdrawable, auditable, and interoperable between fiat and digital rails.'
     },
     {
-      question: 'Which blockchains is MoneyX available on?',
-      answer: 'MoneyX currently operates on the Core Blockchain and within its ecosystem. If you are interested in expanding support to other platforms, please contact us.'
+      question: 'Which blockchains is Money𐆖 available on?',
+      answer: 'Money𐆖 currently operates in the Core ecosystem. The architecture is designed around Core ID, Core Settlement, and the PayTo Alliance toolkit, with room for additional integrations where needed.'
     },
     {
-      question: 'Where can MoneyX be used?',
-      answer: 'You can start using MoneyX by on-ramping it through supported platforms, then transferring it or paying for services with participating merchants. Its reach can also be expanded to support additional fiat currencies or to assist in the creation of CBDC tokens within established infrastructure.'
+      question: 'Where can Money𐆖 be used?',
+      answer: 'Money𐆖 can be used in applications that implement the PayTo protocol, with online or offline connectivity. It can support transfers, settlement, card-based flows through CryptoCard functionality, and financial-provider interoperability through ORIC addresses.'
     },
     {
       question: 'Can I deposit other fiat currency than settlement equivalent?',
-      answer: 'Yes, you can deposit fiat currencies other than the settlement currency. However, you will be charged a fee for the conversion. Official exchange rates are used for the conversion, and additional fees will be applied. Please refer to the "Fx Rates" section for more information. The right to reject any deposit that does not meet risk management criteria is reserved.'
+      answer: 'Yes. Fiat currencies can be converted into the settlement equivalent using official exchange rates and applicable fees. The final amount depends on the rate, currency, and risk checks used by the financial provider.'
     },
     {
       question: 'Can we mint CBDCs?',
-      answer: 'Yes, CBDCs can be minted. The platform can connect directly to the central bank of the country where the token is issued. CBDCs can be minted on demand, and the minting process is fully transparent and auditable. The CBDC minting service is offered as either a high-availability cloud solution or an on-premise solution. Each CBDC provider receives a unique fingerprint prefix for their minting process, in accordance with ISO 3166-1 alpha-3 (countries outside the standard will be assigned a custom prefix). The currency symbol and its parameters are fully customizable.'
+      answer: 'Yes. The same settlement and minting model can support CBDC-style currencies when a qualified issuer or authority is connected. Currency parameters, identifiers, and issuance rules can be configured for the required use case.'
     }
   ];
 
@@ -61,6 +61,10 @@
   function toggleFAQ(index: number) {
     openIndex = openIndex === index ? null : index;
   }
+
+  function symbolParts(text: string) {
+    return text.split('𐆖');
+  }
 </script>
 
 <IntersectionObserver {element} bind:intersecting>
@@ -68,19 +72,27 @@
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-16">
         <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Frequently Asked Questions</h2>
-        <p class="text-xl text-gray-600">Frequently asked questions about Money<span class="font-monetary">𐆖</span></p>
+        <p class="text-xl text-gray-600">Frequently asked questions about Money<span class="font-monetary">𐆖</span>.</p>
       </div>
 
       <div class="space-y-4">
         {#each faqs as faq, index}
           <div class="faq-item bg-white rounded-2xl shadow-sm overflow-hidden">
             <button class="w-full px-8 py-6 text-left flex items-center justify-between hover:bg-gray-50 transition-colors duration-200 cursor-pointer" on:click={() => toggleFAQ(index)}>
-              <span class="text-lg font-semibold text-gray-900">{faq.question}</span>
+              <span class="text-lg font-semibold text-gray-900">
+                {#each symbolParts(faq.question) as part, partIndex}
+                  {part}{#if partIndex < symbolParts(faq.question).length - 1}<span class="font-monetary">𐆖</span>{/if}
+                {/each}
+              </span>
               <ChevronDown class="w-5 h-5 text-gray-500 transition-transform duration-200 {openIndex === index ? 'rotate-180' : ''}" />
             </button>
             {#if openIndex === index}
               <div class="px-8 py-6">
-                <p class="text-gray-600 leading-relaxed">{faq.answer}</p>
+                <p class="text-gray-600 leading-relaxed">
+                  {#each symbolParts(faq.answer) as part, partIndex}
+                    {part}{#if partIndex < symbolParts(faq.answer).length - 1}<span class="font-monetary">𐆖</span>{/if}
+                  {/each}
+                </p>
               </div>
             {/if}
           </div>

@@ -1,9 +1,9 @@
 <script lang="ts">
   import {
     Mail, ExternalLink, Zap, ArrowLeftRight, ChevronDown
-  } from 'lucide-svelte';
+  } from '@lucide/svelte';
   import { onMount, onDestroy } from 'svelte';
-  import { exchangeCurrencies } from '$lib/data/currencies';
+  import { activeCurrencies } from '$lib/data/currencies';
 
   const currentYear = new Date().getFullYear();
 
@@ -36,7 +36,8 @@
   let currentTime = '';
   let intervalId: ReturnType<typeof setInterval>;
 
-  $: isValidForm = selectedCurrency !== '';
+  $: selectedReportUrl = activeCurrencies.find((currency) => currency.code === selectedCurrency)?.reportUrl || '';
+  $: isValidForm = Boolean(selectedReportUrl);
 
   function updateLocalTime() {
     const now = new Date();
@@ -62,18 +63,7 @@
   function handleVerify(e: Event) {
     e.preventDefault();
     if (!isValidForm) return;
-    // Scroll to Transparency Check section and dispatch event
-    const checkSection = document.getElementById('check');
-    if (checkSection) {
-      checkSection.scrollIntoView({ behavior: 'smooth' });
-      // Dispatch a custom event for TransparencyCheck to listen to
-      // If datetime is not provided, API will assume latest
-      window.dispatchEvent(new CustomEvent('verify-reserves', {
-        detail: {
-          currency: selectedCurrency
-        }
-      }));
-    }
+    window.open(selectedReportUrl, '_blank', 'noopener');
   }
 </script>
 
@@ -104,7 +94,7 @@
       <div class="lg:ml-auto">
         <h3 class="text-lg font-semibold mb-4">Reserves Verification</h3>
         <p class="text-gray-500 text-sm mb-4">
-          Instantly verify the latest reserves by selecting the currency.
+          Browse signed reserve reports by selecting a currency.
         </p>
         <form on:submit={handleVerify} class="flex flex-col sm:flex-row gap-3">
           <!-- Currency Dropdown -->
@@ -115,11 +105,11 @@
             <select
               id="footer-currency"
               bind:value={selectedCurrency}
-              class="w-full pl-20 pr-10 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-primary transition-colors focus:shadow-[0_0_0_3px_rgba(99,91,255,0.1)] appearance-none bg-white cursor-pointer"
+              class="w-full pl-20 pr-10 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-primary transition-colors focus:shadow-[0_0_0_3px_rgba(99,91,255,0.1)] appearance-none bg-white cursor-pointer font-monetary"
             >
-              <option value="">Select currency...</option>
-              {#each exchangeCurrencies as currency}
-                <option value={currency.code}>{currency.flag} {currency.name}</option>
+              <option value="" class="font-monetary">Select currency...</option>
+              {#each activeCurrencies as currency}
+                <option value={currency.code} class="font-monetary">{currency.flag} {currency.name}</option>
               {/each}
             </select>
             <ChevronDown class="absolute right-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400 pointer-events-none" />
@@ -185,9 +175,9 @@
             </a>
           </li>
           <li>
-            <a href="https://ping.exchange"
+            <a href="https://coreport.net"
                target="_blank"
-               rel="noopener noreferrer"
+               rel="noopener"
                class="text-gray-600 hover:text-primary transition-colors duration-200 relative group inline-flex items-center space-x-1">
               <span>Ramp <span class="font-monetary">𐆖</span></span>
               <ExternalLink size={12} />

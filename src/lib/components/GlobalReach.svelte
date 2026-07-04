@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import gsap from 'gsap';
-  import { ArrowRight, MapPin } from 'lucide-svelte';
+  import { ArrowRight, MapPin } from '@lucide/svelte';
   import IntersectionObserver from 'svelte-intersection-observer/IntersectionObserver.svelte';
 
   let element: HTMLElement;
@@ -149,7 +149,7 @@
         </h2>
 
         <p class="text-xl text-gray-600 max-w-2xl mx-auto">
-          Decentralized payments for any forex currency
+          Decentralized payments for any forex currency.
         </p>
       </div>
 
@@ -281,8 +281,8 @@
           <div class="text-gray-600">High Availability</div>
         </div>
         <div class="text-center p-6 bg-white rounded-xl shadow-sm border border-gray-100">
-          <div class="text-3xl font-bold text-primary mb-2">Reserves Verification</div>
-          <div class="text-gray-600">Real-time</div>
+          <div class="text-3xl font-bold text-primary mb-2">Monthly signed</div>
+          <div class="text-gray-600">Reserves Verification</div>
         </div>
         <div class="text-center p-6 bg-white rounded-xl shadow-sm border border-gray-100">
           <div class="text-3xl font-bold text-primary mb-2">Delivery</div>

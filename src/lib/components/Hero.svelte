@@ -1,23 +1,11 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { ArrowRight } from 'lucide-svelte';
+  import { ArrowRight } from '@lucide/svelte';
   import gsap from 'gsap';
 
   let heroRef: HTMLElement;
-  let circulation = 250000;
-  let backed = 250000;
 
   onMount(() => {
-    gsap.to({ val: 0 }, {
-      val: 250000,
-      duration: 2,
-      ease: 'power2.out',
-      onUpdate: function() {
-        circulation = Math.floor(this.targets()[0].val);
-        backed = Math.floor(this.targets()[0].val);
-      }
-    });
-
     gsap.to('.float-1', {
       y: -20,
       duration: 4,
@@ -26,10 +14,6 @@
       ease: 'power1.inOut'
     });
   });
-
-  function formatNumber(num: number) {
-    return num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  }
 </script>
 
 <section bind:this={heroRef} class="relative min-h-screen flex items-center overflow-hidden pt-16 bg-gradient-to-b from-gray-50 to-white">
@@ -48,19 +32,21 @@
         Stable, decentralized, and programmable STA1 Token.<br />Built for speed, security, and seamless PayTo executions.
       </p>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto mb-12">
-        <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-8 hover:shadow-xl transition-all duration-300">
-          <div class="text-center">
-            <p class="text-sm text-gray-500 mb-2">Total circulation</p>
-            <p class="text-3xl font-bold text-gray-900">$<span class="font-monetary">𐆖</span> {formatNumber(circulation)}</p>
-          </div>
+      <div class="relative mx-auto mb-12 h-56 w-64 sm:h-64 sm:w-72" aria-label="Money currency intersection">
+        <div class="absolute left-1/2 top-0 h-40 w-40 -translate-x-1/2 rounded-full bg-red-500/70 mix-blend-multiply shadow-2xl shadow-red-500/20 sm:h-44 sm:w-44"></div>
+        <div class="absolute bottom-0 left-4 h-40 w-40 rounded-full bg-green-500/70 mix-blend-multiply shadow-2xl shadow-green-500/20 sm:left-5 sm:h-44 sm:w-44"></div>
+        <div class="absolute bottom-0 right-4 h-40 w-40 rounded-full bg-blue-500/70 mix-blend-multiply shadow-2xl shadow-blue-500/20 sm:right-5 sm:h-44 sm:w-44"></div>
+        <div class="absolute left-1/2 top-11 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center text-4xl text-white drop-shadow-md sm:top-12 sm:text-5xl" aria-hidden="true">
+          <span class="font-zephirum">&#xE503;</span>
         </div>
-
-        <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-8 hover:shadow-xl transition-all duration-300">
-          <div class="text-center">
-            <p class="text-sm text-gray-500 mb-2">Backed Fiat</p>
-            <p class="text-3xl font-bold text-gray-900">$ {formatNumber(backed)}</p>
-          </div>
+        <div class="absolute bottom-14 left-14 flex h-14 w-14 -translate-x-1/2 translate-y-1/2 items-center justify-center text-4xl text-white drop-shadow-md sm:bottom-16 sm:left-16 sm:text-5xl" aria-hidden="true">
+          <span class="font-zephirum">&#xE501;</span>
+        </div>
+        <div class="absolute bottom-14 right-14 flex h-14 w-14 translate-x-1/2 translate-y-1/2 items-center justify-center text-4xl text-white drop-shadow-md sm:bottom-16 sm:right-16 sm:text-5xl" aria-hidden="true">
+          <span class="font-zephirum">&#xE502;</span>
+        </div>
+        <div class="absolute left-1/2 top-[52%] flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center text-4xl font-bold text-white drop-shadow-lg sm:h-16 sm:w-16 sm:text-5xl">
+          <span class="font-monetary">𐆖</span>
         </div>
       </div>
 

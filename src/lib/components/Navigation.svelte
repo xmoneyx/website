@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { Menu, X } from 'lucide-svelte';
+  import { Menu, X } from '@lucide/svelte';
 
   let scrolled = false;
   let mobileMenuOpen = false;
@@ -61,9 +61,9 @@
           {/if}
         {/each}
 
-        <a href="https://ping.exchange"
+        <a href="https://coreport.net"
            target="_blank"
-           rel="noopener noreferrer"
+           rel="noopener"
            class="btn-primary flex items-center space-x-2 !text-white">
           Ramp&nbsp;<span class="font-monetary">𐆖</span>
         </a>
@@ -97,9 +97,9 @@
             </a>
           {/if}
         {/each}
-        <a href="https://ping.exchange"
+        <a href="https://coreport.net"
            target="_blank"
-           rel="noopener noreferrer"
+           rel="noopener"
            class="btn-primary block text-center mt-4 !text-white">
           Ramp&nbsp;<span class="font-monetary">𐆖</span>
         </a>

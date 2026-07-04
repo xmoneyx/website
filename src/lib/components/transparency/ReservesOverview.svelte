@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Currency, Cone } from 'lucide-svelte';
+  import { Currency, Cone } from '@lucide/svelte';
   import IntersectionObserver from 'svelte-intersection-observer/IntersectionObserver.svelte';
   import gsap from 'gsap';
 
@@ -8,13 +8,13 @@
 
   const stats = [
     {
-      label: 'Total Value Digitized',
-      value: 250000000,
-      prefix: '$',
-      suffix: '',
+      label: 'Balanced',
+      value: 1,
+      prefix: '',
+      suffix: ':1',
       icon: Cone,
       color: 'from-green-500 to-emerald-500',
-      hasAnimation: true
+      hasAnimation: false
     },
     {
       label: 'Active Currencies',
@@ -66,9 +66,9 @@
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <h2 class="text-3xl font-bold text-center mb-12">Reserves Overview</h2>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div class="mx-auto grid max-w-3xl grid-cols-1 gap-6 md:grid-cols-2">
         {#each stats as stat, i}
-          <div class="stat-card bg-white rounded-2xl p-8 shadow-lg border border-gray-100">
+          <div class="stat-card bg-white rounded-2xl p-6 shadow-lg border border-gray-100">
             <div class="flex items-start justify-between mb-4">
               <div class="w-12 h-12 rounded-lg bg-gradient-to-br {stat.color}
                           flex items-center justify-center">

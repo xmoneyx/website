@@ -1,199 +1,96 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
-  import { RefreshCw, Activity, Scale } from 'lucide-svelte';
+	import { ExternalLink, Scale } from '@lucide/svelte';
+	import { activeCurrencies } from '$lib/data/currencies';
 
-  let lastUpdate = '';
-  let isRefreshing = false;
-
-  // Only USD𐆖 for now
-  const reserve = {
-    currency: 'USDX',
-    amount: 50000000
-  };
-
-  function updateLocalTime() {
-    const now = new Date();
-    lastUpdate = now.toLocaleString(undefined, {
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-      hour: '2-digit',
-      minute: '2-digit',
-      timeZoneName: 'short'
-    });
-  }
-
-  function refreshData() {
-    isRefreshing = true;
-    setTimeout(() => {
-      updateLocalTime();
-      isRefreshing = false;
-    }, 1000);
-  }
-
-  onMount(() => {
-    updateLocalTime();
-    const interval = setInterval(updateLocalTime, 30000); // Update every 30 seconds
-
-    return () => clearInterval(interval);
-  });
+	function symbolParts(text: string) {
+		return text.split('𐆖');
+	}
 </script>
 
 <section class="py-20 bg-white">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <!-- Header -->
-    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-12">
-      <div>
-        <h2 class="text-3xl font-bold mb-2">Balancer</h2>
-        <p class="text-gray-600">Live Reserve Status</p>
-      </div>
+	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+		<div class="mb-12">
+			<h2 class="text-3xl font-bold mb-2">Balancer</h2>
+			<p class="text-gray-600">Signed reserve reports.</p>
+		</div>
 
-      <div class="mt-4 sm:mt-0 flex items-center space-x-4">
-        <div class="flex items-center space-x-2 text-sm text-gray-500">
-          <Activity size={16} class="text-green-500" />
-          <span>Last update: {lastUpdate}</span>
-        </div>
-        <button on:click={refreshData}
-                class="flex items-center space-x-2 px-4 py-2 bg-gray-100
-                       rounded-lg hover:bg-gray-200 transition-colors"
-                class:animate-spin={isRefreshing}>
-          <RefreshCw size={16} />
-          <span>Refresh</span>
-        </button>
-      </div>
-    </div>
+		<div class="mb-12 flex flex-col items-stretch gap-6 lg:flex-row lg:flex-wrap lg:justify-center">
+			{#each activeCurrencies as reserve}
+				<div class="bg-gradient-to-b from-gray-50 to-white rounded-2xl p-6 border border-gray-200 shadow-lg lg:w-[calc((100%-3rem)/3)]">
+					<div class="flex items-center justify-between mb-8">
+						<h3 class="text-2xl font-bold text-gray-900">
+							{#each symbolParts(reserve.name) as part, partIndex}
+								{part}{#if partIndex < symbolParts(reserve.name).length - 1}<span class="font-monetary">𐆖</span>{/if}
+							{/each}
+						</h3>
+						<Scale size={26} class="text-primary" />
+					</div>
 
-    <!-- Single Centered Reserve Card -->
-    <div class="flex justify-center mb-12">
-      <div class="w-full max-w-lg bg-gradient-to-b from-gray-50 to-white rounded-2xl p-8
-                  border border-gray-200 shadow-lg">
-        <!-- Header -->
-        <div class="flex items-center justify-between mb-8">
-          <h3 class="text-2xl font-bold text-gray-900">{reserve.currency}</h3>
-          <Scale size={28} class="text-primary" />
-        </div>
+					<div class="bg-green-50 border border-green-200 rounded-xl p-4 mb-6">
+						<div class="flex items-center justify-between">
+							<span class="text-sm font-semibold text-green-700">Backing ratio</span>
+							<span class="text-2xl font-bold text-green-600">1:1</span>
+						</div>
+						<div class="mt-2 text-xs text-green-600">
+							Each digital token is backed by an equivalent fiat reserve.
+						</div>
+					</div>
 
-        <!-- Balancer Visualization -->
-        <div class="mb-8">
-          <!-- Balance Title -->
-          <div class="text-center mb-6">
-            <div class="inline-flex items-center space-x-2 bg-green-100 rounded-full px-4 py-2">
-              <div class="w-3 h-3 bg-green-500 rounded-full"></div>
-              <span class="text-sm font-semibold text-green-700">1:1 Balance</span>
-            </div>
-          </div>
+					{#if reserve.reportUrl}
+						<a
+							href={reserve.reportUrl}
+							target="_blank"
+							rel="noopener"
+							class="btn-primary inline-flex w-full items-center justify-center gap-2"
+						>
+							<span>View Reports</span>
+							<ExternalLink size={16} />
+						</a>
+					{:else}
+						<button
+							type="button"
+							disabled
+							class="inline-flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-lg border border-gray-200 bg-gray-100 px-4 py-3 font-semibold text-gray-400"
+						>
+							<span>View Reports</span>
+							<ExternalLink size={16} />
+						</button>
+					{/if}
+				</div>
+			{/each}
+		</div>
 
-          <!-- Balance Scale -->
-          <div class="relative">
-            <!-- Scale Beam -->
-            <div class="flex items-center justify-center mb-6">
-              <div class="h-1 bg-gray-300 rounded-full w-full max-w-md relative">
-                <!-- Center fulcrum -->
-                <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2
-                            w-4 h-4 bg-green-500 rounded-full border-2 border-white shadow-lg"></div>
-              </div>
-            </div>
+		<div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl p-8 border border-gray-200">
+			<h4 class="text-2xl font-bold text-center mb-6 text-gray-900">
+				Understanding the Balancer
+			</h4>
 
-            <!-- Balance Plates - Centered -->
-            <div class="grid grid-cols-2 gap-6">
-              <!-- Left Side - FIAT -->
-              <div class="text-center">
-                <div class="bg-blue-50 border-2 border-blue-200 rounded-2xl p-6 mb-3
-                            hover:shadow-lg transition-all duration-300">
-                  <div class="text-3xl font-bold text-blue-600 mb-2">
-                    Assets
-                  </div>
-                  <div class="text-xl font-bold text-blue-700">
-                    {reserve.amount.toLocaleString()}
-                  </div>
-                </div>
-                <div class="text-sm font-semibold text-gray-600 uppercase tracking-wide">
-                  Reserves
-                </div>
-              </div>
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+				<div class="flex items-start space-x-4">
+					<div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+						<span class="text-white text-2xl">α</span>
+					</div>
+					<div>
+						<h5 class="font-bold text-gray-900 mb-2">Asset Reserves</h5>
+						<p class="text-gray-600 text-sm leading-relaxed">
+							Asset reserves represent the total value of assets held to back digital tokens. Reserve balances can be distributed across multiple CSN providers for faster customer processing, and some funds may still be in transit while settlement completes.
+						</p>
+					</div>
+				</div>
 
-              <!-- Right Side - Digital -->
-              <div class="text-center">
-                <div class="bg-purple-50 border-2 border-purple-200 rounded-2xl p-6 mb-3
-                            hover:shadow-lg transition-all duration-300">
-                  <div class="text-3xl font-bold text-purple-600 mb-2">
-                    𐆖
-                  </div>
-                  <div class="text-xl font-bold text-purple-700">
-                    {reserve.amount.toLocaleString()}
-                  </div>
-                </div>
-                <div class="text-sm font-semibold text-gray-600 uppercase tracking-wide">
-                  Tokens
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+				<div class="flex items-start space-x-4">
+					<div class="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+						<span class="text-white text-2xl font-monetary">𐆖</span>
+					</div>
+					<div>
+						<h5 class="font-bold text-gray-900 mb-2">Digital Tokens</h5>
+						<p class="text-gray-600 text-sm leading-relaxed">
+							These are the digital tokens circulating on the blockchain. Each Money<span class="font-monetary">𐆖</span> token represents exactly one unit of its corresponding underlying fiat asset and may be distributed across multiple blockchain layers.
+						</p>
+					</div>
+				</div>
+			</div>
 
-        <!-- Status Indicators -->
-        <div class="space-y-4">
-          <!-- Backing Ratio -->
-          <div class="bg-green-50 border border-green-200 rounded-xl p-4">
-            <div class="flex items-center justify-between">
-              <span class="text-sm font-semibold text-green-700">Backing Ratio</span>
-              <span class="text-2xl font-bold text-green-600">1:1</span>
-            </div>
-            <div class="mt-2 text-xs text-green-600">
-              Every digital token is backed by an equivalent asset.
-            </div>
-          </div>
-
-          <!-- Total in Circulation -->
-          <div class="bg-gray-50 border border-gray-200 rounded-xl p-4">
-            <div class="flex items-center justify-between">
-              <span class="text-sm font-semibold text-gray-700">In Circulation</span>
-              <span class="text-lg font-bold text-primary">
-                {reserve.amount.toLocaleString()}
-              </span>
-            </div>
-            <div class="mt-1 text-xs text-gray-500">
-              Tokens in circulation
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Explanation Section -->
-    <div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl p-8 border border-gray-200">
-      <h4 class="text-2xl font-bold text-center mb-6 text-gray-900">
-        Understanding the Balancer
-      </h4>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <!-- Left Explanation -->
-        <div class="flex items-start space-x-4">
-          <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-            <span class="text-white text-2xl">α</span>
-          </div>
-          <div>
-            <h5 class="font-bold text-gray-900 mb-2">Asset Reserves</h5>
-            <p class="text-gray-600 text-sm leading-relaxed">
-              Asset reserves represent the total value of assets held for the backing of the digital tokens. It is possible for the reserve balance to be higher than the amount of tokens in circulation, as assets must be fully settled before tokens are minted.
-            </p>
-          </div>
-        </div>
-
-        <!-- Right Explanation -->
-        <div class="flex items-start space-x-4">
-          <div class="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-            <span class="text-white text-2xl font-monetary">𐆖</span>
-          </div>
-          <div>
-            <h5 class="font-bold text-gray-900 mb-2">Digital Tokens</h5>
-            <p class="text-gray-600 text-sm leading-relaxed">
-              These are the digital tokens circulating on the blockchain. Each token represents exactly one unit of its corresponding underlying asset in fiat form.
-            </p>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
+		</div>
+	</div>
 </section>

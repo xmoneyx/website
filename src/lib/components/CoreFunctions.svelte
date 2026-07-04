@@ -1,23 +1,25 @@
 <script lang="ts">
-  import { Ticket as Pickaxe, Globe, Zap } from 'lucide-svelte';
+  import { Ticket as Pickaxe, Globe, Zap } from '@lucide/svelte';
 
   const functions = [
     {
       title: 'Mint',
       icon: Pickaxe,
-      description: 'MoneyX is powered by real-time reserves verification, ensuring zero-trust verification of fiat backing. Transparent, decentralized. Anyone can become a minter!',
+      description: '',
+      useMoneyDescription: true,
       color: 'from-purple-500 to-pink-500'
     },
     {
       title: 'Pay',
       icon: Zap,
-      description: 'With PayTo, anyone can send or receive X instantly through fully decentralized, zero-downtime payments — no intermediaries, just seamless execution.',
+      description: '',
+      useMoneyDescription: true,
       color: 'from-blue-500 to-cyan-500'
     },
     {
-      title: 'Trade',
+      title: 'Connect',
       icon: Globe,
-      description: 'Ping Exchange, a Swiss-based platform, has listed MoneyX as a stable market token, enabling seamless exchange with crypto. Fiat is also supported through alternative channels for acquiring or redeeming MoneyX.',
+      description: 'Transactions work online or offline through multiple rails, and CryptoCard functionality can load digital money directly onto your card by simply entering the card number and name.',
       color: 'from-green-500 to-emerald-500'
     }
   ];
@@ -42,7 +44,13 @@
           </h3>
 
           <p class="text-gray-600 leading-relaxed">
-            {func.description}
+            {#if func.title === 'Mint'}
+              Money<span class="font-monetary">𐆖</span> currencies are based on the Core Settlement system and the PayTo Alliance toolkit, empowering the use of digital currency. We connect banking systems and work with participants that hold issued ORIC codes across the globe.
+            {:else if func.title === 'Pay'}
+              The PayTo protocol can be implemented in any application, allowing anyone to send or receive <span class="font-monetary">𐆖</span> instantly through fully decentralized, zero-downtime payments - no intermediaries, just seamless execution.
+            {:else}
+              {func.description}
+            {/if}
           </p>
         </div>
       {/each}

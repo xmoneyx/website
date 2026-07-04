@@ -11,8 +11,8 @@
 </script>
 
 <svelte:head>
-  <title>MoneyX - Stable, Decentralized, Programmable</title>
-  <meta name="description" content="MoneyX — Stable, decentralized, and programmable — built for speed, security, and seamless PayTo executions." />
+  <title>Money𐆖 - Stable, Decentralized, Programmable</title>
+  <meta name="description" content="Money𐆖 - Stable, decentralized, and programmable - built for speed, security, and seamless PayTo executions." />
 </svelte:head>
 
 <Hero />

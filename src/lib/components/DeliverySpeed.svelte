@@ -1,6 +1,6 @@
 <script lang="ts">
   import gsap from 'gsap';
-  import { Wifi, Radio, Network } from 'lucide-svelte';
+  import { Wifi, Radio, Network } from '@lucide/svelte';
   import IntersectionObserver from 'svelte-intersection-observer/IntersectionObserver.svelte';
 
   let element: HTMLElement;
@@ -99,7 +99,7 @@
         </h2>
 
         <p class="text-xl text-gray-600 max-w-2xl mx-auto">
-          Lightning-fast transactions across any network
+          Lightning-fast transactions across any network.
         </p>
       </div>
 
