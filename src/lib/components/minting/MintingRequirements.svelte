@@ -1,10 +1,15 @@
 <script lang="ts">
-  import { CheckCircle2, Sparkle, Scale, ShieldUser } from 'lucide-svelte';
+  import { CheckCircle2, Sparkle, Scale, ShieldUser } from '@lucide/svelte';
   import IntersectionObserver from 'svelte-intersection-observer/IntersectionObserver.svelte';
   import gsap from 'gsap';
 
   let element: HTMLElement;
   let intersecting: boolean;
+
+  type RequirementItem = string | {
+    label: string;
+    href: string;
+  };
 
   const requirements = [
     {
@@ -13,9 +18,12 @@
       items: [
         'ORIC Holder',
         'KYC/KYB verification via CorePass',
-        'Connected to Core Banking network (We can assist you with connection)',
-        'Set up the operational fee structure'
-      ],
+        {
+          label: 'Wall Money Business account',
+          href: 'https://wall.money'
+        },
+        'Hold a 100,000 USD reserve in the account'
+      ] satisfies RequirementItem[],
       color: 'from-blue-500/10 to-blue-600/10',
       borderColor: 'from-blue-500/30 to-blue-600/30',
       iconColor: 'text-blue-600',
@@ -27,9 +35,9 @@
       items: [
         'Mint on demand for any supported currency',
         'CBDC minting available',
-        'PayPass issuance available',
-        'PayTo Alliance membership available'
-      ],
+        'PayPass issuance for clients',
+        'PayTo Alliance support'
+      ] satisfies RequirementItem[],
       color: 'from-purple-500/10 to-purple-600/10',
       borderColor: 'from-purple-500/30 to-purple-600/30',
       iconColor: 'text-purple-600',
@@ -39,11 +47,11 @@
       icon: Scale,
       title: 'Legal',
       items: [
-        'Legal entity verification',
+        'KYB required',
         'Based on "Quid pro quo" principle',
-        'ORIC Entity minting on-demand',
-        'US$ 300,000 refundable guarantee'
-      ],
+        'ORIC identification for fiat transfers',
+        '10,000 USD non-refundable processing fee'
+      ] satisfies RequirementItem[],
       color: 'from-green-500/10 to-green-600/10',
       borderColor: 'from-green-500/30 to-green-600/30',
       iconColor: 'text-green-600',
@@ -75,7 +83,7 @@
       <div class="text-center mb-16">
         <h2 class="text-4xl font-bold mb-4">Minter Requirements</h2>
         <p class="text-xl text-gray-600 max-w-2xl mx-auto">
-          ORIC entities can become minters, subject to security and stability requirements
+          Financial providers can mint and use Money<span class="font-monetary">𐆖</span> to serve clients with programmable digital currency.
         </p>
       </div>
 
@@ -111,7 +119,18 @@
                     <div class="flex-shrink-0 mt-0.5">
                       <CheckCircle2 size={16} class="text-green-500 transition-transform duration-300 group-hover:scale-110" />
                     </div>
-                    <span class="text-gray-600 text-sm leading-relaxed transition-colors duration-300">{item}</span>
+                    {#if typeof item === 'string'}
+                      <span class="text-gray-600 text-sm leading-relaxed transition-colors duration-300">{item}</span>
+                    {:else}
+                      <a
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener"
+                        class="text-sm leading-relaxed text-primary underline-offset-4 transition-colors duration-300 hover:text-primary-dark hover:underline"
+                      >
+                        {item.label}
+                      </a>
+                    {/if}
                   </li>
                 {/each}
               </ul>

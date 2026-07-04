@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { ArrowRight } from 'lucide-svelte';
+  import { ArrowRight } from '@lucide/svelte';
 </script>
 
 <section class="py-20 bg-white">
@@ -10,10 +10,10 @@
       </h2>
 
       <p class="text-xl text-gray-600 leading-relaxed mb-8">
-        Money<span class="font-monetary">𐆖</span> is a decentralized, unstoppable payment system backed by real-world fiat through multi-source proof-of-ownership. Each token (e.g.: USD<span class="font-monetary">𐆖</span>) is programmable, allowing secure and transparent issuance tied to verified fiat reserves. Trust is not enforced by third parties, but by real-time reserves verification - eliminating any possibility of man-in-the-middle interference.
+        Money<span class="font-monetary">𐆖</span> is a decentralized, unstoppable payment system backed by real-world fiat through multi-source bank connections and the PayTo Alliance. Each token (e.g.: USD<span class="font-monetary">𐆖</span>) is programmable, allowing secure and transparent issuance tied to verified fiat reserves. Trust is based on fiat reserves, and you can withdraw 100% of funds at any time.
       </p>
 
-      <a href="https://ping.exchange"
+      <a href="https://coreport.net"
           target="_blank"
           rel="noopener"
           class="btn-primary">

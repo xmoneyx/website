@@ -3,7 +3,7 @@
   import gsap from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
   import IntersectionObserver from 'svelte-intersection-observer/IntersectionObserver.svelte';
-  import { Shield, Zap, Code, Globe, Lock, GitCompareArrows } from 'lucide-svelte';
+  import { Shield, Zap, Code, Globe, Lock, GitCompareArrows } from '@lucide/svelte';
 
   let element: HTMLElement;
   let intersecting: boolean;
@@ -12,7 +12,7 @@
     {
       icon: Shield,
       title: 'Decentralized Security',
-      description: 'MoneyX uses real-time reserves verification, tamper-evident proofs and distributed minting to eliminate manipulation—ensuring security is in your hands.',
+      description: '',
       color: 'text-blue-600',
       bgColor: 'from-blue-500/10 to-blue-600/10',
       borderColor: 'from-blue-500/30 to-blue-600/30',
@@ -21,7 +21,7 @@
     {
       icon: Zap,
       title: 'Unstoppable',
-      description: 'Built on decentralized infrastructure, MoneyX operates 24/7/365 with no central control or downtime.',
+      description: '',
       color: 'text-yellow-600',
       bgColor: 'from-yellow-500/10 to-yellow-600/10',
       borderColor: 'from-yellow-500/30 to-yellow-600/30',
@@ -39,7 +39,7 @@
     {
       icon: Globe,
       title: 'Global reach',
-      description: 'Send and receive X anywhere in the world—instantly, without borders or intermediaries.',
+      description: '',
       color: 'text-green-600',
       bgColor: 'from-green-500/10 to-green-600/10',
       borderColor: 'from-green-500/30 to-green-600/30',
@@ -48,7 +48,7 @@
     {
       icon: Lock,
       title: 'Privacy First',
-      description: 'MoneyX respects your sovereignty. No surveillance by default—just stable digital payments, available everywhere and always, with PayTo executions.',
+      description: '',
       color: 'text-red-600',
       bgColor: 'from-red-500/10 to-red-600/10',
       borderColor: 'from-red-500/30 to-red-600/30',
@@ -57,7 +57,7 @@
     {
       icon: GitCompareArrows,
       title: 'For everyone',
-      description: 'Open to all, everywhere—from urban centers to remote regions. MoneyX ensures access without borders or barriers.',
+      description: '',
       color: 'text-indigo-600',
       bgColor: 'from-indigo-500/10 to-indigo-600/10',
       borderColor: 'from-indigo-500/30 to-indigo-600/30',
@@ -109,7 +109,21 @@
               </div>
 
               <h3 class="text-xl font-semibold text-gray-900 mb-3 transition-colors duration-300">{feature.title}</h3>
-              <p class="text-gray-600 leading-relaxed transition-colors duration-300">{feature.description}</p>
+              <p class="text-gray-600 leading-relaxed transition-colors duration-300">
+                {#if feature.title === 'Decentralized Security'}
+                  Money<span class="font-monetary">𐆖</span> uses the Core Settlement Network, which communicates directly with financial providers to ensure your funds are processed and can move between digital and fiat rails.
+                {:else if feature.title === 'Unstoppable'}
+                  Built on decentralized infrastructure, Money<span class="font-monetary">𐆖</span> operates 24/7/365 with no central control or downtime anywhere.
+                {:else if feature.title === 'Global reach'}
+                  Send and receive Money<span class="font-monetary">𐆖</span> through the PayTo Alliance toolkit with online or offline connectivity. ORIC addresses connect financial providers through a unique settlement ID.
+                {:else if feature.title === 'Privacy First'}
+                  Money<span class="font-monetary">𐆖</span> respects your sovereignty. No surveillance by default - each financial provider can work with your Core ID as your identification point and wallet for exchanging funds. Extendable with KYC and KYB if needed.
+                {:else if feature.title === 'For everyone'}
+                  Open to all, everywhere - from urban centers to remote regions. Money<span class="font-monetary">𐆖</span> ensures access without borders or barriers through the PayTo Alliance toolkit.
+                {:else}
+                  {feature.description}
+                {/if}
+              </p>
             </div>
 
             <div class="absolute inset-0 rounded-2xl shadow-inner opacity-0 group-hover:opacity-20 transition-opacity duration-300 pointer-events-none"></div>

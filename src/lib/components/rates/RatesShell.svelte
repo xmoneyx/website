@@ -4,7 +4,7 @@
   import { replaceState } from '$app/navigation';
   import { exchangeCurrencies, currencies } from '$lib/data/currencies';
   import { env } from '$env/dynamic/public';
-  import { ChevronDown, Calculator, Code } from 'lucide-svelte';
+  import { ChevronDown, Calculator, Code } from '@lucide/svelte';
 
   let selectedBaseCurrency = exchangeCurrencies[0].code;
   let exchangeRates: { target_currency: string; rate: number; created_at: string }[] = [];
@@ -92,7 +92,7 @@
         Exchange Rates
       </h1>
       <p class="text-xl text-gray-600 max-w-3xl mx-auto mb-6">
-        Foreign exchange rates for Money<span class="font-monetary">𐆖</span>
+        Foreign exchange rates for Money<span class="font-monetary">𐆖</span>.
       </p>
       <div class="flex flex-row gap-6 justify-center mb-8">
         <a href="#calculation-model" class="flex items-center gap-2 text-primary hover:underline font-medium">
@@ -121,7 +121,7 @@
             class="appearance-none w-full bg-white border-2 border-gray-200 rounded-xl px-4 py-3 pr-12 text-gray-900 font-medium font-monetary focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all duration-200 hover:border-gray-300 cursor-pointer"
           >
             {#each exchangeCurrencies as currency}
-              <option value={currency.code} class="py-2">
+              <option value={currency.code} class="py-2 font-monetary">
                 {currency.flag} {currency.name}
               </option>
             {/each}

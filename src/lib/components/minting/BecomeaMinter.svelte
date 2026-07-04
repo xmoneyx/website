@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Mail } from 'lucide-svelte';
+  import { Mail } from '@lucide/svelte';
   import IntersectionObserver from 'svelte-intersection-observer/IntersectionObserver.svelte';
   import gsap from 'gsap';
 
@@ -23,7 +23,7 @@
                   shadow-2xl p-12 text-center text-white">
         <h2 class="text-4xl font-bold mb-4">Become a Minter</h2>
         <p class="text-xl mb-8 opacity-90 max-w-2xl mx-auto">
-          For minting Money<span class="font-monetary">𐆖</span>, you can use partner's platform or mint on-demand
+          Use a partner platform or mint Money<span class="font-monetary">𐆖</span> on demand.
         </p>
 
         <div class="flex flex-col sm:flex-row gap-4 justify-center">

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Home, AlertCircle, HelpCircle, MessageCircleQuestion, ArrowRight } from 'lucide-svelte';
+  import { Home, AlertCircle, HelpCircle, MessageCircleQuestion, ArrowRight } from '@lucide/svelte';
   import { page } from '$app/state';
 
   export const data = {};

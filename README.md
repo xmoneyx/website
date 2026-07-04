@@ -1,6 +1,6 @@
 # Money𐆖 Website
 
-A modern, transparent, and decentralized digital money platform. This website provides real-time exchange rates, audit history, live reserve status, and comprehensive information about Money𐆖 (MoneyX), a programmable, privacy-first, and globally accessible digital currency.
+A modern, transparent, and decentralized digital money platform. This website provides real-time exchange rates, audit history, live reserve status, and comprehensive information about Money𐆖, a programmable, privacy-first, and globally accessible digital currency.
 
 ## Purpose
 

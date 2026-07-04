@@ -1,3 +1,5 @@
+import { env } from '$env/dynamic/public';
+
 export type Currency = {
   code: string;
   name?: string;
@@ -186,4 +188,43 @@ export const exchangeCurrencies = [
   { code: 'CNYX', name: 'CNY𐆖', flag: '🇨🇳' },
   { code: 'RUBX', name: 'RUB𐆖', flag: '🇷🇺' },
   { code: 'THBX', name: 'THB𐆖', flag: '🇹🇭' },
+];
+
+export type ActiveCurrency = {
+  code: string;
+  name: string;
+  fiatCode: string;
+  flag: string;
+  reportUrl: string;
+};
+
+export const activeCurrencies: ActiveCurrency[] = [
+  {
+    code: 'USDX',
+    name: 'USD𐆖',
+    fiatCode: 'USD',
+    flag: '🇺🇸',
+    reportUrl: env.PUBLIC_REPORTS_URL_USDX || ''
+  },
+  {
+    code: 'CNYX',
+    name: 'CNY𐆖',
+    fiatCode: 'CNY',
+    flag: '🇨🇳',
+    reportUrl: env.PUBLIC_REPORTS_URL_CNYX || ''
+  },
+  {
+    code: 'EURX',
+    name: 'EUR𐆖',
+    fiatCode: 'EUR',
+    flag: '🇪🇺',
+    reportUrl: env.PUBLIC_REPORTS_URL_EURX || ''
+  },
+  {
+    code: 'THBX',
+    name: 'THB𐆖',
+    fiatCode: 'THB',
+    flag: '🇹🇭',
+    reportUrl: env.PUBLIC_REPORTS_URL_THBX || ''
+  }
 ];

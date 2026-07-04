@@ -9,25 +9,25 @@
 
   const stats = [
     {
-      value: '$2.1B+',
-      label: 'Circulating Supply',
-      description: 'Across all MoneyX',
+      value: '1:1',
+      label: 'STA1 ratio',
+      description: 'Fiat vs digital backing',
       color: 'from-blue-500/10 to-blue-600/10',
       borderColor: 'from-blue-500/30 to-blue-600/30',
       glowColor: 'shadow-blue-500/20'
     },
     {
-      value: '2',
-      label: 'On-ramp',
-      description: 'On-ramp providers',
+      value: '4',
+      label: 'CSN providers',
+      description: 'Core Settlement Network',
       color: 'from-green-500/10 to-green-600/10',
       borderColor: 'from-green-500/30 to-green-600/30',
       glowColor: 'shadow-green-500/20'
     },
     {
       value: '4',
-      label: 'Applications',
-      description: 'Ecosystem',
+      label: 'Currencies',
+      description: 'Operational currencies',
       color: 'from-yellow-500/10 to-yellow-600/10',
       borderColor: 'from-yellow-500/30 to-yellow-600/30',
       glowColor: 'shadow-yellow-500/20'
@@ -68,7 +68,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <div class="text-center mb-16">
         <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Global Coverage</h2>
-        <p class="text-xl text-gray-600 max-w-2xl mx-auto">Money𐆖 is a decentralized, unstoppable payment system worldwide</p>
+        <p class="text-xl text-gray-600 max-w-2xl mx-auto">Money<span class="font-monetary">𐆖</span> is a decentralized, unstoppable global payment system.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { Shield, ArrowRight } from 'lucide-svelte';
+  import { Shield, ArrowRight } from '@lucide/svelte';
   import gsap from 'gsap';
 
   onMount(() => {
@@ -56,7 +56,7 @@
         </h1>
 
         <p class="minting-subtitle text-xl text-gray-600 mb-8 leading-relaxed">
-          Mint Money<span class="font-family font-monetary">𐆖</span> with real-time reserves verification.
+          Mint Money<span class="font-family font-monetary">𐆖</span> currencies as the STA1 standard.
         </p>
 
         <div class="flex items-center space-x-2 text-lg font-medium text-primary mb-8">

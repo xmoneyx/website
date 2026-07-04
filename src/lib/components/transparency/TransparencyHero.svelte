@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { Shield, Eye, Lock } from 'lucide-svelte';
+  import { Shield, Eye, Lock } from '@lucide/svelte';
   import gsap from 'gsap';
 
   onMount(() => {
@@ -30,7 +30,7 @@
       </h1>
 
       <p class="text-xl text-gray-600 max-w-3xl mx-auto mb-12">
-        Money<span class="font-monetary">𐆖</span> is redeemable 1:1 for fiat money or digital assets.
+        Money<span class="font-monetary">𐆖</span> is redeemable 1:1 for fiat currency or digital assets.
       </p>
 
       <!-- Trust badges -->
@@ -48,7 +48,7 @@
         <div class="trust-badge flex items-center space-x-3 bg-white rounded-full
                     px-6 py-3 shadow-lg border border-gray-100">
           <Lock size={24} class="text-purple-500" />
-          <span class="font-semibold">Real-time proof</span>
+          <span class="font-semibold">Digitally signed reports</span>
         </div>
       </div>
     </div>

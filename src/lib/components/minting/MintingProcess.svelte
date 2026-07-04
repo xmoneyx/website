@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { FileCheck, Lock, Zap, CircleCheck } from 'lucide-svelte';
+  import { FileCheck, Lock, Zap, CircleCheck } from '@lucide/svelte';
   import IntersectionObserver from 'svelte-intersection-observer/IntersectionObserver.svelte';
   import gsap from 'gsap';
 
@@ -9,29 +9,33 @@
   const steps = [
     {
       icon: FileCheck,
-      title: 'ORIC Identification',
-      description: 'ORIC entity identification and verification.',
+      title: 'ORIC',
+      description: 'Register with a CSN provider and apply for an ORIC.',
       color: 'from-blue-500 to-cyan-500'
     },
     {
       icon: Lock,
       title: 'Coreclear',
-      description: 'Connected to Core clearing house or partner\'s platform.',
+      description: 'Connect your application to the Coreclear network to transfer funds through Nostro-Vostro accounts.',
       color: 'from-purple-500 to-pink-500'
     },
     {
       icon: Zap,
-      title: 'Instant Minting',
-      description: 'MoneyX tokens are minted and transferred to the wallet on-demand.',
+      title: 'Minting',
+      description: 'Issue Money𐆖 digital tokens for your clients with the PayTo Alliance toolkit.',
       color: 'from-orange-500 to-red-500'
     },
     {
       icon: CircleCheck,
       title: 'Transparency',
-      description: 'The reserves can be independently verified by anyone.',
+      description: 'A signed reserve statement is published each month.',
       color: 'from-green-500 to-emerald-500'
     }
   ];
+
+  function symbolParts(text: string): string[] {
+    return text.split('𐆖');
+  }
 
   $: if (intersecting) {
     // Animate process cards
@@ -59,9 +63,9 @@
   <section bind:this={element} class="py-20 bg-gray-50">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-16">
-        <h2 class="text-4xl font-bold mb-4">Minting Process</h2>
+        <h2 class="text-4xl font-bold mb-4">Onboarding process</h2>
         <p class="text-xl text-gray-600 max-w-2xl mx-auto">
-          A secure, transparent process with real-time reserves verification.
+          A clear flow that illustrates straightforward onboarding.
         </p>
       </div>
 
@@ -79,7 +83,11 @@
                 </div>
 
                 <h3 class="text-xl font-bold mb-3">{step.title}</h3>
-                <p class="text-gray-600 text-sm">{step.description}</p>
+                <p class="text-gray-600 text-sm">
+                  {#each symbolParts(step.description) as part, partIndex}
+                    {part}{#if partIndex < symbolParts(step.description).length - 1}<span class="font-monetary">𐆖</span>{/if}
+                  {/each}
+                </p>
               </div>
 
               <!-- Connecting line (not on last item) -->
@@ -101,7 +109,11 @@
               </div>
 
               <h3 class="text-xl font-bold mb-3">{step.title}</h3>
-              <p class="text-gray-600">{step.description}</p>
+              <p class="text-gray-600">
+                {#each symbolParts(step.description) as part, partIndex}
+                  {part}{#if partIndex < symbolParts(step.description).length - 1}<span class="font-monetary">𐆖</span>{/if}
+                {/each}
+              </p>
             </div>
           {/each}
         </div>
