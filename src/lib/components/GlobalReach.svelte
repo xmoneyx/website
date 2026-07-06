@@ -285,8 +285,8 @@
           <div class="text-gray-600">Reserves Verification</div>
         </div>
         <div class="text-center p-6 bg-white rounded-xl shadow-sm border border-gray-100">
-          <div class="text-3xl font-bold text-primary mb-2">Delivery</div>
-          <div class="text-gray-600">Offline and Online</div>
+          <div class="text-3xl font-bold text-primary mb-2">Offline and Online</div>
+          <div class="text-gray-600">Delivery</div>
         </div>
       </div>
 
