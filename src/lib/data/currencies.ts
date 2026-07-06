@@ -25,7 +25,6 @@ export const currencies: Currency[] = [
   { code: 'AZN', name: 'Azerbaijani Manat', symbol: '₼', flag: '🇦🇿' },
   { code: 'BBD', name: 'Barbadian Dollar', symbol: '$', flag: '🇧🇧' },
   { code: 'BDT', name: 'Bangladeshi Taka', symbol: '৳', flag: '🇧🇩' },
-  { code: 'BGN', name: 'Bulgarian Lev', symbol: 'лв', flag: '🇧🇬' },
   { code: 'BHD', name: 'Bahraini Dinar', symbol: '.د.ب', flag: '🇧🇭' },
   { code: 'BIF', name: 'Burundian Franc', symbol: 'FBu', flag: '🇧🇮' },
   { code: 'BMD', name: 'Bermudian Dollar', symbol: '$', flag: '🇧🇲' },
