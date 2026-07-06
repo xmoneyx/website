@@ -186,7 +186,7 @@ export const currencies: Currency[] = [
 export const exchangeCurrencies = [
   { code: 'USDX', name: 'USD𐆖', flag: '🇺🇸' },
   { code: 'CNYX', name: 'CNY𐆖', flag: '🇨🇳' },
-  { code: 'RUBX', name: 'RUB𐆖', flag: '🇷🇺' },
+  { code: 'EURX', name: 'EUR𐆖', flag: '🇪🇺' },
   { code: 'THBX', name: 'THB𐆖', flag: '🇹🇭' },
 ];
 
