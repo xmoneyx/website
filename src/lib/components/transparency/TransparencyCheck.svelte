@@ -1,9 +1,10 @@
 <script lang="ts">
   import { ExternalLink, ChevronDown } from '@lucide/svelte';
   import { onMount } from 'svelte';
-  import { operationalCurrencies } from '$lib/data/currencies';
+  import { activeCurrencies } from '$lib/data/currencies';
 
   let selectedCurrency = '';
+  const operationalCurrencies = activeCurrencies.filter((currency) => !currency.isOnboarding);
 
   $: selectedReportUrl = operationalCurrencies.find((currency) => currency.code === selectedCurrency)?.reportUrl || '';
   $: canOpenReport = Boolean(selectedReportUrl);

@@ -3,12 +3,33 @@
 	import { BookOpenText, ExternalLink, Info, Scale, ScrollText } from '@lucide/svelte';
 	import { activeCurrencies } from '$lib/data/currencies';
 
+	const sortedActiveCurrencies = [...activeCurrencies].sort((a, b) => {
+		if (Boolean(a.isOnboarding) !== Boolean(b.isOnboarding)) {
+			return a.isOnboarding ? 1 : -1;
+		}
+
+		return a.name.localeCompare(b.name);
+	});
+
 	function symbolParts(text: string) {
 		return text.split('𐆖');
 	}
 
 	function formatId(id: string, strength = 3) {
 		return ICAN.shortFormat(id, '…', 4, 4, strength);
+	}
+
+	function contractIconUrl(type: string, icon?: string) {
+		const iconSource = icon || type;
+		return iconSource.startsWith('http')
+			? iconSource
+			: `https://corecdn.info/mark/24/${iconSource.toLowerCase()}.svg`;
+	}
+
+	function currencyIconUrl(icon: string) {
+		return icon.startsWith('http')
+			? icon
+			: `https://corecdn.info/mark/32/${icon.toLowerCase()}.svg`;
 	}
 </script>
 
@@ -20,7 +41,7 @@
 		</div>
 
 		<div class="mb-12 flex flex-col items-stretch gap-6 lg:flex-row lg:flex-wrap lg:justify-center">
-			{#each activeCurrencies as reserve}
+			{#each sortedActiveCurrencies as reserve}
 				<div class="bg-gradient-to-b from-gray-50 to-white rounded-2xl p-6 border border-gray-200 shadow-lg lg:w-[calc((100%-3rem)/3)]">
 					<div class="flex items-center justify-between mb-8">
 						<h3 class="text-2xl font-bold text-gray-900">
@@ -28,7 +49,13 @@
 								{part}{#if partIndex < symbolParts(reserve.name).length - 1}<span class="font-monetary">𐆖</span>{/if}
 							{/each}
 						</h3>
-						<span class="text-2xl" aria-label="{reserve.fiatCode} flag">{reserve.flag}</span>
+						{#if reserve.icon}
+							<img
+								src={currencyIconUrl(reserve.icon)}
+								alt=""
+								class="h-8 w-8 shrink-0"
+							/>
+						{/if}
 					</div>
 
 					<div class="bg-green-50 border border-green-200 rounded-xl p-4 mb-6">
@@ -51,31 +78,46 @@
 						</p>
 					</div>
 
-					<div class="mb-6 flex gap-3 rounded-xl border border-yellow-200 bg-yellow-50 p-4 text-sm leading-relaxed text-yellow-900">
-						<ScrollText size={18} class="mt-0.5 shrink-0 text-yellow-700" />
-						<div>
-							<div class="font-semibold">Smart Contract</div>
-							<ul class="mt-2 space-y-1">
-								<li class="flex items-center gap-2">
-									<img
-										src="https://corecdn.info/mark/24/xcb.svg"
-										alt=""
-										class="h-4 w-4 shrink-0"
-									/>
-									<span class="font-semibold">XCB:</span>
-									<a
-										href={reserve.scUrl}
-										target="_blank"
-										rel="noopener noreferrer"
-										title={reserve.scAddress}
-										class="ml-1 break-all font-semibold text-yellow-900 underline underline-offset-2 hover:text-yellow-950"
-									>
-										{formatId(reserve.scAddress, 3)}
-									</a>
-								</li>
-							</ul>
+					{#if reserve.smartContracts?.length}
+						<div class="mb-6 flex gap-3 rounded-xl border border-yellow-200 bg-yellow-50 p-4 text-sm leading-relaxed text-yellow-900">
+							<ScrollText size={18} class="mt-0.5 shrink-0 text-yellow-700" />
+							<div>
+								<div class="font-semibold">
+									Smart Contract{reserve.smartContracts.length === 1 ? '' : 's'}
+								</div>
+								<ul class="mt-2 space-y-1">
+									{#each reserve.smartContracts as contract}
+										<li class="flex items-center gap-2">
+											<img
+												src={contractIconUrl(contract.type, contract.icon)}
+												alt=""
+												class="h-6 w-6 shrink-0"
+											/>
+											<span class="font-semibold">{contract.type.toUpperCase()}:</span>
+											{#if contract.url}
+												<a
+													href={contract.url}
+													target="_blank"
+													rel="noopener noreferrer"
+													title={contract.address}
+													class="ml-1 break-all font-semibold text-yellow-900 underline underline-offset-2 hover:text-yellow-950"
+												>
+													{formatId(contract.address, 3)}
+												</a>
+											{:else}
+												<span
+													title={contract.address}
+													class="ml-1 break-all font-semibold text-yellow-900"
+												>
+													{formatId(contract.address, 3)}
+												</span>
+											{/if}
+										</li>
+									{/each}
+								</ul>
+							</div>
 						</div>
-					</div>
+					{/if}
 
 					{#if reserve.reportUrl}
 						<a
