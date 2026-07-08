@@ -3,10 +3,11 @@
   import gsap from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
   import ViewportObserver from './ViewportObserver.svelte';
-  import { operationalCurrencyCount } from '$lib/data/currencies';
+  import { activeCurrencies } from '$lib/data/currencies';
 
   let element: HTMLElement;
   let intersecting: boolean;
+  const activeCurrencyCount = activeCurrencies.filter((currency) => !currency.isOnboarding).length;
 
   const stats = [
     {
@@ -26,7 +27,7 @@
       glowColor: 'shadow-green-500/20'
     },
     {
-      value: operationalCurrencyCount.toLocaleString(),
+      value: activeCurrencyCount.toLocaleString(),
       label: 'Currencies',
       description: 'Active Currencies',
       color: 'from-yellow-500/10 to-yellow-600/10',

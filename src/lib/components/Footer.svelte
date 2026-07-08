@@ -3,9 +3,10 @@
     Mail, ExternalLink, Zap, ArrowLeftRight, ChevronDown
   } from '@lucide/svelte';
   import { onMount, onDestroy } from 'svelte';
-  import { operationalCurrencies } from '$lib/data/currencies';
+  import { activeCurrencies } from '$lib/data/currencies';
 
   const currentYear = new Date().getFullYear();
+  const operationalCurrencies = activeCurrencies.filter((currency) => !currency.isOnboarding);
 
   const socialLinks = [
     {

@@ -2,10 +2,11 @@
   import { Currency, Cone } from '@lucide/svelte';
   import ViewportObserver from '../ViewportObserver.svelte';
   import gsap from 'gsap';
-  import { operationalCurrencyCount } from '$lib/data/currencies';
+  import { activeCurrencies } from '$lib/data/currencies';
 
   let element: HTMLElement;
   let intersecting: boolean;
+  const activeCurrencyCount = activeCurrencies.filter((currency) => !currency.isOnboarding).length;
 
   const stats = [
     {
@@ -19,7 +20,7 @@
     },
     {
       label: 'Active Currencies',
-      value: operationalCurrencyCount,
+      value: activeCurrencyCount,
       prefix: '',
       suffix: '',
       icon: Currency,

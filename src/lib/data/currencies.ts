@@ -1,5 +1,3 @@
-import { env } from '$env/dynamic/public';
-
 export type Currency = {
   code: string;
   name?: string;
@@ -189,15 +187,22 @@ export const exchangeCurrencies = [
   { code: 'THBX', name: 'THB𐆖', flag: '🇹🇭' },
 ];
 
+export type SmartContract = {
+  type: string;
+  icon?: string;
+  address: string;
+  url?: string;
+};
+
 export type ActiveCurrency = {
   code: string;
   name: string;
   fiatCode: string;
+  icon?: string;
   flag: string;
-  reportUrl: string;
+  reportUrl?: string;
   description: string;
-  scAddress: string;
-  scUrl: string;
+  smartContracts?: SmartContract[];
   isOnboarding?: boolean;
 };
 
@@ -205,55 +210,77 @@ export const activeCurrencies: ActiveCurrency[] = [
   {
     code: 'USDX',
     name: 'USD𐆖',
+    icon: 'usdx',
     fiatCode: 'USD',
     flag: '🇺🇸',
-    reportUrl: env.PUBLIC_REPORTS_URL_USDX || '',
+    reportUrl: 'https://drive.google.com/drive/folders/1wKWfScV5jnDH40-2As64xaRWHwgw2H8a?usp=sharing&utm_source=web_balancer',
     description: 'The United States dollar is the official currency of the United States and several other countries.',
-    scAddress: 'cb19c7acc4c292d2943ba23c2eaa5d9c5a6652a8710c',
-    scUrl: 'https://blockindex.net/address/cb19c7acc4c292d2943ba23c2eaa5d9c5a6652a8710c'
+    smartContracts: [
+      {
+        type: 'xcb',
+        icon: 'xcb',
+        address: 'cb19c7acc4c292d2943ba23c2eaa5d9c5a6652a8710c',
+        url: 'https://blockindex.net/address/cb19c7acc4c292d2943ba23c2eaa5d9c5a6652a8710c'
+      }
+    ]
   },
   {
     code: 'CNYX',
     name: 'CNY𐆖',
+    icon: 'cnyx',
     fiatCode: 'CNY',
     flag: '🇨🇳',
-    reportUrl: env.PUBLIC_REPORTS_URL_CNYX || '',
+    reportUrl: 'https://drive.google.com/drive/folders/1dqv1moIPEg3N7UjfMKoCgENvQTY9dmXs?usp=sharing&utm_source=web_balancer',
     description: "The renminbi is the official currency of the People's Republic of China and the unrecognized territory of Wa State.",
-    scAddress: 'cb19c7acc4c292d2943ba23c2eaa5d9c5a6652a8710c',
-    scUrl: 'https://blockindex.net/address/cb19c7acc4c292d2943ba23c2eaa5d9c5a6652a8710c'
+    smartContracts: [
+      {
+        type: 'xcb',
+        icon: 'xcb',
+        address: 'cb19c7acc4c292d2943ba23c2eaa5d9c5a6652a8710c',
+        url: 'https://blockindex.net/address/cb19c7acc4c292d2943ba23c2eaa5d9c5a6652a8710c'
+      }
+    ]
   },
   {
     code: 'EURX',
     name: 'EUR𐆖',
+    icon: 'eurx',
     fiatCode: 'EUR',
     flag: '🇪🇺',
-    reportUrl: env.PUBLIC_REPORTS_URL_EURX || '',
+    reportUrl: 'https://drive.google.com/drive/folders/1yuTBMtXVNvukOQ3pNn6501Nhkk83mrrW?usp=sharing&utm_source=web_balancer',
     description: 'The euro is the official currency of 21 of the 27 member states of the European Union. This group of states is officially known as the euro area, more commonly named the eurozone.',
-    scAddress: 'cb19c7acc4c292d2943ba23c2eaa5d9c5a6652a8710c',
-    scUrl: 'https://blockindex.net/address/cb19c7acc4c292d2943ba23c2eaa5d9c5a6652a8710c'
+    smartContracts: [
+      {
+        type: 'xcb',
+        icon: 'xcb',
+        address: 'cb19c7acc4c292d2943ba23c2eaa5d9c5a6652a8710c',
+        url: 'https://blockindex.net/address/cb19c7acc4c292d2943ba23c2eaa5d9c5a6652a8710c'
+      }
+    ]
   },
   {
     code: 'THBX',
     name: 'THB𐆖',
+    icon: 'thbx',
     fiatCode: 'THB',
     flag: '🇹🇭',
-    reportUrl: env.PUBLIC_REPORTS_URL_THBX || '',
+    reportUrl: 'https://drive.google.com/drive/folders/14cbr4fREHcJW5L3ONl-wuB2aDINKNTEe?usp=sharing&utm_source=web_balancer',
     description: 'The baht is the official currency of Thailand. The currency was officially adopted during the Sukhothai period and continuously issued since.',
-    scAddress: 'cb19c7acc4c292d2943ba23c2eaa5d9c5a6652a8710c',
-    scUrl: 'https://blockindex.net/address/cb19c7acc4c292d2943ba23c2eaa5d9c5a6652a8710c'
+    smartContracts: [
+      {
+        type: 'xcb',
+        icon: 'xcb',
+        address: 'cb19c7acc4c292d2943ba23c2eaa5d9c5a6652a8710c',
+        url: 'https://blockindex.net/address/cb19c7acc4c292d2943ba23c2eaa5d9c5a6652a8710c'
+      }
+    ]
   },
   {
     code: 'MWKX',
     name: 'MWK𐆖',
     fiatCode: 'MWK',
     flag: '🇲🇼',
-    reportUrl: env.PUBLIC_REPORTS_URL_MWKX || '',
     description: 'The kwacha is the currency of Malawi as of 1971, replacing the Malawian pound. It is divided into 100 tambala.',
-    scAddress: 'cb19c7acc4c292d2943ba23c2eaa5d9c5a6652a8710c',
-    scUrl: 'https://blockindex.net/address/cb19c7acc4c292d2943ba23c2eaa5d9c5a6652a8710c',
     isOnboarding: true
   }
 ];
-
-export const operationalCurrencies = activeCurrencies.filter((currency) => !currency.isOnboarding);
-export const operationalCurrencyCount = operationalCurrencies.length;
