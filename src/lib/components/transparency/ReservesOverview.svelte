@@ -1,7 +1,8 @@
 <script lang="ts">
   import { Currency, Cone } from '@lucide/svelte';
-  import IntersectionObserver from 'svelte-intersection-observer/IntersectionObserver.svelte';
+  import ViewportObserver from '../ViewportObserver.svelte';
   import gsap from 'gsap';
+  import { operationalCurrencyCount } from '$lib/data/currencies';
 
   let element: HTMLElement;
   let intersecting: boolean;
@@ -18,7 +19,7 @@
     },
     {
       label: 'Active Currencies',
-      value: 4,
+      value: operationalCurrencyCount,
       prefix: '',
       suffix: '',
       icon: Currency,
@@ -61,15 +62,15 @@
   }
 </script>
 
-<IntersectionObserver {element} bind:intersecting>
+<ViewportObserver {element} bind:intersecting>
   <section bind:this={element} class="py-20 bg-gray-50">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <h2 class="text-3xl font-bold text-center mb-12">Reserves Overview</h2>
 
       <div class="mx-auto grid max-w-3xl grid-cols-1 gap-6 md:grid-cols-2">
         {#each stats as stat, i}
-          <div class="stat-card bg-white rounded-2xl p-6 shadow-lg border border-gray-100">
-            <div class="flex items-start justify-between mb-4">
+          <div class="stat-card bg-white rounded-2xl p-6 shadow-lg border border-gray-100 text-center">
+            <div class="mb-4 flex justify-center">
               <div class="w-12 h-12 rounded-lg bg-gradient-to-br {stat.color}
                           flex items-center justify-center">
                 <svelte:component this={stat.icon} size={24} class="text-white" />
@@ -78,11 +79,11 @@
 
             <p class="text-sm text-gray-600 mb-2">{stat.label}</p>
             <p id="stat-{i}" class="text-3xl font-bold text-gray-900">
-              {stat.prefix}{stat.hasAnimation ? '0' : stat.value.toLocaleString()}{stat.suffix}
+              {stat.prefix}{stat.value.toLocaleString()}{stat.suffix}
             </p>
           </div>
         {/each}
       </div>
     </div>
   </section>
-</IntersectionObserver>
+</ViewportObserver>

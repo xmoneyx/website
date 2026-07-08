@@ -1,6 +1,6 @@
 <script lang="ts">
   import { CheckCircle2, Sparkle, Scale, ShieldUser } from '@lucide/svelte';
-  import IntersectionObserver from 'svelte-intersection-observer/IntersectionObserver.svelte';
+  import ViewportObserver from '../ViewportObserver.svelte';
   import gsap from 'gsap';
 
   let element: HTMLElement;
@@ -17,7 +17,7 @@
       title: 'Requirements',
       items: [
         'ORIC Holder',
-        'KYC/KYB verification via CorePass',
+        'KYC & KYB verification via CorePass',
         {
           label: 'Wall Money Business account',
           href: 'https://wall.money'
@@ -34,8 +34,8 @@
       title: 'Minting',
       items: [
         'Mint on demand for any supported currency',
+        'Minting requires collateral equivalent to 100,000 USD, or using services already connected to Coreclear',
         'CBDC minting available',
-        'PayPass issuance for clients',
         'PayTo Alliance support'
       ] satisfies RequirementItem[],
       color: 'from-purple-500/10 to-purple-600/10',
@@ -70,7 +70,7 @@
   }
 </script>
 
-<IntersectionObserver {element} bind:intersecting>
+<ViewportObserver {element} bind:intersecting>
   <section bind:this={element} class="py-20 bg-gradient-to-b from-white to-gray-50 relative overflow-hidden">
     <!-- Background elements for depth -->
     <div class="absolute inset-0">
@@ -151,4 +151,4 @@
       </div>
     </div>
   </section>
-</IntersectionObserver>
+</ViewportObserver>

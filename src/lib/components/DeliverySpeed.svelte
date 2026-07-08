@@ -1,7 +1,7 @@
 <script lang="ts">
   import gsap from 'gsap';
   import { Wifi, Radio, Network } from '@lucide/svelte';
-  import IntersectionObserver from 'svelte-intersection-observer/IntersectionObserver.svelte';
+  import ViewportObserver from './ViewportObserver.svelte';
 
   let element: HTMLElement;
   let intersecting: boolean;
@@ -90,7 +90,7 @@
   }
 </script>
 
-<IntersectionObserver {element} bind:intersecting>
+<ViewportObserver {element} bind:intersecting>
   <section bind:this={element} class="py-20 bg-white">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-16">
@@ -165,4 +165,4 @@
       </div>
     </div>
   </section>
-</IntersectionObserver>
+</ViewportObserver>

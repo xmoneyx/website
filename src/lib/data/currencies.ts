@@ -195,6 +195,10 @@ export type ActiveCurrency = {
   fiatCode: string;
   flag: string;
   reportUrl: string;
+  description: string;
+  scAddress: string;
+  scUrl: string;
+  isOnboarding?: boolean;
 };
 
 export const activeCurrencies: ActiveCurrency[] = [
@@ -203,27 +207,53 @@ export const activeCurrencies: ActiveCurrency[] = [
     name: 'USD𐆖',
     fiatCode: 'USD',
     flag: '🇺🇸',
-    reportUrl: env.PUBLIC_REPORTS_URL_USDX || ''
+    reportUrl: env.PUBLIC_REPORTS_URL_USDX || '',
+    description: 'The United States dollar is the official currency of the United States and several other countries.',
+    scAddress: 'cb19c7acc4c292d2943ba23c2eaa5d9c5a6652a8710c',
+    scUrl: 'https://blockindex.net/address/cb19c7acc4c292d2943ba23c2eaa5d9c5a6652a8710c'
   },
   {
     code: 'CNYX',
     name: 'CNY𐆖',
     fiatCode: 'CNY',
     flag: '🇨🇳',
-    reportUrl: env.PUBLIC_REPORTS_URL_CNYX || ''
+    reportUrl: env.PUBLIC_REPORTS_URL_CNYX || '',
+    description: "The renminbi is the official currency of the People's Republic of China and the unrecognized territory of Wa State.",
+    scAddress: 'cb19c7acc4c292d2943ba23c2eaa5d9c5a6652a8710c',
+    scUrl: 'https://blockindex.net/address/cb19c7acc4c292d2943ba23c2eaa5d9c5a6652a8710c'
   },
   {
     code: 'EURX',
     name: 'EUR𐆖',
     fiatCode: 'EUR',
     flag: '🇪🇺',
-    reportUrl: env.PUBLIC_REPORTS_URL_EURX || ''
+    reportUrl: env.PUBLIC_REPORTS_URL_EURX || '',
+    description: 'The euro is the official currency of 21 of the 27 member states of the European Union. This group of states is officially known as the euro area, more commonly named the eurozone.',
+    scAddress: 'cb19c7acc4c292d2943ba23c2eaa5d9c5a6652a8710c',
+    scUrl: 'https://blockindex.net/address/cb19c7acc4c292d2943ba23c2eaa5d9c5a6652a8710c'
   },
   {
     code: 'THBX',
     name: 'THB𐆖',
     fiatCode: 'THB',
     flag: '🇹🇭',
-    reportUrl: env.PUBLIC_REPORTS_URL_THBX || ''
+    reportUrl: env.PUBLIC_REPORTS_URL_THBX || '',
+    description: 'The baht is the official currency of Thailand. The currency was officially adopted during the Sukhothai period and continuously issued since.',
+    scAddress: 'cb19c7acc4c292d2943ba23c2eaa5d9c5a6652a8710c',
+    scUrl: 'https://blockindex.net/address/cb19c7acc4c292d2943ba23c2eaa5d9c5a6652a8710c'
+  },
+  {
+    code: 'MWKX',
+    name: 'MWK𐆖',
+    fiatCode: 'MWK',
+    flag: '🇲🇼',
+    reportUrl: env.PUBLIC_REPORTS_URL_MWKX || '',
+    description: 'The kwacha is the currency of Malawi as of 1971, replacing the Malawian pound. It is divided into 100 tambala.',
+    scAddress: 'cb19c7acc4c292d2943ba23c2eaa5d9c5a6652a8710c',
+    scUrl: 'https://blockindex.net/address/cb19c7acc4c292d2943ba23c2eaa5d9c5a6652a8710c',
+    isOnboarding: true
   }
 ];
+
+export const operationalCurrencies = activeCurrencies.filter((currency) => !currency.isOnboarding);
+export const operationalCurrencyCount = operationalCurrencies.length;

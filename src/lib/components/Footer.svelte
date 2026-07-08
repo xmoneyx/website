@@ -3,7 +3,7 @@
     Mail, ExternalLink, Zap, ArrowLeftRight, ChevronDown
   } from '@lucide/svelte';
   import { onMount, onDestroy } from 'svelte';
-  import { activeCurrencies } from '$lib/data/currencies';
+  import { operationalCurrencies } from '$lib/data/currencies';
 
   const currentYear = new Date().getFullYear();
 
@@ -36,7 +36,7 @@
   let currentTime = '';
   let intervalId: ReturnType<typeof setInterval>;
 
-  $: selectedReportUrl = activeCurrencies.find((currency) => currency.code === selectedCurrency)?.reportUrl || '';
+  $: selectedReportUrl = operationalCurrencies.find((currency) => currency.code === selectedCurrency)?.reportUrl || '';
   $: isValidForm = Boolean(selectedReportUrl);
 
   function updateLocalTime() {
@@ -108,7 +108,7 @@
               class="w-full pl-20 pr-10 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-primary transition-colors focus:shadow-[0_0_0_3px_rgba(99,91,255,0.1)] appearance-none bg-white cursor-pointer font-monetary"
             >
               <option value="" class="font-monetary">Select currency...</option>
-              {#each activeCurrencies as currency}
+              {#each operationalCurrencies as currency}
                 <option value={currency.code} class="font-monetary">{currency.flag} {currency.name}</option>
               {/each}
             </select>

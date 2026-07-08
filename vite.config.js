@@ -4,9 +4,6 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   plugins: [sveltekit(), tailwindcss()],
-  optimizeDeps: {
-    exclude: ['svelte-intersection-observer']
-  },
   server: {
     fs: {
       allow: ['..']

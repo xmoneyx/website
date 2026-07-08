@@ -1,9 +1,14 @@
 <script lang="ts">
-	import { ExternalLink, Scale } from '@lucide/svelte';
+	import ICAN from '@blockchainhub/ican';
+	import { BookOpenText, ExternalLink, Info, Scale, ScrollText } from '@lucide/svelte';
 	import { activeCurrencies } from '$lib/data/currencies';
 
 	function symbolParts(text: string) {
 		return text.split('𐆖');
+	}
+
+	function formatId(id: string, strength = 3) {
+		return ICAN.shortFormat(id, '…', 4, 4, strength);
 	}
 </script>
 
@@ -23,16 +28,52 @@
 								{part}{#if partIndex < symbolParts(reserve.name).length - 1}<span class="font-monetary">𐆖</span>{/if}
 							{/each}
 						</h3>
-						<Scale size={26} class="text-primary" />
+						<span class="text-2xl" aria-label="{reserve.fiatCode} flag">{reserve.flag}</span>
 					</div>
 
 					<div class="bg-green-50 border border-green-200 rounded-xl p-4 mb-6">
 						<div class="flex items-center justify-between">
-							<span class="text-sm font-semibold text-green-700">Backing ratio</span>
+							<div class="flex items-center gap-2">
+								<Scale size={18} class="text-green-700" />
+								<span class="text-sm font-semibold text-green-700">Backing ratio</span>
+							</div>
 							<span class="text-2xl font-bold text-green-600">1:1</span>
 						</div>
 						<div class="mt-2 text-xs text-green-600">
-							Each digital token is backed by an equivalent fiat reserve.
+							Each digital token is backed by an equivalent {reserve.fiatCode} reserve.
+						</div>
+					</div>
+
+					<div class="mb-6 flex gap-3 rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm leading-relaxed text-blue-800">
+						<BookOpenText size={18} class="mt-0.5 shrink-0 text-blue-600" />
+						<p>
+							{reserve.description}
+						</p>
+					</div>
+
+					<div class="mb-6 flex gap-3 rounded-xl border border-yellow-200 bg-yellow-50 p-4 text-sm leading-relaxed text-yellow-900">
+						<ScrollText size={18} class="mt-0.5 shrink-0 text-yellow-700" />
+						<div>
+							<div class="font-semibold">Smart Contract</div>
+							<ul class="mt-2 space-y-1">
+								<li class="flex items-center gap-2">
+									<img
+										src="https://corecdn.info/mark/24/xcb.svg"
+										alt=""
+										class="h-4 w-4 shrink-0"
+									/>
+									<span class="font-semibold">XCB:</span>
+									<a
+										href={reserve.scUrl}
+										target="_blank"
+										rel="noopener noreferrer"
+										title={reserve.scAddress}
+										class="ml-1 break-all font-semibold text-yellow-900 underline underline-offset-2 hover:text-yellow-950"
+									>
+										{formatId(reserve.scAddress, 3)}
+									</a>
+								</li>
+							</ul>
 						</div>
 					</div>
 
@@ -46,6 +87,11 @@
 							<span>View Reports</span>
 							<ExternalLink size={16} />
 						</a>
+					{:else if reserve.isOnboarding}
+						<div class="flex items-center gap-2 rounded-lg border border-gray-300 bg-gray-100 px-4 py-3 text-sm font-semibold text-gray-600">
+							<Info size={16} />
+							<span>Onboarding</span>
+						</div>
 					{:else}
 						<button
 							type="button"
