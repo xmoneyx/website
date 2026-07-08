@@ -2,7 +2,7 @@
   import { onMount } from 'svelte';
   import gsap from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
-  import IntersectionObserver from 'svelte-intersection-observer/IntersectionObserver.svelte';
+  import ViewportObserver from './ViewportObserver.svelte';
   import { ChevronDown } from '@lucide/svelte';
 
   let element: HTMLElement;
@@ -67,7 +67,7 @@
   }
 </script>
 
-<IntersectionObserver {element} bind:intersecting>
+<ViewportObserver {element} bind:intersecting>
   <section bind:this={element} class="py-20 bg-gray-50">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-16">
@@ -100,4 +100,4 @@
       </div>
     </div>
   </section>
-</IntersectionObserver>
+</ViewportObserver>

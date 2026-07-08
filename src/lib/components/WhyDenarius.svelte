@@ -1,6 +1,6 @@
 <script lang="ts">
   import gsap from 'gsap';
-  import IntersectionObserver from 'svelte-intersection-observer';
+  import ViewportObserver from './ViewportObserver.svelte';
 
   let element: HTMLElement;
   let intersecting: boolean;
@@ -25,7 +25,7 @@
   }
 </script>
 
-<IntersectionObserver {element} bind:intersecting>
+<ViewportObserver {element} bind:intersecting>
   <section bind:this={element} class="py-20 bg-gradient-to-b from-gray-50 to-white overflow-hidden">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
@@ -56,4 +56,4 @@
       </div>
     </div>
   </section>
-</IntersectionObserver>
+</ViewportObserver>

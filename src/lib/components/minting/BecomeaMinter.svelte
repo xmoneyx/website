@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Mail } from '@lucide/svelte';
-  import IntersectionObserver from 'svelte-intersection-observer/IntersectionObserver.svelte';
+  import ViewportObserver from '../ViewportObserver.svelte';
   import gsap from 'gsap';
 
   let element: HTMLElement;
@@ -16,7 +16,7 @@
   }
 </script>
 
-<IntersectionObserver {element} bind:intersecting>
+<ViewportObserver {element} bind:intersecting>
   <section bind:this={element} id="become-minter" class="py-18">
     <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
       <div class="cta-content bg-indigo-500 rounded-3xl
@@ -44,4 +44,4 @@
       </div>
     </div>
   </section>
-</IntersectionObserver>
+</ViewportObserver>

@@ -1,11 +1,11 @@
 <script lang="ts">
   import { ExternalLink, ChevronDown } from '@lucide/svelte';
   import { onMount } from 'svelte';
-  import { activeCurrencies } from '$lib/data/currencies';
+  import { operationalCurrencies } from '$lib/data/currencies';
 
   let selectedCurrency = '';
 
-  $: selectedReportUrl = activeCurrencies.find((currency) => currency.code === selectedCurrency)?.reportUrl || '';
+  $: selectedReportUrl = operationalCurrencies.find((currency) => currency.code === selectedCurrency)?.reportUrl || '';
   $: canOpenReport = Boolean(selectedReportUrl);
 
   onMount(() => {
@@ -23,7 +23,7 @@
   });
 
   function openSelectedReport() {
-    const reportUrl = activeCurrencies.find((currency) => currency.code === selectedCurrency)?.reportUrl;
+    const reportUrl = operationalCurrencies.find((currency) => currency.code === selectedCurrency)?.reportUrl;
     if (!reportUrl) return;
     window.open(reportUrl, '_blank', 'noopener');
   }
@@ -52,7 +52,7 @@
             class="w-full pl-20 pr-10 py-4 rounded-xl border border-gray-300 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-colors appearance-none bg-white cursor-pointer font-monetary"
           >
             <option value="" class="font-monetary">Select currency...</option>
-            {#each activeCurrencies as currency}
+            {#each operationalCurrencies as currency}
               <option value={currency.code} class="font-monetary">{currency.flag} {currency.name}</option>
             {/each}
           </select>

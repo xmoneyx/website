@@ -2,7 +2,8 @@
   import { onMount } from 'svelte';
   import gsap from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
-  import IntersectionObserver from 'svelte-intersection-observer/IntersectionObserver.svelte';
+  import ViewportObserver from './ViewportObserver.svelte';
+  import { operationalCurrencyCount } from '$lib/data/currencies';
 
   let element: HTMLElement;
   let intersecting: boolean;
@@ -25,9 +26,9 @@
       glowColor: 'shadow-green-500/20'
     },
     {
-      value: '4',
+      value: operationalCurrencyCount.toLocaleString(),
       label: 'Currencies',
-      description: 'Operational currencies',
+      description: 'Active Currencies',
       color: 'from-yellow-500/10 to-yellow-600/10',
       borderColor: 'from-yellow-500/30 to-yellow-600/30',
       glowColor: 'shadow-yellow-500/20'
@@ -57,7 +58,7 @@
   }
 </script>
 
-<IntersectionObserver {element} bind:intersecting>
+<ViewportObserver {element} bind:intersecting>
   <section bind:this={element} class="py-20 bg-gradient-to-b from-gray-50 to-white relative overflow-hidden">
     <div class="absolute inset-0">
       <div class="absolute top-20 left-10 w-72 h-72 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl opacity-15 animate-pulse"></div>
@@ -91,4 +92,4 @@
       </div>
     </div>
   </section>
-</IntersectionObserver>
+</ViewportObserver>

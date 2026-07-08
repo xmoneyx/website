@@ -1,6 +1,6 @@
 <script lang="ts">
   import { FileCheck, Lock, Zap, CircleCheck } from '@lucide/svelte';
-  import IntersectionObserver from 'svelte-intersection-observer/IntersectionObserver.svelte';
+  import ViewportObserver from '../ViewportObserver.svelte';
   import gsap from 'gsap';
 
   let element: HTMLElement;
@@ -59,7 +59,7 @@
   }
 </script>
 
-<IntersectionObserver {element} bind:intersecting>
+<ViewportObserver {element} bind:intersecting>
   <section bind:this={element} class="py-20 bg-gray-50">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-16">
@@ -120,4 +120,4 @@
       </div>
     </div>
   </section>
-</IntersectionObserver>
+</ViewportObserver>

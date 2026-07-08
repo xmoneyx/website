@@ -2,7 +2,7 @@
   import { onMount } from 'svelte';
   import gsap from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
-  import IntersectionObserver from 'svelte-intersection-observer/IntersectionObserver.svelte';
+  import ViewportObserver from './ViewportObserver.svelte';
   import { Shield, Zap, Code, Globe, Lock, GitCompareArrows } from '@lucide/svelte';
 
   let element: HTMLElement;
@@ -80,7 +80,7 @@
   }
 </script>
 
-<IntersectionObserver {element} bind:intersecting>
+<ViewportObserver {element} bind:intersecting>
   <section id="features" bind:this={element} class="py-20 bg-gradient-to-b from-white to-gray-50 relative overflow-hidden">
     <div class="absolute inset-0">
       <div class="absolute top-32 left-20 w-64 h-64 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl opacity-15 animate-pulse"></div>
@@ -139,4 +139,4 @@
       </div>
     </div>
   </section>
-</IntersectionObserver>
+</ViewportObserver>
