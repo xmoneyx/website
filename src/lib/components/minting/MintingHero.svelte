@@ -56,7 +56,7 @@
         </h1>
 
         <p class="minting-subtitle text-xl text-gray-600 mb-8 leading-relaxed">
-          Mint Money<span class="font-family font-monetary">𐆖</span> currencies as the STA1 standard.
+          Mint Money<span class="font-family font-monetary">𐆖</span> currencies as the STC1 standard.
         </p>
 
         <div class="flex items-center space-x-2 text-lg font-medium text-primary mb-8">

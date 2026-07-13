@@ -7,7 +7,7 @@
 
 <svelte:head>
   <title>Minting - Money𐆖</title>
-  <meta name="description" content="Mint Money𐆖 STA1 Token with digitally audited collateral, verified by real-time reserves verification." />
+  <meta name="description" content="Mint Money𐆖 STC1 Token with digitally audited collateral, verified by real-time reserves verification." />
 </svelte:head>
 
 <MintingHero />

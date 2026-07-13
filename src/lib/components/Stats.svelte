@@ -12,7 +12,7 @@
   const stats = [
     {
       value: '1:1',
-      label: 'STA1 ratio',
+      label: 'STC1 ratio',
       description: 'Fiat vs digital backing',
       color: 'from-blue-500/10 to-blue-600/10',
       borderColor: 'from-blue-500/30 to-blue-600/30',
