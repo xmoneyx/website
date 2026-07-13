@@ -29,7 +29,7 @@
       </h1>
 
       <p class="text-xl md:text-2xl text-gray-600 mb-12 max-w-3xl mx-auto leading-relaxed">
-        Stable, decentralized, and programmable STA1 Token.<br />Built for speed, security, and seamless PayTo executions.
+        Stable, decentralized, and programmable STC1 Token.<br />Built for speed, security, and seamless PayTo executions.
       </p>
 
       <div class="relative mx-auto mb-12 h-56 w-64 sm:h-64 sm:w-72" aria-label="Money currency intersection">

@@ -76,7 +76,7 @@
           <span class="text-3xl font-bold gradient-text">Money<span class="font-monetary">𐆖</span></span>
         </a>
         <p class="text-gray-600 max-w-md mb-6">
-          Stable, decentralized, and programmable STA1 Token — built for speed, security,
+          Stable, decentralized, and programmable STC1 Token — built for speed, security,
           and seamless PayTo executions.
         </p>
 

@@ -18,13 +18,13 @@
     "svelte-check": "^4.7.2",
     "tailwindcss": "^4.3.2",
     "tslib": "^2.8.1",
-    "typescript": "^6.0.3",
-    "vite": "^8.1.3"
+    "typescript": "^7.0.2",
+    "vite": "^8.1.4"
   },
   "type": "module",
   "dependencies": {
     "@blockchainhub/ican": "^0.4.3",
-    "@lucide/svelte": "^1.23.0",
+    "@lucide/svelte": "^1.24.0",
     "gsap": "^3.15.0"
   }
 }

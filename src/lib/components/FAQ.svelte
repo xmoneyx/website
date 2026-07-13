@@ -15,8 +15,8 @@
       answer: 'Money𐆖 is a decentralized, unstoppable payment system for fiat-backed digital currencies. It is built on the Core Settlement Network and the PayTo Alliance toolkit, connecting banking systems, financial providers, and digital wallets through a shared settlement layer.'
     },
     {
-      question: 'What is STA1 Token?',
-      answer: 'STA1 is the token standard used for Money𐆖 currencies such as USD𐆖. Each token represents a fiat-backed digital currency that can be programmable, transferable, and connected to settlement, payment, and reserve verification processes.'
+      question: 'What is Stable Token Class 1?',
+      answer: 'Stable Token Class 1 (STC1) is the token standard used for Money𐆖 currencies such as USD𐆖. Each token represents a fiat-backed digital currency that can be programmable, transferable, and connected to settlement, payment, and reserve verification processes.'
     },
     {
       question: 'How does Money𐆖 audit?',
