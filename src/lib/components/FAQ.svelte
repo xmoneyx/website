@@ -16,11 +16,11 @@
     },
     {
       question: 'What is Stable Token Class 1?',
-      answer: 'Stable Token Class 1 (STC1) is the token standard used for Money𐆖 currencies such as USD𐆖. Each token represents a fiat-backed digital currency that can be programmable, transferable, and connected to settlement, payment, and reserve verification processes.'
+      answer: 'Stable Token Class 1 (STC1) is the standard behind Money𐆖 currencies such as USD𐆖. Every token is 100% backed by its matching fiat currency at a strict 1:1 ratio: one USD𐆖 represents one US dollar held in reserve. Tokens are minted only when fiat is deposited and burned when redeemed, while reserve verification makes the backing transparent.'
     },
     {
       question: 'How does Money𐆖 audit?',
-      answer: 'Money𐆖 publishes digitally signed reserve statements each month. These statements help verify that issued tokens are backed by fiat reserves and provide a transparent reference for the system.'
+      answer: 'Money𐆖 publishes monthly bank statements that show the fiat reserves backing the issued token supply. Each statement is digitally signed or notarized so its authenticity can be verified. Private and sensitive information is redacted before publication for security, while the reserve information needed to verify 100% fiat backing at a 1:1 ratio remains visible.'
     },
     {
       question: 'How risky is the Money𐆖 system?',

@@ -12,11 +12,11 @@
   const faqs = [
    {
       question: 'How does Money𐆖 audit?',
-      answer: 'Money𐆖 publishes digitally signed reserve statements each month. These statements provide a transparent reference for issued tokens, reserve assets, and the backing model.'
+      answer: 'Money𐆖 publishes monthly bank statements that show the fiat reserves backing the issued token supply. Each statement is digitally signed or notarized so its authenticity can be verified. Private and sensitive information is redacted before publication for security, while the reserve information needed to verify 100% fiat backing at a 1:1 ratio remains visible.'
     },
     {
       question: 'How often are reserve statements published?',
-      answer: 'Reserve statements are published monthly and digitally signed so they can be independently verified.'
+      answer: 'Reserve statements are published monthly. Each statement is digitally signed or notarized so its authenticity can be independently verified.'
     },
     {
       question: 'Why are there sometimes more assets than tokens?',
@@ -32,7 +32,7 @@
     },
     {
       question: 'Why should I trust the reserve statements?',
-      answer: 'Statements are digitally signed and based on connected financial-provider data. They are designed to be independently verifiable rather than based only on a private claim.'
+      answer: 'Statements are digitally signed or notarized and based on financial-provider data. Sensitive information is redacted for security, while the reserve figures required to verify the backing remain visible. This makes each statement independently verifiable rather than relying only on a private claim.'
     },
     {
       question: 'How to easily on/off-ramp fiat currencies?',
