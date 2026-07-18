@@ -7,7 +7,7 @@
   let element: HTMLElement;
   let intersecting: boolean;
 
-  // Updated cities with Paris repositioned between Dubai and New York
+  // Global payment hubs and their map positions
   const cities = [
     { name: 'New York', x: 18, y: 32, region: 'Americas', currency: 'USD' },
     { name: 'London', x: 48, y: 28, region: 'Europe', currency: 'GBP' },
@@ -18,6 +18,7 @@
     { name: 'São Paulo', x: 28, y: 58, region: 'Americas', currency: 'BRL' },
     { name: 'Sydney', x: 82, y: 62, region: 'Oceania', currency: 'AUD' },
     { name: 'Pretoria', x: 52, y: 56, region: 'Africa', currency: 'ZAR' },
+    { name: 'Bratislava', x: 49, y: 39, region: 'Europe', currency: 'EUR' },
   ];
 
   const connections = [
@@ -30,6 +31,8 @@
     { from: cities[0], to: cities[6] }, // NY to São Paulo
     { from: cities[7], to: cities[4] }, // Sydney to Singapore
     { from: cities[5], to: cities[8] }, // Dubai to Pretoria
+    { from: cities[1], to: cities[9] }, // London to Bratislava
+    { from: cities[9], to: cities[5] }, // Bratislava to Dubai
   ];
 
   // Create varied coin animations
