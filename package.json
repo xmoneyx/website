@@ -15,21 +15,21 @@
   "devDependencies": {
     "@sveltejs/adapter-auto": "^7.0.1",
     "@sveltejs/adapter-cloudflare": "^7.2.9",
-    "@sveltejs/kit": "^2.69.2",
+    "@sveltejs/kit": "^2.70.0",
     "@sveltejs/vite-plugin-svelte": "^7.2.0",
-    "@tailwindcss/vite": "^4.3.2",
-    "svelte": "^5.56.4",
-    "svelte-check": "^4.7.2",
-    "tailwindcss": "^4.3.2",
+    "@tailwindcss/vite": "^4.3.3",
+    "svelte": "^5.56.6",
+    "svelte-check": "^4.7.3",
+    "tailwindcss": "^4.3.3",
     "tslib": "^2.8.1",
     "typescript": "^7.0.2",
-    "vite": "^8.1.4",
-    "wrangler": "^4.110.0"
+    "vite": "^8.1.5",
+    "wrangler": "^4.112.0"
   },
   "type": "module",
   "dependencies": {
     "@blockchainhub/ican": "^0.4.3",
-    "@lucide/svelte": "^1.24.0",
+    "@lucide/svelte": "^1.25.0",
     "gsap": "^3.15.0"
   }
 }
