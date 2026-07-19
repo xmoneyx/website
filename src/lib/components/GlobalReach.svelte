@@ -8,32 +8,39 @@
   let intersecting: boolean;
 
   // Global payment hubs and their map positions
-  const cities = [
-    { name: 'New York', x: 18, y: 32, region: 'Americas', currency: 'USD' },
-    { name: 'London', x: 48, y: 28, region: 'Europe', currency: 'GBP' },
-    { name: 'Paris', x: 38, y: 37, region: 'Europe', currency: 'EUR' },
-    { name: 'Tokyo', x: 78, y: 32, region: 'Asia', currency: 'JPY' },
-    { name: 'Singapore', x: 72, y: 52, region: 'Asia', currency: 'SGD' },
-    { name: 'Dubai', x: 58, y: 42, region: 'Middle East', currency: 'AED' },
-    { name: 'São Paulo', x: 28, y: 58, region: 'Americas', currency: 'BRL' },
-    { name: 'Sydney', x: 82, y: 62, region: 'Oceania', currency: 'AUD' },
-    { name: 'Pretoria', x: 52, y: 56, region: 'Africa', currency: 'ZAR' },
-    { name: 'Bratislava', x: 49, y: 39, region: 'Europe', currency: 'EUR' },
-  ];
+	const cities = [
+		{ name: 'New York', country: 'USA', x: 18, y: 32, region: 'Americas', currency: 'USD' },
+		{ name: 'London', country: 'GBR', x: 48, y: 28, region: 'Europe', currency: 'GBP' },
+		{ name: 'Paris', country: 'FRA', x: 38, y: 37, region: 'Europe', currency: 'EUR' },
+		{ name: 'Tokyo', country: 'JPN', x: 78, y: 32, region: 'Asia', currency: 'JPY' },
+		{ name: 'Singapore', country: 'SGP', x: 72, y: 52, region: 'Asia', currency: 'SGD' },
+		{ name: 'Dubai', country: 'ARE', x: 58, y: 42, region: 'Middle East', currency: 'AED' },
+		{ name: 'São Paulo', country: 'BRA', x: 28, y: 58, region: 'Americas', currency: 'BRL' },
+		{ name: 'Sydney', country: 'AUS', x: 82, y: 62, region: 'Oceania', currency: 'AUD' },
+		{ name: 'Pretoria', country: 'ZAF', x: 52, y: 56, region: 'Africa', currency: 'ZAR' },
+		{ name: 'Bratislava', country: 'SVK', x: 48, y: 39.5, region: 'Europe', currency: 'EUR' },
+		{ name: 'Montevideo', country: 'URY', x: 22, y: 64, region: 'Americas', currency: 'UYU' },
+		{ name: 'Nuuk', country: 'GRL', x: 33, y: 30, region: 'Americas', currency: 'DKK' },
+	];
 
-  const connections = [
-    { from: cities[0], to: cities[1] }, // NY to London
-    { from: cities[0], to: cities[2] }, // NY to Paris
-    { from: cities[2], to: cities[5] }, // Paris to Dubai
-    { from: cities[1], to: cities[3] }, // London to Tokyo
-    { from: cities[3], to: cities[4] }, // Tokyo to Singapore
-    { from: cities[4], to: cities[5] }, // Singapore to Dubai
-    { from: cities[0], to: cities[6] }, // NY to São Paulo
-    { from: cities[7], to: cities[4] }, // Sydney to Singapore
-    { from: cities[5], to: cities[8] }, // Dubai to Pretoria
-    { from: cities[1], to: cities[9] }, // London to Bratislava
-    { from: cities[9], to: cities[5] }, // Bratislava to Dubai
-  ];
+	const city = Object.fromEntries(cities.map((item) => [item.name, item]));
+	const citiesAlphabetically = [...cities].sort((a, b) => a.name.localeCompare(b.name, 'en'));
+
+	const connections = [
+		{ from: city['New York'], to: city['Nuuk'] },
+		{ from: city['Nuuk'], to: city['London'] },
+		{ from: city['New York'], to: city['Paris'] },
+		{ from: city['Paris'], to: city['São Paulo'] },
+		{ from: city['Paris'], to: city['Bratislava'] },
+		{ from: city['Bratislava'], to: city['Dubai'] },
+		{ from: city['London'], to: city['Tokyo'] },
+		{ from: city['Tokyo'], to: city['Singapore'] },
+		{ from: city['Singapore'], to: city['Dubai'] },
+		{ from: city['New York'], to: city['São Paulo'] },
+		{ from: city['São Paulo'], to: city['Montevideo'] },
+		{ from: city['Sydney'], to: city['Singapore'] },
+		{ from: city['Dubai'], to: city['Pretoria'] },
+	];
 
   // Create varied coin animations
   const coins = connections.flatMap((connection, i) => [
@@ -152,18 +159,18 @@
         </h2>
 
         <p class="text-xl text-gray-600 max-w-2xl mx-auto">
-          Decentralized payments for any forex currency.
+          A constellation of MoneyX flows across the Settlement Network.
         </p>
       </div>
 
       <!-- Globe Visualization -->
       <div class="globe-container relative max-w-6xl mx-auto mb-12">
-        <div class="relative bg-gradient-to-br from-blue-50 to-cyan-50 rounded-3xl p-12
+        <div class="relative bg-gradient-to-br from-blue-50 to-cyan-50 rounded-3xl p-4 sm:p-6
                     shadow-xl border border-gray-100 overflow-hidden">
 
           <!-- World Map SVG -->
           <div class="relative">
-            <svg viewBox="0 0 100 70" class="w-full h-96">
+            <svg viewBox="10 20 80 48" class="w-full h-[21rem]">
               <!-- Background grid -->
               <defs>
                 <pattern id="grid" width="5" height="5" patternUnits="userSpaceOnUse">
@@ -268,10 +275,10 @@
 
         <!-- City Legend with Currency Codes -->
         <div class="mt-8 grid grid-cols-2 md:grid-cols-3 gap-4">
-          {#each cities as city}
+          {#each citiesAlphabetically as city}
             <div class="flex items-center space-x-2 text-sm text-gray-600">
               <MapPin size={14} class="text-primary" />
-              <span class="font-medium">{city.name} ({city.currency})</span>
+              <span class="font-medium">{city.name} / {city.country} ({city.currency})</span>
             </div>
           {/each}
         </div>
