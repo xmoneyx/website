@@ -14,12 +14,12 @@
 		{ name: 'Paris', country: 'FRA', x: 38, y: 37, region: 'Europe', currency: 'EUR' },
 		{ name: 'Tokyo', country: 'JPN', x: 78, y: 32, region: 'Asia', currency: 'JPY' },
 		{ name: 'Singapore', country: 'SGP', x: 72, y: 52, region: 'Asia', currency: 'SGD' },
-		{ name: 'Dubai', country: 'ARE', x: 58, y: 42, region: 'Middle East', currency: 'AED' },
+		{ name: 'Bangkok', country: 'THA', x: 68, y: 40, region: 'Asia', currency: 'THB' },
 		{ name: 'São Paulo', country: 'BRA', x: 28, y: 58, region: 'Americas', currency: 'BRL' },
 		{ name: 'Sydney', country: 'AUS', x: 82, y: 62, region: 'Oceania', currency: 'AUD' },
 		{ name: 'Pretoria', country: 'ZAF', x: 52, y: 56, region: 'Africa', currency: 'ZAR' },
 		{ name: 'Bratislava', country: 'SVK', x: 48, y: 39.5, region: 'Europe', currency: 'EUR' },
-		{ name: 'Montevideo', country: 'URY', x: 22, y: 64, region: 'Americas', currency: 'UYU' },
+		{ name: 'Montevideo', country: 'URY', x: 19, y: 64, region: 'Americas', currency: 'UYU' },
 		{ name: 'Nuuk', country: 'GRL', x: 33, y: 30, region: 'Americas', currency: 'DKK' },
 	];
 
@@ -32,14 +32,16 @@
 		{ from: city['New York'], to: city['Paris'] },
 		{ from: city['Paris'], to: city['São Paulo'] },
 		{ from: city['Paris'], to: city['Bratislava'] },
-		{ from: city['Bratislava'], to: city['Dubai'] },
+		{ from: city['Bratislava'], to: city['Bangkok'] },
 		{ from: city['London'], to: city['Tokyo'] },
 		{ from: city['Tokyo'], to: city['Singapore'] },
-		{ from: city['Singapore'], to: city['Dubai'] },
+		{ from: city['Tokyo'], to: city['Bangkok'] },
+		{ from: city['Singapore'], to: city['Bangkok'] },
 		{ from: city['New York'], to: city['São Paulo'] },
 		{ from: city['São Paulo'], to: city['Montevideo'] },
 		{ from: city['Sydney'], to: city['Singapore'] },
-		{ from: city['Dubai'], to: city['Pretoria'] },
+		{ from: city['Bangkok'], to: city['Pretoria'] },
+		{ from: city['Pretoria'], to: city['Bratislava'] },
 	];
 
   // Create varied coin animations
