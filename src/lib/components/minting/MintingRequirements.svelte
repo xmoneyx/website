@@ -34,7 +34,7 @@
       title: 'Minting',
       items: [
         'Mint on demand for any supported currency',
-        'Minting requires collateral equivalent to 100,000 USD, or using services already connected to Coreclear',
+        'Minting requires at least 100,000 USD or its equivalent in the currency being minted, or access through a service connected to Coreclear.',
         'CBDC minting available',
         'PayTo Alliance support'
       ] satisfies RequirementItem[],
