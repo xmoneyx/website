@@ -50,7 +50,7 @@
         'KYB required',
         'Based on "Quid pro quo" principle',
         'ORIC identification for fiat transfers',
-        '10,000 USD non-refundable processing fee'
+        '20,000 USD non-refundable processing fee'
       ] satisfies RequirementItem[],
       color: 'from-green-500/10 to-green-600/10',
       borderColor: 'from-green-500/30 to-green-600/30',

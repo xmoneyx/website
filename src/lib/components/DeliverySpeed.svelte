@@ -13,7 +13,11 @@
       times: ['3s', '7s', '42s'],
       positions: ['7.1%', '30%', '100%'], // 3s slightly right, 7s in middle, 42s at end
       labels: ['Broadcast', 'Confirm', 'Verify'],
-      description: 'From 0G streaming to full verification.',
+      description: `From 0G streaming to full verification, with
+        <a href="https://payto.onl/solutions/txms" target="_blank" rel="noopener">TxMS</a>
+        and
+        <a href="https://payto.onl/solutions/voicetx" target="_blank" rel="noopener">VoiceTx</a>
+        available.`,
       color: 'from-orange-500 to-red-500'
     },
     {
@@ -27,7 +31,6 @@
     },
     {
       title: 'Via Luna° Mesh',
-      subtitle: '(Longest Range)',
       icon: Radio,
       times: ['3s', '7s', '42s'],
       positions: ['7.1%', '30%', '100%'], // 3s slightly right, 7s in middle, 42s at end
@@ -103,8 +106,8 @@
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        {#each deliveryMethods as method, i}
+      <div class="grid grid-cols-1 xl:grid-cols-3 gap-8">
+        {#each deliveryMethods as method}
           <div class="delivery-card bg-gray-50 rounded-2xl shadow-lg border border-gray-100
                       hover:shadow-xl transition-all duration-300 group h-full m-4">
             <!-- Content with proper margins -->
@@ -119,9 +122,6 @@
               <!-- Title with consistent height -->
               <div class="mb-6 h-16 flex flex-col justify-start">
                 <h3 class="text-xl font-bold text-gray-900 leading-tight">{method.title}</h3>
-                {#if method.subtitle}
-                  <p class="text-sm text-gray-500 mt-1 font-normal">{method.subtitle}</p>
-                {/if}
               </div>
 
               <!-- Timeline with consistent height and padding -->
@@ -146,7 +146,7 @@
                         <div class="w-3 h-3 {dotColors[j]} rounded-full transition-colors duration-300"></div>
                       </div>
                       <!-- Labels positioned below the dots -->
-                      <div class="mt-6 text-center" style="max-width: 80px;">
+                      <div class="hidden sm:block mt-6 text-center" style="max-width: 80px;">
                         <div class="text-sm font-bold text-gray-900 whitespace-nowrap">{time}</div>
                         <div class="text-xs text-gray-500 mt-1 leading-tight break-words">{method.labels[j]}</div>
                       </div>
@@ -157,7 +157,7 @@
 
               <!-- Description with consistent height and proper margins -->
               <div class="min-h-12 mx-2">
-                <p class="text-gray-600 leading-relaxed text-sm">{method.description}</p>
+                <p class="text-gray-600 leading-relaxed text-sm">{@html method.description}</p>
               </div>
             </div>
           </div>
