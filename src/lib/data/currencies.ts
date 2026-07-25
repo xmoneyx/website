@@ -219,8 +219,8 @@ export const activeCurrencies: ActiveCurrency[] = [
       {
         type: 'xcb',
         icon: 'xcb',
-        address: 'cb19c7acc4c292d2943ba23c2eaa5d9c5a6652a8710c',
-        url: 'https://blockindex.net/address/cb19c7acc4c292d2943ba23c2eaa5d9c5a6652a8710c'
+        address: 'cb313b5e681ecd5e6086cc5609bfba595c2b8885488f',
+        url: 'https://blockindex.net/address/cb313b5e681ecd5e6086cc5609bfba595c2b8885488f'
       }
     ]
   },
@@ -236,8 +236,8 @@ export const activeCurrencies: ActiveCurrency[] = [
       {
         type: 'xcb',
         icon: 'xcb',
-        address: 'cb19c7acc4c292d2943ba23c2eaa5d9c5a6652a8710c',
-        url: 'https://blockindex.net/address/cb19c7acc4c292d2943ba23c2eaa5d9c5a6652a8710c'
+        address: 'cb28038a9193bae19a0e4567990774679e27574c2d2d',
+        url: 'https://blockindex.net/address/cb28038a9193bae19a0e4567990774679e27574c2d2d'
       }
     ]
   },
@@ -253,8 +253,8 @@ export const activeCurrencies: ActiveCurrency[] = [
       {
         type: 'xcb',
         icon: 'xcb',
-        address: 'cb19c7acc4c292d2943ba23c2eaa5d9c5a6652a8710c',
-        url: 'https://blockindex.net/address/cb19c7acc4c292d2943ba23c2eaa5d9c5a6652a8710c'
+        address: 'cb728dc4c2b09888ed60d88096558503144a183c3f6a',
+        url: 'https://blockindex.net/address/cb728dc4c2b09888ed60d88096558503144a183c3f6a'
       }
     ]
   },
@@ -270,17 +270,9 @@ export const activeCurrencies: ActiveCurrency[] = [
       {
         type: 'xcb',
         icon: 'xcb',
-        address: 'cb19c7acc4c292d2943ba23c2eaa5d9c5a6652a8710c',
-        url: 'https://blockindex.net/address/cb19c7acc4c292d2943ba23c2eaa5d9c5a6652a8710c'
+        address: 'cb22383f562c9f7208844ca4de84e23210d269a7a755',
+        url: 'https://blockindex.net/address/cb22383f562c9f7208844ca4de84e23210d269a7a755'
       }
     ]
-  },
-  {
-    code: 'MWKX',
-    name: 'MWK𐆖',
-    fiatCode: 'MWK',
-    flag: '🇲🇼',
-    description: 'The kwacha is the currency of Malawi as of 1971, replacing the Malawian pound. It is divided into 100 tambala.',
-    isOnboarding: true
   }
 ];
