@@ -18,18 +18,18 @@
     "@sveltejs/kit": "^2.70.1",
     "@sveltejs/vite-plugin-svelte": "^7.2.0",
     "@tailwindcss/vite": "^4.3.3",
-    "svelte": "^5.56.6",
+    "svelte": "^5.56.8",
     "svelte-check": "^4.7.3",
     "tailwindcss": "^4.3.3",
     "tslib": "^2.8.1",
     "typescript": "^7.0.2",
     "vite": "^8.1.5",
-    "wrangler": "^4.112.0"
+    "wrangler": "^4.114.0"
   },
   "type": "module",
   "dependencies": {
     "@blockchainhub/ican": "^0.4.3",
-    "@lucide/svelte": "^1.25.0",
+    "@lucide/svelte": "^1.26.0",
     "gsap": "^3.15.0"
   }
 }
