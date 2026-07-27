@@ -180,12 +180,21 @@ export const currencies: Currency[] = [
   { code: 'CTN', name: 'Core Token', symbol: 'Ƈ', flag: 'Ƈ', type: 'crypto' } // Core Token
 ];
 
-export const exchangeCurrencies = [
-  { code: 'USDX', name: 'USD𐆖', flag: '🇺🇸' },
-  { code: 'CNYX', name: 'CNY𐆖', flag: '🇨🇳' },
-  { code: 'EURX', name: 'EUR𐆖', flag: '🇪🇺' },
-  { code: 'THBX', name: 'THB𐆖', flag: '🇹🇭' },
-];
+export const digitalFxCurrencies = [
+	{ value: 'USDX', label: '🇺🇸 USD MoneyX', name: 'US Dollar MoneyX', flag: '🇺🇸' },
+	{ value: 'EURX', label: '🇪🇺 EUR MoneyX', name: 'Euro MoneyX', flag: '🇪🇺' },
+	{ value: 'CNYX', label: '🇨🇳 CNY MoneyX', name: 'Chinese Yuan MoneyX', flag: '🇨🇳' },
+	{ value: 'THBX', label: '🇹🇭 THB MoneyX', name: 'Thai Baht MoneyX', flag: '🇹🇭' }
+] as const;
+
+export const digitalFxMarkets = [
+	{ symbol: 'eurx_usdx', base: 'EURX', quote: 'USDX' },
+	{ symbol: 'eurx_cnyx', base: 'EURX', quote: 'CNYX' },
+	{ symbol: 'eurx_thbx', base: 'EURX', quote: 'THBX' },
+	{ symbol: 'usdx_cnyx', base: 'USDX', quote: 'CNYX' },
+	{ symbol: 'usdx_thbx', base: 'USDX', quote: 'THBX' },
+	{ symbol: 'cnyx_thbx', base: 'CNYX', quote: 'THBX' }
+] as const;
 
 export type SmartContract = {
   type: string;

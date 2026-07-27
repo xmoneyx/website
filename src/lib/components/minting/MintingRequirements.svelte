@@ -20,9 +20,9 @@
         'KYC & KYB verification via CorePass',
         {
           label: 'Wall Money Business account',
-          href: 'https://wall.money'
+          href: 'https://wall.money/plans?group=business'
         },
-        'Hold a 100,000 USD reserve in the account'
+        'Hold a USD 100,000 reserve in the account'
       ] satisfies RequirementItem[],
       color: 'from-blue-500/10 to-blue-600/10',
       borderColor: 'from-blue-500/30 to-blue-600/30',
@@ -34,7 +34,7 @@
       title: 'Minting',
       items: [
         'Mint on demand for any supported currency',
-        'Minting requires at least 100,000 USD or its equivalent in the currency being minted, or access through a service connected to Coreclear.',
+        'Minting requires at least USD 100,000 or its equivalent in the currency being minted, or access through a service connected to Coreclear.',
         'CBDC minting available',
         'PayTo Alliance support'
       ] satisfies RequirementItem[],
@@ -50,7 +50,7 @@
         'KYB required',
         'Based on "Quid pro quo" principle',
         'ORIC identification for fiat transfers',
-        'Non-refundable processing fee of USD 20,000'
+        'Non-refundable processing fee of CHF 20,000'
       ] satisfies RequirementItem[],
       color: 'from-green-500/10 to-green-600/10',
       borderColor: 'from-green-500/30 to-green-600/30',

@@ -1,88 +1,149 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
-  import { page } from '$app/state';
-  import { replaceState } from '$app/navigation';
-  import { exchangeCurrencies, currencies } from '$lib/data/currencies';
-  import { env } from '$env/dynamic/public';
-  import { ChevronDown, Calculator, Code } from '@lucide/svelte';
+	import { onMount } from 'svelte';
+	import { page } from '$app/state';
+	import { replaceState } from '$app/navigation';
+	import { currencies, digitalFxCurrencies } from '$lib/data/currencies';
+	import { ChevronDown, Calculator, Code } from '@lucide/svelte';
 
-  let selectedBaseCurrency = exchangeCurrencies[0].code;
-  let exchangeRates: { target_currency: string; rate: number; created_at: string }[] = [];
-  let baseInfo = { base: '', date: '' };
-  let loading = true;
-  let error: string | null = null;
-  const apiUrl = env.PUBLIC_API_URL;
+	type FxType = 'global' | 'digital';
+	type ExchangeRate = {
+		target_currency: string;
+		rate: number;
+		created_at: string;
+	};
+	type CoreFxRate = {
+		to_currency_code?: string;
+		conversion_value?: number;
+		effective_date?: string;
+	};
 
-  onMount(() => {
-    const currencyFromUrl = page.url.searchParams.get('base')?.toUpperCase();
+	const coreFxApiUrl = 'https://core.exposed/obp/v6.0.0';
+	const fxTypes: Array<{ value: FxType; label: string }> = [
+		{ value: 'global', label: 'Global Fx' },
+		{ value: 'digital', label: 'Digital Fx' }
+	];
+	const globalBaseCurrencies = currencies
+		.filter((currency) => !currency.type)
+		.sort((a, b) => a.code.localeCompare(b.code));
+	const digitalBaseCurrencies = digitalFxCurrencies.map(({ value, name, flag }) => ({
+		code: value,
+		name,
+		flag
+	}));
+	const allCurrencies = [...currencies, ...digitalBaseCurrencies];
 
-    if (currencyFromUrl) {
-      const foundCurrency = exchangeCurrencies.find(
-        (c) => c.code === currencyFromUrl
-      );
+	let selectedFxType: FxType = 'global';
+	let selectedBaseCurrency = 'USD';
+	let exchangeRates: ExchangeRate[] = [];
+	let baseInfo = { base: '', date: '' };
+	let loading = true;
+	let error: string | null = null;
 
-      if (foundCurrency) {
-        selectedBaseCurrency = foundCurrency.code;
-        const url = new URL(page.url);
-        url.searchParams.delete('base');
-        replaceState(url, {});
-      }
-    }
+	$: baseCurrencies = selectedFxType === 'digital' ? digitalBaseCurrencies : globalBaseCurrencies;
+	$: filteredCurrencies = allCurrencies
+		.filter((currency) => currency.code !== selectedBaseCurrency)
+		.sort((a, b) => a.code.localeCompare(b.code));
 
-    fetchExchangeRates();
-  });
+	onMount(() => {
+		const typeFromUrl = page.url.searchParams.get('type')?.trim().toLowerCase();
+		selectedFxType = typeFromUrl === 'digital' ? 'digital' : 'global';
 
-  // Filter out the base currency from the list
-  $: filteredCurrencies = currencies
-    .filter((currency) => currency.code !== selectedBaseCurrency)
-    .sort((a, b) => a.code.localeCompare(b.code));
+		const currencyFromUrl = page.url.searchParams.get('base')?.trim().toUpperCase();
+		const requestedCurrency = baseCurrencies.find((currency) => currency.code === currencyFromUrl);
+		selectedBaseCurrency = requestedCurrency?.code ?? (selectedFxType === 'digital' ? 'USDX' : 'USD');
+		fetchExchangeRates();
+	});
 
-  async function fetchExchangeRates() {
-    loading = true;
-    error = null;
+	function syncQueryParameters() {
+		const url = new URL(page.url);
+		url.searchParams.set('type', selectedFxType);
+		url.searchParams.set('base', selectedBaseCurrency.toLowerCase());
+		replaceState(url, {});
+	}
 
-    try {
-      const response = await fetch(`${apiUrl}/api/v1/rates/${selectedBaseCurrency}`);
+	function handleFxTypeChange() {
+		selectedBaseCurrency = selectedFxType === 'digital' ? 'USDX' : 'USD';
+		syncQueryParameters();
+		fetchExchangeRates();
+	}
 
-      if (!response.ok) {
-        throw new Error('Failed to fetch exchange rates');
-      }
+	function handleBaseCurrencyChange() {
+		syncQueryParameters();
+		fetchExchangeRates();
+	}
 
-      const data = await response.json();
+	async function fetchExchangeRates() {
+		loading = true;
+		error = null;
 
-      // Store the rates array directly
-      exchangeRates = data.rates;
-      baseInfo = {
-        base: data.base,
-        date: data.date
-      };
-    } catch (err) {
-      console.error('Error fetching exchange rates:', err);
-      error = (err as Error).message;
-    } finally {
-      loading = false;
-    }
-  }
+		try {
+			const response = selectedFxType === 'digital'
+				? await fetch(`/api/digital-fx?base=${encodeURIComponent(selectedBaseCurrency)}`)
+				: await fetch(`${coreFxApiUrl}/fx/${selectedBaseCurrency}`);
 
-  function formatDateTime(dateTimeString: string) {
-    if (!dateTimeString) return 'N/A';
+			if (!response.ok) {
+				throw new Error('Failed to fetch exchange rates');
+			}
 
-    try {
-      const date = new Date(dateTimeString);
-      return new Intl.DateTimeFormat(undefined, {
-        year: 'numeric',
-        month: 'short',
-        day: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-        timeZoneName: 'short'
-      }).format(date);
-    } catch (e) {
-      console.error('Error formatting date:', e);
-      return dateTimeString;
-    }
-  }
+			if (selectedFxType === 'digital') {
+				const data = await response.json() as {
+					base?: string;
+					date?: string;
+					rates?: ExchangeRate[];
+				};
+				exchangeRates = data.rates ?? [];
+				baseInfo = {
+					base: data.base ?? selectedBaseCurrency,
+					date: data.date ?? ''
+				};
+			} else {
+				const data = await response.json() as {
+					from_currency_code?: string;
+					rates?: CoreFxRate[];
+				};
+				exchangeRates = (data.rates ?? [])
+					.filter((rate) =>
+						typeof rate.to_currency_code === 'string'
+						&& typeof rate.conversion_value === 'number'
+						&& Number.isFinite(rate.conversion_value)
+					)
+					.map((rate) => ({
+						target_currency: rate.to_currency_code!,
+						rate: rate.conversion_value!,
+						created_at: rate.effective_date ?? ''
+					}));
+				baseInfo = {
+					base: data.from_currency_code ?? selectedBaseCurrency,
+					date: exchangeRates[0]?.created_at ?? ''
+				};
+			}
+		} catch (err) {
+			console.error('Error fetching exchange rates:', err);
+			error = (err as Error).message;
+		} finally {
+			loading = false;
+		}
+	}
+
+	function formatDateTime(dateTimeString: string) {
+		if (!dateTimeString) return 'N/A';
+
+		try {
+			const date = new Date(dateTimeString);
+			return new Intl.DateTimeFormat(undefined, {
+				year: 'numeric',
+				month: 'short',
+				day: 'numeric',
+				hour: '2-digit',
+				minute: '2-digit',
+				second: '2-digit',
+				timeZoneName: 'short'
+			}).format(date);
+		} catch (e) {
+			console.error('Error formatting date:', e);
+			return dateTimeString;
+		}
+	}
 </script>
 
 <section class="pt-32 pb-20">
@@ -111,23 +172,43 @@
     </div>
 
     <div class="bg-gradient-to-b from-white to-gray-50 relative rounded-2xl shadow-lg border border-gray-100 p-6">
-      <div class="mb-8">
-        <label for="baseCurrency" class="block text-sm font-semibold text-gray-700 mb-3">Base Currency</label>
-        <div class="relative">
-          <select
-            id="baseCurrency"
-            bind:value={selectedBaseCurrency}
-            on:change={fetchExchangeRates}
-            class="appearance-none w-full bg-white border-2 border-gray-200 rounded-xl px-4 py-3 pr-12 text-gray-900 font-medium font-monetary focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all duration-200 hover:border-gray-300 cursor-pointer"
-          >
-            {#each exchangeCurrencies as currency}
-              <option value={currency.code} class="py-2 font-monetary">
-                {currency.flag} {currency.name}
-              </option>
-            {/each}
-          </select>
-          <div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none">
-            <ChevronDown class="w-5 h-5 text-gray-500 transition-transform duration-200" />
+      <div class="mb-8 grid grid-cols-1 gap-5 md:grid-cols-2">
+        <div>
+          <label for="fxType" class="block text-sm font-semibold text-gray-700 mb-3">Fx Scope</label>
+          <div class="relative">
+            <select
+              id="fxType"
+              bind:value={selectedFxType}
+              on:change={handleFxTypeChange}
+              class="appearance-none w-full bg-white border-2 border-gray-200 rounded-xl px-4 py-3 pr-12 text-gray-900 font-medium focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all duration-200 hover:border-gray-300 cursor-pointer"
+            >
+              {#each fxTypes as fxType}
+                <option value={fxType.value}>{fxType.label}</option>
+              {/each}
+            </select>
+            <div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none">
+              <ChevronDown class="w-5 h-5 text-gray-500 transition-transform duration-200" />
+            </div>
+          </div>
+        </div>
+        <div>
+          <label for="baseCurrency" class="block text-sm font-semibold text-gray-700 mb-3">Base Currency</label>
+          <div class="relative">
+            <select
+              id="baseCurrency"
+              bind:value={selectedBaseCurrency}
+              on:change={handleBaseCurrencyChange}
+              class="appearance-none w-full bg-white border-2 border-gray-200 rounded-xl px-4 py-3 pr-12 text-gray-900 font-medium font-monetary focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all duration-200 hover:border-gray-300 cursor-pointer"
+            >
+              {#each baseCurrencies as currency}
+                <option value={currency.code} class="py-2 font-monetary">
+                  {currency.flag} {currency.name}
+                </option>
+              {/each}
+            </select>
+            <div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none">
+              <ChevronDown class="w-5 h-5 text-gray-500 transition-transform duration-200" />
+            </div>
           </div>
         </div>
       </div>
@@ -202,14 +283,20 @@
         </div>
         <div>
           <h2 class="text-xl font-semibold mb-2">API Access</h2>
-          <p class="mb-2">
-            Access exchange rates programmatically using our public API endpoint. You can retrieve all rates for a base currency, or specify a target currency for a direct pair.
+          {#if selectedFxType === 'digital'}
+            <p class="mb-2">
+              Digital FX rates are sourced from the configured MoneyX markets on Ping Exchange.
+            </p>
+            <pre class="bg-gray-100 rounded-lg p-4 text-sm font-mono overflow-x-auto mb-2 select-all">GET <code class="select-text">/api/digital-fx?base=<code>from</code></code></pre>
+          {:else}
+            <p class="mb-2">
+              Global FX rates are sourced from the public Core API.
+            </p>
+            <pre class="bg-gray-100 rounded-lg p-4 text-sm font-mono overflow-x-auto mb-2 select-all">GET <code class="select-text">{coreFxApiUrl}/fx/<code>from</code></code></pre>
+          {/if}
+          <p class="text-gray-600 text-sm">
+            <code>from</code> is the selected base currency code.
           </p>
-          <pre class="bg-gray-100 rounded-lg p-4 text-sm font-mono overflow-x-auto mb-2 select-all">GET <code class="select-text">{apiUrl}/api/v1/rates/<code>from</code>/<code>to</code></code></pre>
-          <ul class="text-gray-600 text-sm list-disc pl-5">
-            <li><code>from</code> — The base currency code (e.g.: <code>usdx</code>).</li>
-            <li><code>to</code> — (Optional) The target currency code. If omitted, all rates for the base currency are returned.</li>
-          </ul>
         </div>
       </div>
     </div>
