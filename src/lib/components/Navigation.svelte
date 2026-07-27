@@ -61,7 +61,7 @@
           {/if}
         {/each}
 
-        <a href="https://coreport.net"
+        <a href="https://app.ping.exchange"
            target="_blank"
            rel="noopener"
            class="btn-primary flex items-center space-x-2 !text-white">
@@ -97,7 +97,7 @@
             </a>
           {/if}
         {/each}
-        <a href="https://coreport.net"
+        <a href="https://app.ping.exchange"
            target="_blank"
            rel="noopener"
            class="btn-primary block text-center mt-4 !text-white">

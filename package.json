@@ -29,7 +29,7 @@
   "type": "module",
   "dependencies": {
     "@blockchainhub/ican": "^0.4.3",
-    "@lucide/svelte": "^1.26.0",
+    "@lucide/svelte": "^1.27.0",
     "gsap": "^3.15.0"
   }
 }
