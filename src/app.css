@@ -2,6 +2,15 @@
 @import url("https://cdn.jsdelivr.net/gh/rastislavcore/zephirum/zephirum.css");
 @import "tailwindcss";
 
+@font-face {
+	font-family: "Zephirum Monetary";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url("https://cdn.jsdelivr.net/gh/rastislavcore/zephirum/Zephirum-Regular.ttf") format("truetype");
+	unicode-range: U+10196;
+}
+
 @layer base {
   :root {
     --primary: #635BFF;
@@ -33,7 +42,7 @@
   --font-family: "Arimo", serif;
   --font-family-arimo: "Arimo", serif;
   --font-code: Zephirum, monospace;
-  --font-monetary: "Arimo", serif, Zephirum;
+  --font-monetary: "Arimo", "Zephirum Monetary", serif;
   --font-zephirum: Zephirum, serif;
 }
 
