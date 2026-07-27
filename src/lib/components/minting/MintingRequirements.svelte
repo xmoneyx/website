@@ -36,7 +36,10 @@
         'Mint on demand for any supported currency',
         'Minting requires at least USD 100,000 or its equivalent in the currency being minted, or access through a service connected to Coreclear.',
         'CBDC minting available',
-        'PayTo Alliance support'
+        {
+          label: 'PayTo Alliance support',
+          href: 'https://payto.onl'
+        }
       ] satisfies RequirementItem[],
       color: 'from-purple-500/10 to-purple-600/10',
       borderColor: 'from-purple-500/30 to-purple-600/30',

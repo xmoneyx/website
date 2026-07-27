@@ -8,6 +8,14 @@ export type Currency = {
   decimals?: number;
 };
 
+export const globalFxBaseCurrencyCodes: readonly string[] = [
+  'USD',
+  'EUR',
+  'CNY',
+  'CHF',
+  'THB'
+];
+
 // Full possible list of currencies
 // Will be filtered down to the currencies that are supported by the API
 export const currencies: Currency[] = [

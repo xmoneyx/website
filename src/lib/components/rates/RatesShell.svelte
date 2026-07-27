@@ -2,7 +2,11 @@
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { replaceState } from '$app/navigation';
-	import { currencies, digitalFxCurrencies } from '$lib/data/currencies';
+	import {
+		currencies,
+		digitalFxCurrencies,
+		globalFxBaseCurrencyCodes
+	} from '$lib/data/currencies';
 	import { ChevronDown, Calculator, Code } from '@lucide/svelte';
 
 	type FxType = 'global' | 'digital';
@@ -23,8 +27,11 @@
 		{ value: 'digital', label: 'Digital Fx' }
 	];
 	const globalBaseCurrencies = currencies
-		.filter((currency) => !currency.type)
-		.sort((a, b) => a.code.localeCompare(b.code));
+		.filter((currency) => globalFxBaseCurrencyCodes.includes(currency.code))
+		.sort(
+			(a, b) =>
+				globalFxBaseCurrencyCodes.indexOf(a.code) - globalFxBaseCurrencyCodes.indexOf(b.code)
+		);
 	const digitalBaseCurrencies = digitalFxCurrencies.map(({ value, name, flag }) => ({
 		code: value,
 		name,
@@ -283,19 +290,15 @@
         </div>
         <div>
           <h2 class="text-xl font-semibold mb-2">API Access</h2>
-          {#if selectedFxType === 'digital'}
-            <p class="mb-2">
-              Digital FX rates are sourced from the configured MoneyX markets on Ping Exchange.
-            </p>
-            <pre class="bg-gray-100 rounded-lg p-4 text-sm font-mono overflow-x-auto mb-2 select-all">GET <code class="select-text">/api/digital-fx?base=<code>from</code></code></pre>
-          {:else}
-            <p class="mb-2">
-              Global FX rates are sourced from the public Core API.
-            </p>
-            <pre class="bg-gray-100 rounded-lg p-4 text-sm font-mono overflow-x-auto mb-2 select-all">GET <code class="select-text">{coreFxApiUrl}/fx/<code>from</code></code></pre>
-          {/if}
-          <p class="text-gray-600 text-sm">
-            <code>from</code> is the selected base currency code.
+          <p>
+            Integrate current foreign exchange rates into your applications through the Core API.
+            Explore the available endpoints, parameters, and response formats in the
+            <a
+              href="https://core.exposed/#/FX"
+              target="_blank"
+              rel="noopener"
+              class="text-primary hover:underline font-medium"
+            >FX API reference</a>.
           </p>
         </div>
       </div>
