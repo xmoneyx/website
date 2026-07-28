@@ -1,8 +1,13 @@
 <script lang="ts">
 	import ICAN from '@blockchainhub/ican';
-	import { BookOpenText, ExternalLink, Info, Scale, ScrollText } from '@lucide/svelte';
+	import { Check, BookOpenText, Copy, ExternalLink, Info, Scale, ScrollText } from '@lucide/svelte';
+	import { onDestroy } from 'svelte';
 	import { activeCurrencies } from '$lib/data/currencies';
 	import { withUtmSource } from '$lib/utils/external-url';
+
+	let copiedAddress = '';
+	let copyErrorAddress = '';
+	let copyStatusTimer: ReturnType<typeof setTimeout> | undefined;
 
 	const sortedActiveCurrencies = [...activeCurrencies].sort((a, b) => {
 		if (Boolean(a.isOnboarding) !== Boolean(b.isOnboarding)) {
@@ -32,6 +37,28 @@
 			? icon
 			: `https://corecdn.info/mark/32/${icon.toLowerCase()}.svg`;
 	}
+
+	async function copyContractAddress(address: string) {
+		if (copyStatusTimer) clearTimeout(copyStatusTimer);
+
+		try {
+			await navigator.clipboard.writeText(address);
+			copiedAddress = address;
+			copyErrorAddress = '';
+		} catch {
+			copiedAddress = '';
+			copyErrorAddress = address;
+		}
+
+		copyStatusTimer = setTimeout(() => {
+			copiedAddress = '';
+			copyErrorAddress = '';
+		}, 2000);
+	}
+
+	onDestroy(() => {
+		if (copyStatusTimer) clearTimeout(copyStatusTimer);
+	});
 </script>
 
 <section class="py-20 bg-white">
@@ -113,6 +140,32 @@
 													{formatId(contract.address, 3)}
 												</span>
 											{/if}
+											<button
+												type="button"
+												on:click={() => copyContractAddress(contract.address)}
+												aria-label={copiedAddress === contract.address
+													? 'Smart contract address copied'
+													: `Copy ${contract.type.toUpperCase()} smart contract address`}
+												title={copyErrorAddress === contract.address
+													? 'Unable to copy address'
+													: copiedAddress === contract.address
+														? 'Copied'
+														: 'Copy address'}
+												class="ml-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-yellow-800 transition-colors hover:bg-yellow-200 focus:outline-none focus:ring-2 focus:ring-yellow-700 focus:ring-offset-1"
+											>
+												{#if copiedAddress === contract.address}
+													<Check size={16} aria-hidden="true" />
+												{:else}
+													<Copy size={16} aria-hidden="true" />
+												{/if}
+											</button>
+											<span class="sr-only" aria-live="polite">
+												{copyErrorAddress === contract.address
+													? 'Unable to copy smart contract address'
+													: copiedAddress === contract.address
+														? 'Smart contract address copied'
+														: ''}
+											</span>
 										</li>
 									{/each}
 								</ul>
