@@ -2,6 +2,7 @@
 	import ICAN from '@blockchainhub/ican';
 	import { BookOpenText, ExternalLink, Info, Scale, ScrollText } from '@lucide/svelte';
 	import { activeCurrencies } from '$lib/data/currencies';
+	import { withUtmSource } from '$lib/utils/external-url';
 
 	const sortedActiveCurrencies = [...activeCurrencies].sort((a, b) => {
 		if (Boolean(a.isOnboarding) !== Boolean(b.isOnboarding)) {
@@ -96,7 +97,7 @@
 											<span class="font-semibold">{contract.type.toUpperCase()}:</span>
 											{#if contract.url}
 												<a
-													href={contract.url}
+													href={withUtmSource(contract.url)}
 													target="_blank"
 													rel="noopener noreferrer"
 													title={contract.address}
@@ -121,7 +122,7 @@
 
 					{#if reserve.reportUrl}
 						<a
-							href={reserve.reportUrl}
+							href={withUtmSource(reserve.reportUrl)}
 							target="_blank"
 							rel="noopener"
 							class="btn-primary inline-flex w-full items-center justify-center gap-2"

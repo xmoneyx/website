@@ -20,7 +20,7 @@
         'KYC & KYB verification via CorePass',
         {
           label: 'Wall Money Business account',
-          href: 'https://wall.money/plans?group=business'
+          href: 'https://wall.money/plans?group=business&utm_source=moneyx.forex'
         },
         'Hold a USD 100,000 reserve in the account'
       ] satisfies RequirementItem[],
@@ -38,7 +38,7 @@
         'CBDC minting available',
         {
           label: 'PayTo Alliance support',
-          href: 'https://payto.onl'
+          href: 'https://payto.onl?utm_source=moneyx.forex'
         }
       ] satisfies RequirementItem[],
       color: 'from-purple-500/10 to-purple-600/10',

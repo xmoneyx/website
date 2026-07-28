@@ -24,7 +24,7 @@
           icon: MessageCircleQuestion,
           title: 'Community',
           desc: 'Seek the right answers in our community',
-          href: 'https://coretalk.space/@moneyx'
+          href: 'https://coretalk.space/@moneyx?utm_source=moneyx.forex'
         },
         {
           icon: HelpCircle,
@@ -40,7 +40,7 @@
           icon: AlertCircle,
           title: 'Report problem',
           desc: 'Let us know about this issue so we can fix it',
-          href: 'https://github.com/xmoneyx/website/issues',
+          href: 'https://github.com/xmoneyx/website/issues?utm_source=moneyx.forex',
           target: '_blank'
         },
         {
@@ -55,6 +55,11 @@
 
   const navigations = getNavigations();
 </script>
+
+<svelte:head>
+  <title>{status === 404 ? 'Page Not Found' : 'Server Error'} | MoneyX</title>
+  <meta name="robots" content="noindex, nofollow" />
+</svelte:head>
 
 <main>
   <div class="max-w-screen-xl mx-auto px-4 flex items-center justify-start min-h-screen md:px-8">
