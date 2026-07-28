@@ -178,7 +178,7 @@
       </div>
     </div>
 
-    <div class="bg-gradient-to-b from-white to-gray-50 relative rounded-2xl shadow-lg border border-gray-100 p-6">
+    <div class="min-w-0 bg-gradient-to-b from-white to-gray-50 relative rounded-2xl shadow-lg border border-gray-100 p-4 sm:p-6">
       <div class="mb-8 grid grid-cols-1 gap-5 md:grid-cols-2">
         <div>
           <label for="fxType" class="block text-sm font-semibold text-gray-700 mb-3">Fx Scope</label>
@@ -230,8 +230,8 @@
           <span class="block sm:inline">{error}</span>
         </div>
       {:else}
-        <div>
-          <table class="min-w-full">
+        <div class="w-full overflow-x-auto overscroll-x-contain touch-pan-x">
+          <table class="min-w-[42rem] w-full">
             <thead class="border-b-2 border-gray-400">
               <tr>
                 <th scope="col" class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Currency Pair</th>

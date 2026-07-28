@@ -93,6 +93,7 @@
             </a>
           {:else}
             <a href={item.href}
+               on:click={() => handleNavClick(item.href)}
                class="block text-gray-600 hover:text-gray-900 transition-colors font-medium">
               {item.label}
             </a>
@@ -101,6 +102,7 @@
         <a href={page.data.rampUrl}
            target="_blank"
            rel="noopener"
+           on:click={() => mobileMenuOpen = false}
            class="btn-primary block text-center mt-4 !text-white">
           Ramp&nbsp;<span class="font-monetary">𐆖</span>
         </a>
