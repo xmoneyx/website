@@ -230,7 +230,7 @@
           <span class="block sm:inline">{error}</span>
         </div>
       {:else}
-        <div class="w-full overflow-x-auto overscroll-x-contain touch-pan-x">
+        <div class="w-full overflow-x-auto overscroll-x-contain touch-pan-x touch-pan-y">
           <table class="min-w-[42rem] w-full">
             <thead class="border-b-2 border-gray-400">
               <tr>
