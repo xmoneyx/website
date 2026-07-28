@@ -8,12 +8,13 @@
   import Features from '$lib/components/Features.svelte';
   import Stats from '$lib/components/Stats.svelte';
   import FAQ from '$lib/components/FAQ.svelte';
+  import Seo from '$lib/components/Seo.svelte';
 </script>
 
-<svelte:head>
-  <title>Money𐆖 - Stable, Decentralized, Programmable</title>
-  <meta name="description" content="Money𐆖 - Stable, decentralized, and programmable - built for speed, security, and seamless PayTo executions." />
-</svelte:head>
+<Seo
+  title="MoneyX | Stable, Decentralized, Programmable Money"
+  description="Discover MoneyX, programmable digital money with transparent fiat reserves, decentralized settlement, global payments, and 24/7 availability."
+/>
 
 <Hero />
 <CoreFunctions />

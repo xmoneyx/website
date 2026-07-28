@@ -294,7 +294,7 @@
             Integrate current foreign exchange rates into your applications through the Core API.
             Explore the available endpoints, parameters, and response formats in the
             <a
-              href="https://core.exposed/#/FX"
+              href="https://core.exposed/?utm_source=moneyx.forex#/FX"
               target="_blank"
               rel="noopener"
               class="text-primary hover:underline font-medium"

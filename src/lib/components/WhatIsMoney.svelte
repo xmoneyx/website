@@ -1,5 +1,6 @@
 <script lang="ts">
   import { ArrowRight } from '@lucide/svelte';
+  import { page } from '$app/state';
 </script>
 
 <section class="py-20 bg-white">
@@ -13,7 +14,7 @@
         Money<span class="font-monetary">𐆖</span> is a decentralized, unstoppable payment system backed by real-world fiat through multi-source bank connections and the PayTo Alliance. Each token (e.g.: USD<span class="font-monetary">𐆖</span>) is programmable, allowing secure and transparent issuance tied to verified fiat reserves. Trust is based on fiat reserves, and you can withdraw 100% of funds at any time.
       </p>
 
-      <a href="https://coreport.net"
+      <a href={page.data.rampUrl}
           target="_blank"
           rel="noopener"
           class="btn-primary">

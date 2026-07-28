@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { Menu, X } from '@lucide/svelte';
+  import { page } from '$app/state';
 
   let scrolled = false;
   let mobileMenuOpen = false;
@@ -61,7 +62,7 @@
           {/if}
         {/each}
 
-        <a href="https://app.ping.exchange"
+        <a href={page.data.rampUrl}
            target="_blank"
            rel="noopener"
            class="btn-primary flex items-center space-x-2 !text-white">
@@ -97,7 +98,7 @@
             </a>
           {/if}
         {/each}
-        <a href="https://app.ping.exchange"
+        <a href={page.data.rampUrl}
            target="_blank"
            rel="noopener"
            class="btn-primary block text-center mt-4 !text-white">

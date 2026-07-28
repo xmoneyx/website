@@ -14,9 +14,9 @@
       positions: ['7.1%', '30%', '100%'], // 3s slightly right, 7s in middle, 42s at end
       labels: ['Broadcast', 'Confirm', 'Verify'],
       description: `From 0G streaming to full verification, with
-        <a href="https://payto.onl/solutions/txms" target="_blank" rel="noopener">TxMS</a>
+        <a href="https://payto.onl/solutions/txms?utm_source=moneyx.forex" target="_blank" rel="noopener">TxMS</a>
         and
-        <a href="https://payto.onl/solutions/voicetx" target="_blank" rel="noopener">VoiceTx</a>
+        <a href="https://payto.onl/solutions/voicetx?utm_source=moneyx.forex" target="_blank" rel="noopener">VoiceTx</a>
         available.`,
       color: 'from-orange-500 to-red-500'
     },
