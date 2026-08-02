@@ -11,7 +11,7 @@
 
   const faqs = [
    {
-      question: 'How does Money𐆖 audit?',
+      question: 'How does Money𐆖 conduct audits?',
       answer: 'Money𐆖 publishes monthly bank statements that show the fiat reserves backing the issued token supply. Each statement is digitally signed or notarized so its authenticity can be verified. Private and sensitive information is redacted before publication for security, while the reserve information needed to verify 100% fiat backing at a 1:1 ratio remains visible.'
     },
     {
@@ -35,8 +35,8 @@
       answer: 'Statements are digitally signed or notarized and based on financial-provider data. Sensitive information is redacted for security, while the reserve figures required to verify the backing remain visible. This makes each statement independently verifiable rather than relying only on a private claim.'
     },
     {
-      question: 'How to easily on/off-ramp fiat currencies?',
-      answer: 'Use a supported ramp or CorePort flow. Fiat currencies can be deposited, converted, and withdrawn through Money𐆖-compatible settlement rails.'
+      question: 'How can I easily deposit or withdraw fiat currencies?',
+      answer: 'Use a supported ramp or CorePort flow. You can deposit, convert, and withdraw fiat currencies through Money𐆖-compatible settlement rails.'
     }
   ];
 

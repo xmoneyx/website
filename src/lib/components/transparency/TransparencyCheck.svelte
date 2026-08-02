@@ -34,7 +34,7 @@
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center mb-16">
       <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-        Transparency Check
+        Transparency check
       </h2>
       <p class="text-xl text-gray-600">
         Verify fiat backing by selecting a currency and browsing signed reports.
@@ -52,7 +52,7 @@
             bind:value={selectedCurrency}
             class="w-full pl-20 pr-10 py-4 rounded-xl border border-gray-300 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-colors appearance-none bg-white cursor-pointer font-monetary"
           >
-            <option value="" class="font-monetary">Select currency...</option>
+            <option value="" class="font-monetary">Select currency…</option>
             {#each operationalCurrencies as currency}
               <option value={currency.code} class="font-monetary">{currency.flag} {currency.name}</option>
             {/each}
@@ -67,7 +67,7 @@
           title={selectedCurrency && !canOpenReport ? 'Reports are not configured for this currency yet.' : undefined}
         >
           <ExternalLink size={18} />
-          <span>View Reports</span>
+          <span>View reports</span>
         </button>
       </form>
     </div>

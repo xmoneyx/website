@@ -265,7 +265,7 @@ export const activeCurrencies: ActiveCurrency[] = [
     fiatCode: 'EUR',
     flag: '🇪🇺',
     reportUrl: 'https://drive.google.com/drive/folders/1yuTBMtXVNvukOQ3pNn6501Nhkk83mrrW?usp=sharing&utm_source=web_balancer',
-    description: 'The euro is the official currency of 21 of the 27 member states of the European Union. This group of states is officially known as the euro area, more commonly named the eurozone.',
+    description: 'The euro is the official currency of 21 of the 27 member states of the European Union. Together, these countries form the euro area, commonly known as the eurozone.',
     smartContracts: [
       {
         type: 'xcb',
@@ -282,7 +282,7 @@ export const activeCurrencies: ActiveCurrency[] = [
     fiatCode: 'THB',
     flag: '🇹🇭',
     reportUrl: 'https://drive.google.com/drive/folders/14cbr4fREHcJW5L3ONl-wuB2aDINKNTEe?usp=sharing&utm_source=web_balancer',
-    description: 'The baht is the official currency of Thailand. The currency was officially adopted during the Sukhothai period and continuously issued since.',
+    description: 'The baht is the official currency of Thailand. It was officially adopted during the Sukhothai period and has been issued continuously ever since.',
     smartContracts: [
       {
         type: 'xcb',
