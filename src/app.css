@@ -1,15 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400..700;1,400..700&display=swap');
 @import url("https://cdn.jsdelivr.net/gh/rastislavcore/zephirum/zephirum.css");
+@import url("https://cdn.jsdelivr.net/gh/rastislavcore/zephirum/zephirum-monetary.css");
 @import "tailwindcss";
-
-@font-face {
-	font-family: "Zephirum Monetary";
-	font-style: normal;
-	font-weight: 400;
-	font-display: swap;
-	src: url("https://cdn.jsdelivr.net/gh/rastislavcore/zephirum/Zephirum-Regular.ttf") format("truetype");
-	unicode-range: U+10196;
-}
 
 @layer base {
   :root {
