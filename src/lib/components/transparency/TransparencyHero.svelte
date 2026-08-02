@@ -26,7 +26,7 @@
   <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="hero-content text-center">
       <h1 class="text-5xl md:text-6xl font-bold mb-6">
-        Digital <span class="gradient-text">Transparency</span>
+        Digital <span class="gradient-text">transparency</span>
       </h1>
 
       <p class="text-xl text-gray-600 max-w-3xl mx-auto mb-12">

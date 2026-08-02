@@ -19,7 +19,7 @@
       hasAnimation: false
     },
     {
-      label: 'Active Currencies',
+      label: 'Active currencies',
       value: activeCurrencyCount,
       prefix: '',
       suffix: '',
@@ -66,7 +66,7 @@
 <ViewportObserver {element} bind:intersecting>
   <section bind:this={element} class="py-20 bg-gray-50">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl font-bold text-center mb-12">Reserves Overview</h2>
+      <h2 class="text-3xl font-bold text-center mb-12">Reserves overview</h2>
 
       <div class="mx-auto grid max-w-3xl grid-cols-1 gap-6 md:grid-cols-2">
         {#each stats as stat, i}

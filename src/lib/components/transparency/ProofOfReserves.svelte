@@ -19,7 +19,7 @@
     },
     {
       icon: ScanText,
-      title: 'Public Verification',
+      title: 'Public verification',
       description: 'Signed reserve reports can be independently verified.'
     }
   ];
@@ -28,7 +28,7 @@
 <section class="py-20 bg-white">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="max-w-3xl mx-auto text-center mb-12">
-      <h2 class="text-3xl font-bold mb-4">Proof of Reserves</h2>
+      <h2 class="text-3xl font-bold mb-4">Proof of reserves</h2>
       <p class="text-xl text-gray-600">
         Money<span class="font-monetary">𐆖</span> transparency flow.
       </p>

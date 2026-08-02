@@ -1,13 +1,25 @@
 <script lang="ts">
 	import ICAN from '@blockchainhub/ican';
-	import { Check, BookOpenText, Copy, ExternalLink, Info, Scale, ScrollText } from '@lucide/svelte';
-	import { onDestroy } from 'svelte';
+	import {
+		Check,
+		BookOpenText,
+		Copy,
+		ExternalLink,
+		Globe2,
+		Info,
+		Scale,
+		ScrollText
+	} from '@lucide/svelte';
+	import { onDestroy, onMount } from 'svelte';
 	import { activeCurrencies } from '$lib/data/currencies';
 	import { withUtmSource } from '$lib/utils/external-url';
 
 	let copiedAddress = '';
 	let copyErrorAddress = '';
 	let copyStatusTimer: ReturnType<typeof setTimeout> | undefined;
+	let circulatingSupplies: Record<string, number | null | undefined> = {};
+
+	const CORE_API_URL = 'https://core.exposed';
 
 	const sortedActiveCurrencies = [...activeCurrencies].sort((a, b) => {
 		if (Boolean(a.isOnboarding) !== Boolean(b.isOnboarding)) {
@@ -37,6 +49,45 @@
 			? icon
 			: `https://corecdn.info/mark/32/${icon.toLowerCase()}.svg`;
 	}
+
+	function formatFiatSupply(amount: number, currency: string) {
+		return new Intl.NumberFormat('en-CA', {
+			style: 'currency',
+			currency,
+			currencyDisplay: 'symbol',
+			minimumFractionDigits: 2,
+			maximumFractionDigits: 2
+		}).format(amount);
+	}
+
+	async function loadCirculatingSupply(asset: string) {
+		try {
+			const response = await fetch(
+				`${CORE_API_URL}/obp/v6.0.0/accounts/selfcustody/assets/${encodeURIComponent(asset.toLowerCase())}/circulating-supply`,
+				{ headers: { accept: 'application/json' } }
+			);
+			if (!response.ok) {
+				throw new Error(`Core API returned ${response.status}`);
+			}
+
+			const payload = (await response.json()) as { circulatingSupply?: unknown };
+			const supply = Number(payload.circulatingSupply);
+			if (!Number.isFinite(supply)) {
+				throw new Error('Core API returned an invalid circulating supply');
+			}
+
+			circulatingSupplies = { ...circulatingSupplies, [asset]: supply };
+		} catch (error) {
+			console.error(`[circulating-supply] Failed to load ${asset}:`, error);
+			circulatingSupplies = { ...circulatingSupplies, [asset]: null };
+		}
+	}
+
+	onMount(() => {
+		for (const reserve of sortedActiveCurrencies) {
+			void loadCirculatingSupply(reserve.code);
+		}
+	});
 
 	async function copyContractAddress(address: string) {
 		if (copyStatusTimer) clearTimeout(copyStatusTimer);
@@ -97,6 +148,26 @@
 						<div class="mt-2 text-xs text-green-600">
 							Each digital token is backed by an equivalent {reserve.fiatCode} reserve.
 						</div>
+						<div class="mt-4 border-t border-green-200 pt-4">
+							<div class="flex items-center gap-2">
+								<Globe2 size={18} class="text-green-700" />
+								<span class="text-sm font-semibold text-green-700">
+									Circulating supply
+								</span>
+							</div>
+							<div class="mt-2 text-lg font-bold text-green-600">
+								{#if circulatingSupplies[reserve.code] === undefined}
+									<span class="animate-pulse" aria-label="Loading circulating supply">—</span>
+								{:else if circulatingSupplies[reserve.code] === null}
+									<span class="text-base font-semibold text-green-700">Unavailable</span>
+								{:else}
+									{formatFiatSupply(
+										circulatingSupplies[reserve.code] as number,
+										reserve.fiatCode
+									)}
+								{/if}
+							</div>
+						</div>
 					</div>
 
 					<div class="mb-6 flex gap-3 rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm leading-relaxed text-blue-800">
@@ -111,7 +182,7 @@
 							<ScrollText size={18} class="mt-0.5 shrink-0 text-yellow-700" />
 							<div>
 								<div class="font-semibold">
-									Smart Contract{reserve.smartContracts.length === 1 ? '' : 's'}
+									Smart contract{reserve.smartContracts.length === 1 ? '' : 's'}
 								</div>
 								<ul class="mt-2 space-y-1">
 									{#each reserve.smartContracts as contract}
@@ -180,7 +251,7 @@
 							rel="noopener"
 							class="btn-primary inline-flex w-full items-center justify-center gap-2"
 						>
-							<span>View Reports</span>
+							<span>View reports</span>
 							<ExternalLink size={16} />
 						</a>
 					{:else if reserve.isOnboarding}
@@ -194,7 +265,7 @@
 							disabled
 							class="inline-flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-lg border border-gray-200 bg-gray-100 px-4 py-3 font-semibold text-gray-400"
 						>
-							<span>View Reports</span>
+							<span>View reports</span>
 							<ExternalLink size={16} />
 						</button>
 					{/if}
@@ -204,7 +275,7 @@
 
 		<div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl p-8 border border-gray-200">
 			<h4 class="text-2xl font-bold text-center mb-6 text-gray-900">
-				Understanding the Balancer
+				Understanding the balancer
 			</h4>
 
 			<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -213,7 +284,7 @@
 						<span class="text-white text-2xl">α</span>
 					</div>
 					<div>
-						<h5 class="font-bold text-gray-900 mb-2">Asset Reserves</h5>
+						<h5 class="font-bold text-gray-900 mb-2">Asset reserves</h5>
 						<p class="text-gray-600 text-sm leading-relaxed">
 							Asset reserves represent the total value of assets held to back digital tokens. Reserve balances can be distributed across multiple CSN providers for faster customer processing, and some funds may still be in transit while settlement completes.
 						</p>
@@ -225,7 +296,7 @@
 						<span class="text-white text-2xl font-monetary">𐆖</span>
 					</div>
 					<div>
-						<h5 class="font-bold text-gray-900 mb-2">Digital Tokens</h5>
+						<h5 class="font-bold text-gray-900 mb-2">Digital tokens</h5>
 						<p class="text-gray-600 text-sm leading-relaxed">
 							These are the digital tokens circulating on the blockchain. Each Money<span class="font-monetary">𐆖</span> token represents exactly one unit of its corresponding underlying fiat asset and may be distributed across multiple blockchain layers.
 						</p>
