@@ -231,7 +231,7 @@ export const activeCurrencies: ActiveCurrency[] = [
     fiatCode: 'USD',
     flag: '🇺🇸',
     reportUrl: 'https://drive.google.com/drive/folders/1wKWfScV5jnDH40-2As64xaRWHwgw2H8a?usp=sharing&utm_source=web_balancer',
-    description: 'The United States dollar is the official currency of the United States and several other countries.',
+    description: 'The United States dollar is the official currency of the United States and is officially used in eight other sovereign countries.',
     smartContracts: [
       {
         type: 'xcb',
@@ -248,7 +248,7 @@ export const activeCurrencies: ActiveCurrency[] = [
     fiatCode: 'CNY',
     flag: '🇨🇳',
     reportUrl: 'https://drive.google.com/drive/folders/1dqv1moIPEg3N7UjfMKoCgENvQTY9dmXs?usp=sharing&utm_source=web_balancer',
-    description: "The renminbi is the official currency of the People's Republic of China and the unrecognized territory of Wa State.",
+    description: "The renminbi is the official currency of the People's Republic of China.",
     smartContracts: [
       {
         type: 'xcb',
@@ -265,7 +265,7 @@ export const activeCurrencies: ActiveCurrency[] = [
     fiatCode: 'EUR',
     flag: '🇪🇺',
     reportUrl: 'https://drive.google.com/drive/folders/1yuTBMtXVNvukOQ3pNn6501Nhkk83mrrW?usp=sharing&utm_source=web_balancer',
-    description: 'The euro is the official currency of 21 of the 27 member states of the European Union. Together, these countries form the euro area, commonly known as the eurozone.',
+    description: '27 sovereign countries/territories use the euro in everyday practice.',
     smartContracts: [
       {
         type: 'xcb',
@@ -282,7 +282,7 @@ export const activeCurrencies: ActiveCurrency[] = [
     fiatCode: 'THB',
     flag: '🇹🇭',
     reportUrl: 'https://drive.google.com/drive/folders/14cbr4fREHcJW5L3ONl-wuB2aDINKNTEe?usp=sharing&utm_source=web_balancer',
-    description: 'The baht is the official currency of Thailand. It was officially adopted during the Sukhothai period and has been issued continuously ever since.',
+    description: 'The baht is the official currency of Thailand. It is widely used throughout the country and is commonly traded in international foreign exchange markets.',
     smartContracts: [
       {
         type: 'xcb',
