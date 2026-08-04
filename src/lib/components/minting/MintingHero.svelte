@@ -56,12 +56,12 @@
         </h1>
 
         <p class="minting-subtitle text-xl text-gray-600 mb-8 leading-relaxed">
-          Mint Money<span class="font-family font-monetary">𐆖</span> currencies as the STC1 standard.
+          Mint Money<span class="font-family font-monetary">𐆖</span> currencies under the Stable Token Class (STC) framework.
         </p>
 
         <div class="flex items-center space-x-2 text-lg font-medium text-primary mb-8">
           <Shield size={24} />
-          <span>Fully backed, redeemable 1:1</span>
+          <span>Classified as STC1, STC2, or STC3</span>
         </div>
 
         <a href="#become-minter"

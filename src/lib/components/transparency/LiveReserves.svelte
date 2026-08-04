@@ -21,6 +21,12 @@
 
 	const CORE_API_URL = 'https://core.exposed';
 
+	const stcDescriptions: Record<NonNullable<(typeof activeCurrencies)[number]['stc']>, string> = {
+		1: 'Stable Token Class 1 — tokens backed 1:1 by fiat held in bank accounts.',
+		2: 'Stable Token Class 2 — conventional fiat-backed stablecoins whose reserves may include Treasury bills, money market funds, or other permitted reserve assets.',
+		3: 'Stable Token Class 3 — tokens backed by non-fiat reserves that cannot be redeemed directly for the corresponding currency.'
+	};
+
 	const sortedActiveCurrencies = [...activeCurrencies].sort((a, b) => {
 		if (Boolean(a.isOnboarding) !== Boolean(b.isOnboarding)) {
 			return a.isOnboarding ? 1 : -1;
@@ -112,18 +118,21 @@
 	});
 </script>
 
-<section class="py-20 bg-white">
+<section id="currencies" class="scroll-mt-20 py-20 bg-white">
 	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-		<div class="mb-12">
-			<h2 class="text-3xl font-bold mb-2">Balancer</h2>
-			<p class="text-gray-600">Signed reserve reports.</p>
+		<div class="mb-12 text-center">
+			<h2 class="text-3xl font-bold mb-2">Currencies</h2>
+			<p class="text-gray-600">An overview of token reserves, classifications, and smart contracts.</p>
 		</div>
 
 		<div class="mb-12 flex flex-col items-stretch gap-6 lg:flex-row lg:flex-wrap lg:justify-center">
 			{#each sortedActiveCurrencies as reserve}
-				<div class="bg-gradient-to-b from-gray-50 to-white rounded-2xl p-6 border border-gray-200 shadow-lg lg:w-[calc((100%-3rem)/3)]">
+				<div
+					id={reserve.code.toLowerCase()}
+					class="scroll-mt-20 bg-gradient-to-b from-gray-50 to-white rounded-2xl p-6 border border-gray-200 shadow-lg lg:w-[calc((100%-3rem)/3)]"
+				>
 					<div class="flex items-center justify-between mb-8">
-						<h3 class="text-2xl font-bold text-gray-900">
+						<h3 class="text-2xl font-normal text-gray-900">
 							{#each symbolParts(reserve.name) as part, partIndex}
 								{part}{#if partIndex < symbolParts(reserve.name).length - 1}<span class="font-monetary">𐆖</span>{/if}
 							{/each}
@@ -137,38 +146,42 @@
 						{/if}
 					</div>
 
-					<div class="bg-green-50 border border-green-200 rounded-xl p-4 mb-6">
-						<div class="flex items-center justify-between">
-							<div class="flex items-center gap-2">
-								<Scale size={18} class="text-green-700" />
-								<span class="text-sm font-semibold text-green-700">Backing ratio</span>
-							</div>
-							<span class="text-2xl font-bold text-green-600">1:1</span>
-						</div>
-						<div class="mt-2 text-xs text-green-600">
-							Each digital token is backed by an equivalent {reserve.fiatCode} reserve.
-						</div>
-						<div class="mt-4 border-t border-green-200 pt-4">
-							<div class="flex items-center gap-2">
-								<Globe2 size={18} class="text-green-700" />
-								<span class="text-sm font-semibold text-green-700">
-									Circulating supply
-								</span>
-							</div>
-							<div class="mt-2 text-lg font-bold text-green-600">
-								{#if circulatingSupplies[reserve.code] === undefined}
-									<span class="animate-pulse" aria-label="Loading circulating supply">—</span>
-								{:else if circulatingSupplies[reserve.code] === null}
-									<span class="text-base font-semibold text-green-700">Unavailable</span>
-								{:else}
-									{formatFiatSupply(
-										circulatingSupplies[reserve.code] as number,
-										reserve.fiatCode
-									)}
+					{#if reserve.stc}
+						<div class="bg-green-50 border border-green-200 rounded-xl p-4 mb-6">
+							<div class="flex items-center justify-between">
+								<div class="flex items-center gap-2">
+									<Scale size={18} class="text-green-700" />
+									<span class="text-sm font-semibold text-green-700">Backing ratio</span>
+								</div>
+								{#if reserve.stc === 1}
+									<span class="text-2xl font-bold text-green-600">1:1</span>
 								{/if}
 							</div>
+							<div class="mt-2 text-xs text-green-600">
+								{stcDescriptions[reserve.stc]}
+							</div>
+							<div class="mt-4 border-t border-green-200 pt-4">
+								<div class="flex items-center gap-2">
+									<Globe2 size={18} class="text-green-700" />
+									<span class="text-sm font-semibold text-green-700">
+										Circulating supply
+									</span>
+								</div>
+								<div class="mt-2 text-lg font-bold text-green-600">
+									{#if circulatingSupplies[reserve.code] === undefined}
+										<span class="animate-pulse" aria-label="Loading circulating supply">—</span>
+									{:else if circulatingSupplies[reserve.code] === null}
+										<span class="text-base font-semibold text-green-700">Unavailable</span>
+									{:else}
+										{formatFiatSupply(
+											circulatingSupplies[reserve.code] as number,
+											reserve.fiatCode
+										)}
+									{/if}
+								</div>
+							</div>
 						</div>
-					</div>
+					{/if}
 
 					<div class="mb-6 flex gap-3 rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm leading-relaxed text-blue-800">
 						<BookOpenText size={18} class="mt-0.5 shrink-0 text-blue-600" />
@@ -182,7 +195,7 @@
 							<ScrollText size={18} class="mt-0.5 shrink-0 text-yellow-700" />
 							<div>
 								<div class="font-semibold">
-									Smart contract{reserve.smartContracts.length === 1 ? '' : 's'}
+									Smart contracts
 								</div>
 								<ul class="mt-2 space-y-1">
 									{#each reserve.smartContracts as contract}
@@ -275,7 +288,7 @@
 
 		<div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl p-8 border border-gray-200">
 			<h4 class="text-2xl font-bold text-center mb-6 text-gray-900">
-				Understanding the balancer
+				Understanding token reserves
 			</h4>
 
 			<div class="grid grid-cols-1 md:grid-cols-2 gap-8">

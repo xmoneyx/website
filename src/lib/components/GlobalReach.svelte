@@ -161,7 +161,7 @@
         </h2>
 
         <p class="text-xl text-gray-600 max-w-2xl mx-auto">
-          A constellation of MoneyX flows across the Settlement Network.
+          A constellation of Money<span class="font-monetary">𐆖</span> flows across the Settlement Network.
         </p>
       </div>
 

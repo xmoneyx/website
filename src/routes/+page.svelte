@@ -12,8 +12,8 @@
 </script>
 
 <Seo
-  title="MoneyX | Stable, Decentralized, Programmable Money"
-  description="Discover MoneyX, programmable digital money with transparent fiat reserves, decentralized settlement, global payments, and 24/7 availability."
+  title="MoneyX | Stable, Decentralized STC Tokens"
+  description="Discover MoneyX STC tokens: stable, decentralized, programmable digital money with transparent reserves, global payments, and 24/7 availability."
 />
 
 <Hero />

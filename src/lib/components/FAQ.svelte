@@ -15,8 +15,8 @@
       answer: 'Money𐆖 is a decentralized, unstoppable payment system for fiat-backed digital currencies. It is built on the Core Settlement Network and the PayTo Alliance toolkit, connecting banking systems, financial providers, and digital wallets through a shared settlement layer.'
     },
     {
-      question: 'What is Stable Token Class 1?',
-      answer: 'Stable Token Class 1 (STC1) is the standard behind Money𐆖 currencies such as USD𐆖. Every token is 100% backed by its matching fiat currency at a strict 1:1 ratio: one USD𐆖 represents one US dollar held in reserve. Tokens are minted only when fiat is deposited and burned when redeemed, while reserve verification makes the backing transparent.'
+      question: 'What is the Stable Token Class framework?',
+      answer: 'The Stable Token Class (STC) framework categorizes tokens by how their reserves are held and redeemed. STC1 tokens are backed 1:1 by matching fiat held in bank accounts. STC2 tokens are fiat-backed, but their reserves may also include Treasury bills, money market funds, or other permitted reserve assets. STC3 tokens are backed by non-fiat assets and cannot be redeemed directly for the corresponding fiat currency.'
     },
     {
       question: 'How does Money𐆖 audit?',
