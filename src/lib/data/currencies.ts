@@ -217,6 +217,7 @@ export type ActiveCurrency = {
   fiatCode: string;
   icon?: string;
   flag: string;
+  stc?: 1 | 2 | 3;
   reportUrl?: string;
   description: string;
   smartContracts?: SmartContract[];
@@ -230,6 +231,7 @@ export const activeCurrencies: ActiveCurrency[] = [
     icon: 'usdx',
     fiatCode: 'USD',
     flag: '🇺🇸',
+    stc: 1,
     reportUrl: 'https://drive.google.com/drive/folders/1wKWfScV5jnDH40-2As64xaRWHwgw2H8a?usp=sharing&utm_source=web_balancer',
     description: 'The United States dollar is the official currency of the United States and is officially used in eight other sovereign countries.',
     smartContracts: [
@@ -247,6 +249,7 @@ export const activeCurrencies: ActiveCurrency[] = [
     icon: 'cnyx',
     fiatCode: 'CNY',
     flag: '🇨🇳',
+    stc: 1,
     reportUrl: 'https://drive.google.com/drive/folders/1dqv1moIPEg3N7UjfMKoCgENvQTY9dmXs?usp=sharing&utm_source=web_balancer',
     description: "The renminbi is the official currency of the People's Republic of China.",
     smartContracts: [
@@ -264,6 +267,7 @@ export const activeCurrencies: ActiveCurrency[] = [
     icon: 'eurx',
     fiatCode: 'EUR',
     flag: '🇪🇺',
+    stc: 1,
     reportUrl: 'https://drive.google.com/drive/folders/1yuTBMtXVNvukOQ3pNn6501Nhkk83mrrW?usp=sharing&utm_source=web_balancer',
     description: '27 sovereign countries/territories use the euro in everyday practice.',
     smartContracts: [
@@ -281,8 +285,9 @@ export const activeCurrencies: ActiveCurrency[] = [
     icon: 'thbx',
     fiatCode: 'THB',
     flag: '🇹🇭',
+    stc: 1,
     reportUrl: 'https://drive.google.com/drive/folders/14cbr4fREHcJW5L3ONl-wuB2aDINKNTEe?usp=sharing&utm_source=web_balancer',
-    description: 'The baht is the official currency of Thailand. It is widely used throughout the country and is commonly traded in international foreign exchange markets.',
+    description: "The baht is Thailand's official currency and is actively traded on global foreign exchange markets.",
     smartContracts: [
       {
         type: 'xcb',

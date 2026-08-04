@@ -30,7 +30,7 @@
       </h1>
 
       <p class="text-xl text-gray-600 max-w-3xl mx-auto mb-12">
-        Money<span class="font-monetary">𐆖</span> is redeemable 1:1 for fiat currency or digital assets.
+        Money<span class="font-monetary">𐆖</span> tokens follow the Stable Token Class (STC) framework, with every STC1 token backed 1:1 by fiat reserves.
       </p>
 
       <!-- Trust badges -->

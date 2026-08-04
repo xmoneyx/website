@@ -7,13 +7,24 @@
   let element: HTMLElement;
   let intersecting: boolean;
   const activeCurrencyCount = activeCurrencies.filter((currency) => !currency.isOnboarding).length;
+  const stcCounts = activeCurrencies
+    .filter((currency) => !currency.isOnboarding && currency.stc !== undefined)
+    .reduce<Record<number, number>>((counts, currency) => {
+      const stc = currency.stc as number;
+      counts[stc] = (counts[stc] ?? 0) + 1;
+      return counts;
+    }, {});
+  const stcSummary = Object.entries(stcCounts)
+    .sort(([a], [b]) => Number(a) - Number(b))
+    .map(([stc, count]) => `${count}×STC${stc}`)
+    .join(' · ');
 
   const stats = [
     {
-      label: 'Balanced',
-      value: 1,
+      label: 'Stable Token Class',
+      value: stcSummary,
       prefix: '',
-      suffix: ':1',
+      suffix: '',
       icon: Cone,
       color: 'from-green-500 to-emerald-500',
       hasAnimation: false
@@ -41,7 +52,7 @@
 
     // Animate numbers (only for stats with animation enabled)
     stats.forEach((stat, i) => {
-      if (stat.hasAnimation) {
+      if (stat.hasAnimation && typeof stat.value === 'number') {
         gsap.to({ val: 0 }, {
           val: stat.value,
           duration: 2,
@@ -79,8 +90,8 @@
             </div>
 
             <p class="text-sm text-gray-600 mb-2">{stat.label}</p>
-            <p id="stat-{i}" class="text-3xl font-bold text-gray-900">
-              {stat.prefix}{stat.value.toLocaleString()}{stat.suffix}
+            <p id="stat-{i}" class="text-2xl font-normal text-gray-900">
+              {stat.prefix}{typeof stat.value === 'number' ? stat.value.toLocaleString() : stat.value}{stat.suffix}
             </p>
           </div>
         {/each}

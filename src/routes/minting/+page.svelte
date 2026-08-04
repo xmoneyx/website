@@ -7,8 +7,8 @@
 </script>
 
 <Seo
-  title="Mint MoneyX STC1 Tokens | Minter Requirements"
-  description="Learn how financial providers can mint MoneyX STC1 tokens backed 1:1 by fiat reserves, including the minting process and provider requirements."
+  title="Mint MoneyX STC Tokens | Minter Requirements"
+  description="Learn how financial providers can mint MoneyX tokens under the Stable Token Class framework, including STC classifications, the minting process, and provider requirements."
   path="/minting"
   pageName="Minting"
 />

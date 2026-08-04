@@ -38,7 +38,7 @@
 			url: SITE_URL,
 			name: SITE_NAME,
 			alternateName: 'Money𐆖',
-			description: 'Stable, decentralized, programmable digital money.',
+			description: 'Stable, decentralized, and programmable STC tokens.',
 			publisher: { '@id': organizationId },
 			inLanguage: 'en'
 		},
