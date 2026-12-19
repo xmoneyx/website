@@ -20,7 +20,7 @@
     {
       icon: ScanText,
       title: 'Public verification',
-      description: 'Signed reserve reports can be independently verified.'
+      description: 'Token supply can be inspected on-chain.'
     }
   ];
 </script>

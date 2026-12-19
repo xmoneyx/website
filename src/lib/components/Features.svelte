@@ -38,7 +38,7 @@
     },
     {
       icon: Globe,
-      title: 'Global reach',
+      title: 'Global Reach',
       description: '',
       color: 'text-green-600',
       bgColor: 'from-green-500/10 to-green-600/10',
@@ -56,7 +56,7 @@
     },
     {
       icon: GitCompareArrows,
-      title: 'For everyone',
+      title: 'For Everyone',
       description: '',
       color: 'text-indigo-600',
       bgColor: 'from-indigo-500/10 to-indigo-600/10',
@@ -113,13 +113,13 @@
                 {#if feature.title === 'Decentralized Security'}
                   Money<span class="font-monetary">𐆖</span> uses the Core Settlement Network, which communicates directly with financial providers to ensure your funds are processed and can move between digital and fiat rails.
                 {:else if feature.title === 'Unstoppable'}
-                  Built on decentralized infrastructure, Money<span class="font-monetary">𐆖</span> operates 24/7/365 with no central control or downtime anywhere.
-                {:else if feature.title === 'Global reach'}
+                  Built on decentralized infrastructure, Money<span class="font-monetary">𐆖</span> operates 24/7/365 with no central control or downtime anywhere. The protocol has no built-in blacklisting or transaction-blocking features.
+                {:else if feature.title === 'Global Reach'}
                   Send and receive Money<span class="font-monetary">𐆖</span> through the PayTo Alliance toolkit with online or offline connectivity. ORIC addresses connect financial providers through a unique settlement ID.
                 {:else if feature.title === 'Privacy First'}
-                  Money<span class="font-monetary">𐆖</span> respects your sovereignty. No surveillance by default - each financial provider can work with your Core ID as your identification point and wallet for exchanging funds. Extendable with KYC and KYB if needed.
-                {:else if feature.title === 'For everyone'}
-                  Open to all, everywhere - from urban centers to remote regions. Money<span class="font-monetary">𐆖</span> ensures access without borders or barriers through the PayTo Alliance toolkit.
+                  Money<span class="font-monetary">𐆖</span> respects your sovereignty. There is no surveillance by default. Financial providers can use your Core ID to identify you and exchange funds, with KYC and KYB support when needed.
+                {:else if feature.title === 'For Everyone'}
+                  Open to everyone, from urban centers to remote regions. Money<span class="font-monetary">𐆖</span> offers access across borders through the PayTo Alliance toolkit.
                 {:else}
                   {feature.description}
                 {/if}

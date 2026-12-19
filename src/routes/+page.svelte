@@ -1,18 +1,17 @@
 <script>
-  import Hero from '$lib/components/Hero.svelte';
-  import CoreFunctions from '$lib/components/CoreFunctions.svelte';
-  import WhatIsMoney from '$lib/components/WhatIsMoney.svelte';
-  import WhyDenarius from '$lib/components/WhyDenarius.svelte';
-  import DeliverySpeed from '$lib/components/DeliverySpeed.svelte';
-  import GlobalReach from '$lib/components/GlobalReach.svelte';
-  import Features from '$lib/components/Features.svelte';
-  import Stats from '$lib/components/Stats.svelte';
-  import FAQ from '$lib/components/FAQ.svelte';
-  import Seo from '$lib/components/Seo.svelte';
+  import Hero from '#lib/components/Hero.svelte';
+  import CoreFunctions from '#lib/components/CoreFunctions.svelte';
+  import WhatIsMoney from '#lib/components/WhatIsMoney.svelte';
+  import WhyDenarius from '#lib/components/WhyDenarius.svelte';
+  import DeliverySpeed from '#lib/components/DeliverySpeed.svelte';
+  import GlobalReach from '#lib/components/GlobalReach.svelte';
+  import Features from '#lib/components/Features.svelte';
+  import Stats from '#lib/components/Stats.svelte';
+  import Seo from '#lib/components/Seo.svelte';
 </script>
 
 <Seo
-  title="MoneyX | Stable, Decentralized STC Tokens"
+  title="MoneyX | Stable, Decentralized Digital Money"
   description="Discover MoneyX STC tokens: stable, decentralized, programmable digital money with transparent reserves, global payments, and 24/7 availability."
 />
 
@@ -23,5 +22,4 @@
 <Features />
 <DeliverySpeed />
 <GlobalReach />
-<FAQ />
 <Stats />

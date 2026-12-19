@@ -19,7 +19,7 @@
     {
       title: 'Connect',
       icon: Globe,
-      description: 'Transactions work online or offline through multiple rails, and CryptoCard functionality can load digital money directly onto your card by simply entering the card number and name.',
+      description: 'Transactions work online or offline through multiple payment rails. CryptoCard functionality lets you load digital money onto your card by entering the card number and name.',
       color: 'from-green-500 to-emerald-500'
     }
   ];
@@ -45,9 +45,9 @@
 
           <p class="text-gray-600 leading-relaxed">
             {#if func.title === 'Mint'}
-              Money<span class="font-monetary">𐆖</span> currencies are based on the Core Settlement system and the PayTo Alliance toolkit, empowering the use of digital currency. We connect banking systems and work with participants that hold issued ORIC codes across the globe.
+              Money<span class="font-monetary">𐆖</span> currencies use the Core Settlement system and the PayTo Alliance toolkit. We connect banking systems and work with participants who hold issued ORIC codes worldwide.
             {:else if func.title === 'Pay'}
-              The PayTo protocol can be implemented in any application, allowing anyone to send or receive <span class="font-monetary">𐆖</span> instantly through fully decentralized, zero-downtime payments - no intermediaries, just seamless execution.
+              The PayTo protocol can be integrated into any application, allowing anyone to send or receive <span class="font-monetary">𐆖</span> instantly through decentralized, zero-downtime payments without intermediaries.
             {:else}
               {func.description}
             {/if}

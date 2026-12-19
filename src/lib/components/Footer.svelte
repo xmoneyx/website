@@ -1,13 +1,10 @@
 <script lang="ts">
   import {
-    Mail, ExternalLink, Zap, ArrowLeftRight, ChevronDown
+    Mail, ExternalLink, Zap, ArrowLeftRight
   } from '@lucide/svelte';
   import { onMount, onDestroy } from 'svelte';
-  import { page } from '$app/state';
-  import { activeCurrencies } from '$lib/data/currencies';
 
   const currentYear = new Date().getFullYear();
-  const operationalCurrencies = activeCurrencies.filter((currency) => !currency.isOnboarding);
 
 		const socialLinks = [
 		{
@@ -26,12 +23,8 @@
     }
   ];
 
-  let selectedCurrency = '';
   let currentTime = '';
   let intervalId: ReturnType<typeof setInterval>;
-
-  $: selectedReportUrl = operationalCurrencies.find((currency) => currency.code === selectedCurrency)?.reportUrl || '';
-  $: isValidForm = Boolean(selectedReportUrl);
 
   function updateLocalTime() {
     const now = new Date();
@@ -54,23 +47,17 @@
     clearInterval(intervalId);
   });
 
-  function handleVerify(e: Event) {
-    e.preventDefault();
-    if (!isValidForm) return;
-    window.open(selectedReportUrl, '_blank', 'noopener');
-  }
 </script>
 
 <footer class="bg-gray-50 border-t border-gray-200 mt-20">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-12">
+    <div class="mb-12">
       <div>
         <a href="/" class="inline-block mb-4">
           <span class="text-3xl font-bold gradient-text">Money<span class="font-monetary">𐆖</span></span>
         </a>
         <p class="text-gray-600 max-w-md mb-6">
-          Stable, decentralized, and programmable STC tokens — built for speed, security,
-          and seamless PayTo executions.
+          Stable, decentralized money built for seamless PayTo payments.
         </p>
 
         <div class="space-y-2 text-sm text-gray-600">
@@ -85,37 +72,6 @@
         </div>
       </div>
 
-      <div class="lg:ml-auto">
-        <h3 class="text-lg font-semibold mb-4">Reserves Verification</h3>
-        <p class="text-gray-500 text-sm mb-4">
-          Browse signed reserve reports by selecting a currency.
-        </p>
-        <form on:submit={handleVerify} class="flex flex-col sm:flex-row gap-3">
-          <!-- Currency Dropdown -->
-          <div class="relative flex-1">
-            <label for="footer-currency" class="absolute left-4 top-1/2 transform -translate-y-1/2 pointer-events-none">
-              <span class="text-gray-400 text-sm">Currency</span>
-            </label>
-            <select
-              id="footer-currency"
-              bind:value={selectedCurrency}
-              class="w-full pl-20 pr-10 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-primary transition-colors focus:shadow-[0_0_0_3px_rgba(99,91,255,0.1)] appearance-none bg-white cursor-pointer font-monetary"
-            >
-              <option value="" class="font-monetary">Select currency...</option>
-              {#each operationalCurrencies as currency}
-                <option value={currency.code} class="font-monetary">{currency.flag} {currency.name}</option>
-              {/each}
-            </select>
-            <ChevronDown class="absolute right-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400 pointer-events-none" />
-          </div>
-
-          <button type="submit"
-                  class="btn-primary whitespace-nowrap"
-                  disabled={!isValidForm}>
-            Verify
-          </button>
-        </form>
-      </div>
     </div>
 
     <div class="border-t border-gray-200 mb-12"></div>
@@ -141,7 +97,14 @@
           <li>
             <a href="/rates"
                class="text-gray-600 hover:text-primary transition-colors duration-200 relative group inline-block">
-              Fx Rates
+              FX Rates
+              <span class="absolute left-0 bottom-0 w-0 h-0.5 bg-gradient-to-r from-purple-600 to-cyan-400 transition-all duration-300 group-hover:w-full"></span>
+            </a>
+          </li>
+          <li>
+            <a href="/faq"
+               class="text-gray-600 hover:text-primary transition-colors duration-200 relative group inline-block">
+              FAQ
               <span class="absolute left-0 bottom-0 w-0 h-0.5 bg-gradient-to-r from-purple-600 to-cyan-400 transition-all duration-300 group-hover:w-full"></span>
             </a>
           </li>
@@ -169,7 +132,7 @@
             </a>
           </li>
           <li>
-            <a href={page.data.rampUrl}
+            <a href="https://coreport.net/ramp"
                target="_blank"
                rel="noopener"
                class="text-gray-600 hover:text-primary transition-colors duration-200 relative group inline-flex items-center space-x-1">

@@ -1,7 +1,8 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { Menu, X } from '@lucide/svelte';
-  import { page } from '$app/state';
+
+  const rampUrl = 'https://coreport.net/ramp';
 
   let scrolled = false;
   let mobileMenuOpen = false;
@@ -18,7 +19,8 @@
   const navItems = [
     { label: 'Transparency', href: '/transparency' },
     { label: 'Minting', href: '/minting' },
-    { label: 'Fx Rates', href: '/rates' }
+    { label: 'FX Rates', href: '/rates' },
+    { label: 'FAQ', href: '/faq' }
   ];
 
   function handleNavClick(href: string) {
@@ -62,7 +64,7 @@
           {/if}
         {/each}
 
-        <a href={page.data.rampUrl}
+        <a href={rampUrl}
            target="_blank"
            rel="noopener"
            class="btn-primary flex items-center space-x-2 !text-white">
@@ -99,7 +101,7 @@
             </a>
           {/if}
         {/each}
-        <a href={page.data.rampUrl}
+        <a href={rampUrl}
            target="_blank"
            rel="noopener"
            on:click={() => mobileMenuOpen = false}
