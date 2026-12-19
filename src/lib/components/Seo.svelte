@@ -1,14 +1,17 @@
 <script lang="ts">
 	const SITE_URL = 'https://moneyx.forex';
 	const SITE_NAME = 'MoneyX';
-	const SOCIAL_IMAGE = `${SITE_URL}/icons/android-chrome-512x512.png`;
+	const LOGO_IMAGE = `${SITE_URL}/icons/android-chrome-512x512.png`;
 
 	export let title: string;
 	export let description: string;
 	export let path = '/';
 	export let pageName = title;
+	export let imagePath = '/social/home.png';
 
 	const canonicalUrl = `${SITE_URL}${path === '/' ? '' : path}`;
+	const socialImage = `${SITE_URL}${imagePath}`;
+	const socialImageAlt = `${pageName} — MoneyX`;
 	const organizationId = `${SITE_URL}/#organization`;
 	const websiteId = `${SITE_URL}/#website`;
 	const webpageId = `${canonicalUrl}/#webpage`;
@@ -22,7 +25,7 @@
 			url: SITE_URL,
 			logo: {
 				'@type': 'ImageObject',
-				url: SOCIAL_IMAGE,
+				url: LOGO_IMAGE,
 				width: 512,
 				height: 512
 			},
@@ -38,7 +41,7 @@
 			url: SITE_URL,
 			name: SITE_NAME,
 			alternateName: 'Money𐆖',
-			description: 'Stable, decentralized, and programmable STC tokens.',
+			description: 'Stable, decentralized money built for seamless PayTo payments.',
 			publisher: { '@id': organizationId },
 			inLanguage: 'en'
 		},
@@ -48,6 +51,12 @@
 			url: canonicalUrl,
 			name: title,
 			description,
+			primaryImageOfPage: {
+				'@type': 'ImageObject',
+				url: socialImage,
+				width: 1200,
+				height: 630
+			},
 			isPartOf: { '@id': websiteId },
 			about: { '@id': organizationId },
 			inLanguage: 'en'
@@ -93,16 +102,18 @@
 	<meta property="og:title" content={title} />
 	<meta property="og:description" content={description} />
 	<meta property="og:url" content={canonicalUrl} />
-	<meta property="og:image" content={SOCIAL_IMAGE} />
-	<meta property="og:image:width" content="512" />
-	<meta property="og:image:height" content="512" />
-	<meta property="og:image:alt" content="MoneyX logo" />
+	<meta property="og:image" content={socialImage} />
+	<meta property="og:image:secure_url" content={socialImage} />
+	<meta property="og:image:type" content="image/png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:alt" content={socialImageAlt} />
 
-	<meta name="twitter:card" content="summary" />
+	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content={title} />
 	<meta name="twitter:description" content={description} />
-	<meta name="twitter:image" content={SOCIAL_IMAGE} />
-	<meta name="twitter:image:alt" content="MoneyX logo" />
+	<meta name="twitter:image" content={socialImage} />
+	<meta name="twitter:image:alt" content={socialImageAlt} />
 
 	{@html `<script type="application/ld+json">${structuredData}</script>`}
 </svelte:head>

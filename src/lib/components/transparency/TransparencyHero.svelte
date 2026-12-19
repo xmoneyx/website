@@ -48,7 +48,7 @@
         <div class="trust-badge flex items-center space-x-3 bg-white rounded-full
                     px-6 py-3 shadow-lg border border-gray-100">
           <Lock size={24} class="text-purple-500" />
-          <span class="font-semibold">Digitally signed reports</span>
+          <span class="font-semibold">Reserve tracking</span>
         </div>
       </div>
     </div>

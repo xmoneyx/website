@@ -11,7 +11,7 @@
       </h2>
 
       <p class="text-xl text-gray-600 leading-relaxed mb-8">
-        Money<span class="font-monetary">𐆖</span> is a decentralized, unstoppable payment system backed by real-world fiat through multi-source bank connections and the PayTo Alliance. Each token (e.g.: USD<span class="font-monetary">𐆖</span>) is programmable, allowing secure and transparent issuance tied to verified fiat reserves. Trust is based on fiat reserves, and you can withdraw 100% of funds at any time.
+        Money<span class="font-monetary">𐆖</span> is a decentralized, unstoppable payment system backed by real-world fiat through multiple banking connections and the PayTo Alliance. Each token, such as USD<span class="font-monetary">𐆖</span>, is programmable, enabling secure, transparent issuance tied to verified fiat reserves. You can withdraw your funds in full at any time.
       </p>
 
       <a href={page.data.rampUrl}

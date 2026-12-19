@@ -293,8 +293,8 @@
           <div class="text-gray-600">High Availability</div>
         </div>
         <div class="text-center p-6 bg-white rounded-xl shadow-sm border border-gray-100">
-          <div class="text-3xl font-bold text-primary mb-2">Monthly signed</div>
-          <div class="text-gray-600">Reserves Verification</div>
+          <div class="text-3xl font-bold text-primary mb-2">On-chain</div>
+          <div class="text-gray-600">Supply Records</div>
         </div>
         <div class="text-center p-6 bg-white rounded-xl shadow-sm border border-gray-100">
           <div class="text-3xl font-bold text-primary mb-2">Offline and Online</div>
@@ -306,7 +306,7 @@
       <div class="text-center">
         <a href="/rates"
            class="btn-primary inline-flex items-center space-x-2 group shadow-lg">
-          <span>Show Fx Rates</span>
+          <span>Show FX Rates</span>
           <ArrowRight size={20} class="transition-transform group-hover:translate-x-1" />
         </a>
       </div>

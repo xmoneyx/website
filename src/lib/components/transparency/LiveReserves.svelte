@@ -3,21 +3,27 @@
 	import {
 		Check,
 		BookOpenText,
+		BookCheck,
 		Copy,
-		ExternalLink,
+		QrCode,
+		X,
 		Globe2,
-		Info,
 		Scale,
 		ScrollText
 	} from '@lucide/svelte';
 	import { onDestroy, onMount } from 'svelte';
-	import { activeCurrencies } from '$lib/data/currencies';
-	import { withUtmSource } from '$lib/utils/external-url';
+	import { activeCurrencies } from '#lib/data/currencies.ts';
+	import { withUtmSource } from '#lib/utils/external-url.ts';
 
 	let copiedAddress = '';
 	let copyErrorAddress = '';
 	let copyStatusTimer: ReturnType<typeof setTimeout> | undefined;
 	let circulatingSupplies: Record<string, number | null | undefined> = {};
+	let checkpointBalances: Record<string, number | null | undefined> = {};
+	let qrDialog: HTMLDialogElement;
+	let qrAddress = '';
+	let qrDataUrl = '';
+	let qrError = false;
 
 	const CORE_API_URL = 'https://core.exposed';
 
@@ -66,6 +72,13 @@
 		}).format(amount);
 	}
 
+	function formatCheckpointAmount(amount: number) {
+		return new Intl.NumberFormat('en-CA', {
+			minimumFractionDigits: 2,
+			maximumFractionDigits: 2
+		}).format(amount);
+	}
+
 	async function loadCirculatingSupply(asset: string) {
 		try {
 			const response = await fetch(
@@ -89,9 +102,35 @@
 		}
 	}
 
+	async function loadReserveCheckpoint(asset: string) {
+		try {
+			const response = await fetch(
+				`${CORE_API_URL}/obp/v6.0.0/accounts/stable/balances/fiat/${encodeURIComponent(asset.toLowerCase())}`,
+				{ headers: { accept: 'application/json' } }
+			);
+			if (!response.ok) throw new Error(`Core API returned ${response.status}`);
+
+			const payload = (await response.json()) as { amount?: unknown };
+			const rawAmount = payload.amount;
+			if (typeof rawAmount !== 'number' && typeof rawAmount !== 'string') {
+				throw new Error('Core API returned no checkpoint amount');
+			}
+			const amount = Number(rawAmount);
+			if (!Number.isFinite(amount) || rawAmount === '') {
+				throw new Error('Core API returned an invalid checkpoint amount');
+			}
+
+			checkpointBalances = { ...checkpointBalances, [asset]: amount };
+		} catch (error) {
+			console.error(`[reserve-checkpoint] Failed to load ${asset}:`, error);
+			checkpointBalances = { ...checkpointBalances, [asset]: null };
+		}
+	}
+
 	onMount(() => {
 		for (const reserve of sortedActiveCurrencies) {
 			void loadCirculatingSupply(reserve.code);
+			void loadReserveCheckpoint(reserve.code);
 		}
 	});
 
@@ -99,7 +138,7 @@
 		if (copyStatusTimer) clearTimeout(copyStatusTimer);
 
 		try {
-			await navigator.clipboard.writeText(address);
+			await navigator.clipboard.writeText(ICAN.electronicFormat(address));
 			copiedAddress = address;
 			copyErrorAddress = '';
 		} catch {
@@ -111,6 +150,32 @@
 			copiedAddress = '';
 			copyErrorAddress = '';
 		}, 2000);
+	}
+
+	async function showContractQr(address: string) {
+		qrAddress = ICAN.electronicFormat(address);
+		qrDataUrl = '';
+		qrError = false;
+		qrDialog.showModal();
+
+		try {
+			const QRCode = (await import('qrcode')).default;
+			qrDataUrl = await QRCode.toDataURL(qrAddress, { width: 256, margin: 2 });
+		} catch {
+			qrError = true;
+		}
+	}
+
+	function handleQrDialogClick(event: MouseEvent) {
+		const bounds = qrDialog.getBoundingClientRect();
+		if (
+			event.clientX < bounds.left ||
+			event.clientX > bounds.right ||
+			event.clientY < bounds.top ||
+			event.clientY > bounds.bottom
+		) {
+			qrDialog.close();
+		}
 	}
 
 	onDestroy(() => {
@@ -180,6 +245,25 @@
 									{/if}
 								</div>
 							</div>
+							<div class="mt-4 border-t border-green-200 pt-4">
+								<div class="flex items-center gap-2">
+									<BookCheck size={18} class="text-green-700" />
+									<span class="text-sm font-semibold text-green-700">Reserve Checkpoint</span>
+								</div>
+								<div class="mt-2 text-lg font-bold text-green-600">
+									{#if checkpointBalances[reserve.code] === undefined}
+										<span class="animate-pulse" aria-label="Loading reserve checkpoint">—</span>
+									{:else if checkpointBalances[reserve.code] === null}
+										<span class="text-base font-semibold text-green-700">No data available</span>
+									{:else}
+										{formatCheckpointAmount(checkpointBalances[reserve.code] as number)}
+									{/if}
+								</div>
+								<p class="mt-2 text-xs text-green-700">
+									This declared fiat balance is a point-in-time figure and may change as transfers settle.
+									<a href="/faq#reserve-checkpoint" class="font-semibold underline underline-offset-2 hover:text-green-900">Read more</a>.
+								</p>
+							</div>
 						</div>
 					{/if}
 
@@ -191,13 +275,12 @@
 					</div>
 
 					{#if reserve.smartContracts?.length}
-						<div class="mb-6 flex gap-3 rounded-xl border border-yellow-200 bg-yellow-50 p-4 text-sm leading-relaxed text-yellow-900">
-							<ScrollText size={18} class="mt-0.5 shrink-0 text-yellow-700" />
-							<div>
-								<div class="font-semibold">
-									Smart contracts
-								</div>
-								<ul class="mt-2 space-y-1">
+						<div class="mb-6 rounded-xl border border-yellow-200 bg-yellow-50 p-4 text-sm leading-relaxed text-yellow-900">
+							<div class="flex items-center gap-2 font-semibold">
+								<ScrollText size={18} class="shrink-0 text-yellow-700" />
+								Smart contracts
+							</div>
+							<ul class="mt-2 space-y-1">
 									{#each reserve.smartContracts as contract}
 										<li class="flex items-center gap-2">
 											<img
@@ -226,7 +309,7 @@
 											{/if}
 											<button
 												type="button"
-												on:click={() => copyContractAddress(contract.address)}
+												onclick={() => copyContractAddress(contract.address)}
 												aria-label={copiedAddress === contract.address
 													? 'Smart contract address copied'
 													: `Copy ${contract.type.toUpperCase()} smart contract address`}
@@ -243,6 +326,15 @@
 													<Copy size={16} aria-hidden="true" />
 												{/if}
 											</button>
+										<button
+											type="button"
+											onclick={() => showContractQr(contract.address)}
+											aria-label={`Show QR code for ${contract.type.toUpperCase()} smart contract address`}
+											title="Show address QR code"
+											class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-yellow-800 transition-colors hover:bg-yellow-200 focus:outline-none focus:ring-2 focus:ring-yellow-700 focus:ring-offset-1"
+										>
+											<QrCode size={16} aria-hidden="true" />
+										</button>
 											<span class="sr-only" aria-live="polite">
 												{copyErrorAddress === contract.address
 													? 'Unable to copy smart contract address'
@@ -252,39 +344,30 @@
 											</span>
 										</li>
 									{/each}
-								</ul>
-							</div>
+							</ul>
 						</div>
 					{/if}
 
-					{#if reserve.reportUrl}
-						<a
-							href={withUtmSource(reserve.reportUrl)}
-							target="_blank"
-							rel="noopener"
-							class="btn-primary inline-flex w-full items-center justify-center gap-2"
-						>
-							<span>View reports</span>
-							<ExternalLink size={16} />
-						</a>
-					{:else if reserve.isOnboarding}
-						<div class="flex items-center gap-2 rounded-lg border border-gray-300 bg-gray-100 px-4 py-3 text-sm font-semibold text-gray-600">
-							<Info size={16} />
-							<span>Onboarding</span>
-						</div>
-					{:else}
-						<button
-							type="button"
-							disabled
-							class="inline-flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-lg border border-gray-200 bg-gray-100 px-4 py-3 font-semibold text-gray-400"
-						>
-							<span>View reports</span>
-							<ExternalLink size={16} />
-						</button>
-					{/if}
 				</div>
 			{/each}
 		</div>
+
+		<dialog bind:this={qrDialog} onclick={handleQrDialogClick} class="m-auto max-w-[calc(100vw-2rem)] rounded-2xl bg-white p-6 text-gray-900 shadow-2xl backdrop:bg-black/50">
+			<div class="flex items-center justify-between gap-6">
+				<h3 class="text-lg font-semibold">Smart contract QR code</h3>
+				<button type="button" onclick={() => qrDialog.close()} aria-label="Close QR code" class="rounded-md p-1 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-primary">
+					<X size={20} aria-hidden="true" />
+				</button>
+			</div>
+			{#if qrDataUrl}
+				<img src={qrDataUrl} alt={`QR code for ${qrAddress}`} width="256" height="256" class="mx-auto mt-5" />
+			{:else if qrError}
+				<p class="mt-5 text-sm text-red-700">Unable to generate the QR code.</p>
+			{:else}
+				<p class="mt-5 text-sm text-gray-600">Generating QR code…</p>
+			{/if}
+			<p class="mt-4 max-w-64 break-all text-center font-mono text-xs">{qrAddress}</p>
+		</dialog>
 
 		<div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl p-8 border border-gray-200">
 			<h4 class="text-2xl font-bold text-center mb-6 text-gray-900">

@@ -50,7 +50,7 @@
           </h2>
 
           <p class="text-lg text-gray-600 leading-relaxed">
-            The symbol <span class="font-monetary">𐆖</span> originates from the ancient Roman denarius, one of the earliest widely used silver coins in the Roman Republic. The denarius symbolized trust, stability, and state-backed value - qualities that Money<span class="font-monetary">𐆖</span> brings into the digital era. By adopting <span class="font-monetary">𐆖</span>, we honor a timeless standard of sound money while reimagining it as a modern, decentralized, and programmable stable token.
+            The symbol <span class="font-monetary">𐆖</span> comes from the ancient Roman denarius, one of the earliest widely used silver coins in the Roman Republic. The denarius symbolized trust, stability, and state-backed value—qualities that Money<span class="font-monetary">𐆖</span> brings into the digital era. By adopting <span class="font-monetary">𐆖</span>, we honor a timeless standard of sound money while reimagining it as a modern, decentralized, programmable stable token.
           </p>
         </div>
       </div>

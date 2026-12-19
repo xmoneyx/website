@@ -2,7 +2,7 @@
   import { Currency, Cone } from '@lucide/svelte';
   import ViewportObserver from '../ViewportObserver.svelte';
   import gsap from 'gsap';
-  import { activeCurrencies } from '$lib/data/currencies';
+  import { activeCurrencies } from '#lib/data/currencies.ts';
 
   let element: HTMLElement;
   let intersecting: boolean;

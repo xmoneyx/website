@@ -3,7 +3,7 @@
   import gsap from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
   import ViewportObserver from './ViewportObserver.svelte';
-  import { activeCurrencies } from '$lib/data/currencies';
+  import { activeCurrencies } from '#lib/data/currencies.ts';
 
   let element: HTMLElement;
   let intersecting: boolean;
@@ -29,7 +29,7 @@
     {
       value: activeCurrencyCount.toLocaleString(),
       label: 'Currencies',
-      description: 'Active Currencies',
+      description: 'Active currencies',
       color: 'from-yellow-500/10 to-yellow-600/10',
       borderColor: 'from-yellow-500/30 to-yellow-600/30',
       glowColor: 'shadow-yellow-500/20'

@@ -6,7 +6,8 @@
 		currencies,
 		digitalFxCurrencies,
 		globalFxBaseCurrencyCodes
-	} from '$lib/data/currencies';
+	} from '#lib/data/currencies.ts';
+	import type { Currency } from '#lib/data/currencies.ts';
 	import { ChevronDown, Calculator, Code } from '@lucide/svelte';
 
 	type FxType = 'global' | 'digital';
@@ -32,7 +33,7 @@
 			(a, b) =>
 				globalFxBaseCurrencyCodes.indexOf(a.code) - globalFxBaseCurrencyCodes.indexOf(b.code)
 		);
-	const digitalBaseCurrencies = digitalFxCurrencies.map(({ value, name, flag }) => ({
+	const digitalBaseCurrencies: Currency[] = digitalFxCurrencies.map(({ value, name, flag }) => ({
 		code: value,
 		name,
 		flag
@@ -62,7 +63,7 @@
 	});
 
 	function syncQueryParameters() {
-		const url = new URL(page.url);
+		const url = new URL(page.url.toString());
 		url.searchParams.set('type', selectedFxType);
 		url.searchParams.set('base', selectedBaseCurrency.toLowerCase());
 		replaceState(url, {});

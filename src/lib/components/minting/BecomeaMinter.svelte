@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Mail } from '@lucide/svelte';
+  import { Coins, Mail } from '@lucide/svelte';
   import ViewportObserver from '../ViewportObserver.svelte';
   import gsap from 'gsap';
 
@@ -33,6 +33,15 @@
                     justify-center space-x-2 hover:bg-white/30 transition-all duration-300 !text-white !no-underline">
             <Mail size={20} />
             <span>Apply Now</span>
+          </a>
+          <a href="https://coreport.net/"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="bg-white/20 backdrop-blur text-white border-2 border-white/30
+                    px-8 py-4 rounded-lg font-semibold inline-flex items-center
+                    justify-center space-x-2 hover:bg-white/30 transition-all duration-300 !text-white !no-underline">
+            <Coins size={20} />
+            <span>Use CorePort</span>
           </a>
         </div>
 
