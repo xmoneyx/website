@@ -178,6 +178,7 @@ package-lock.json
 # website: https://kit.svelte.dev/
 
 .svelte-kit/
+.cloudflare/
 package
 
 ### Editors ###

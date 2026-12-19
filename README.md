@@ -47,6 +47,12 @@ The Money𐆖 website is designed to:
    npm run build
    ```
 
+## Cloudflare deployment
+
+The Worker is named `moneyx-web`. For a local deployment, run `npm run build` followed by `npm run deploy`.
+
+In Cloudflare Workers Builds, use `npm run build` as the build command and `npx cf deploy --prebuilt` as the deploy command. The SvelteKit Cloudflare adapter writes the build output consumed by `cf`.
+
 ## License
 
 This project is licensed under the **Core License**. See the [LICENSE](LICENSE) file for details.
