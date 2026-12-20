@@ -19,7 +19,7 @@
 	let copyErrorAddress = '';
 	let copyStatusTimer: ReturnType<typeof setTimeout> | undefined;
 	let circulatingSupplies: Record<string, number | null | undefined> = {};
-	let checkpointBalances: Record<string, number | null | undefined> = {};
+	let checkpointBalances: Record<string, { amount: number; asOf: string } | null | undefined> = {};
 	let qrDialog: HTMLDialogElement;
 	let qrAddress = '';
 	let qrDataUrl = '';
@@ -72,11 +72,15 @@
 		}).format(amount);
 	}
 
-	function formatCheckpointAmount(amount: number) {
-		return new Intl.NumberFormat('en-CA', {
-			minimumFractionDigits: 2,
-			maximumFractionDigits: 2
-		}).format(amount);
+	function formatCheckpointDate(asOf: string) {
+		return new Intl.DateTimeFormat(undefined, {
+			year: 'numeric',
+			month: 'short',
+			day: 'numeric',
+			hour: 'numeric',
+			minute: '2-digit',
+			timeZoneName: 'short'
+		}).format(new Date(asOf));
 	}
 
 	async function loadCirculatingSupply(asset: string) {
@@ -102,15 +106,19 @@
 		}
 	}
 
-	async function loadReserveCheckpoint(asset: string) {
+	async function loadReserveCheckpoint(asset: string, fiatCode: string) {
 		try {
 			const response = await fetch(
-				`${CORE_API_URL}/obp/v6.0.0/accounts/stable/balances/fiat/${encodeURIComponent(asset.toLowerCase())}`,
+				`${CORE_API_URL}/obp/v6.0.0/accounts/stable/balances/fiat/${encodeURIComponent(fiatCode.toLowerCase())}`,
 				{ headers: { accept: 'application/json' } }
 			);
+			if (response.status === 404) {
+				checkpointBalances = { ...checkpointBalances, [asset]: null };
+				return;
+			}
 			if (!response.ok) throw new Error(`Core API returned ${response.status}`);
 
-			const payload = (await response.json()) as { amount?: unknown };
+			const payload = (await response.json()) as { amount?: unknown; as_of?: unknown };
 			const rawAmount = payload.amount;
 			if (typeof rawAmount !== 'number' && typeof rawAmount !== 'string') {
 				throw new Error('Core API returned no checkpoint amount');
@@ -119,8 +127,11 @@
 			if (!Number.isFinite(amount) || rawAmount === '') {
 				throw new Error('Core API returned an invalid checkpoint amount');
 			}
+			if (typeof payload.as_of !== 'string' || !Number.isFinite(Date.parse(payload.as_of))) {
+				throw new Error('Core API returned an invalid checkpoint date');
+			}
 
-			checkpointBalances = { ...checkpointBalances, [asset]: amount };
+			checkpointBalances = { ...checkpointBalances, [asset]: { amount, asOf: payload.as_of } };
 		} catch (error) {
 			console.error(`[reserve-checkpoint] Failed to load ${asset}:`, error);
 			checkpointBalances = { ...checkpointBalances, [asset]: null };
@@ -130,7 +141,7 @@
 	onMount(() => {
 		for (const reserve of sortedActiveCurrencies) {
 			void loadCirculatingSupply(reserve.code);
-			void loadReserveCheckpoint(reserve.code);
+			void loadReserveCheckpoint(reserve.code, reserve.fiatCode);
 		}
 	});
 
@@ -256,9 +267,17 @@
 									{:else if checkpointBalances[reserve.code] === null}
 										<span class="text-base font-semibold text-green-700">No data available</span>
 									{:else}
-										{formatCheckpointAmount(checkpointBalances[reserve.code] as number)}
+										{formatFiatSupply(checkpointBalances[reserve.code]!.amount, reserve.fiatCode)}
 									{/if}
 								</div>
+								{#if checkpointBalances[reserve.code]}
+									<time
+										datetime={checkpointBalances[reserve.code]!.asOf}
+										class="mt-1 block text-xs text-green-700"
+									>
+										As of {formatCheckpointDate(checkpointBalances[reserve.code]!.asOf)}
+									</time>
+								{/if}
 								<p class="mt-2 text-xs text-green-700">
 									This declared fiat balance is a point-in-time figure and may change as transfers settle.
 									<a href="/faq#reserve-checkpoint" class="font-semibold underline underline-offset-2 hover:text-green-900">Read more</a>.
