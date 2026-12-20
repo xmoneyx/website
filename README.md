@@ -53,6 +53,8 @@ The Worker is named `moneyx-web`. For a local deployment, run `npm run build` fo
 
 In Cloudflare Workers Builds, use `npm run build` as the build command and `npx cf deploy --prebuilt` as the deploy command. The SvelteKit Cloudflare adapter writes the build output consumed by `cf`.
 
+For Preview builds, set the Preview command to `npx cf previews deploy`. This command creates Preview build output before deploying it. Do not add `--prebuilt` to the Preview command when the build command is `npm run build`: that output is marked as a production build and cannot be deployed as a Preview. In Cloudflare's Previews Base build settings, use **Apply to existing Previews** when updating a command for branches that already have a Preview.
+
 ## License
 
 This project is licensed under the **Core License**. See the [LICENSE](LICENSE) file for details.
