@@ -265,7 +265,7 @@ export const activeCurrencies: ActiveCurrency[] = [
     fiatCode: 'EUR',
     flag: '🇪🇺',
     stc: 1,
-    description: '27 sovereign countries/territories use the euro in everyday practice.',
+    description: '27 sovereign countries/territories use the euro in everyday practice. Euro is temporarily suspended due to the upgrades.',
     smartContracts: [
       {
         type: 'xcb',
